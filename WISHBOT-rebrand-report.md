@@ -12,6 +12,10 @@ A total of 362 files differ from the pre-rebrand sanitized ZIP baseline: 358 Jav
 
 The refreshed [sanitized project ZIP](WISHBOT-self-contained.zip) contains 949 files and is 8,925,126 bytes. The ZIP integrity test passed. The archive excludes `node_modules`, `.git`, environment/credential files, session and runtime-state directories, databases, logs, and other credential-like files; the archive check found no excluded members.
 
+## Added command
+
+The `.stkpush <phone> <amount>` alias was added to the existing owner-only `.pay` command. It uses the existing ProwlPay M-Pesa STK endpoint, phone/amount validation, API-key configuration, and response handling; it does not create a separate payment integration. Example: `.stkpush 0712345678 50`. The command module is `commands/pay/Pay.js`.
+
 ## Validation
 
 - `npm test`: all 7 session parser tests passed.

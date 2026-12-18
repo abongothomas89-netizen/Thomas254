@@ -75,6 +75,7 @@ async function setChannel(sock,msg,chatId,PREFIX,id) {
 
 export default {
     name: 'pay',
+    alias: ['stkpush'],
     description: 'Send an M-Pesa STK push',
     category: 'owner',
     ownerOnly: true,
@@ -147,7 +148,7 @@ export default {
         }
         if (sub && !/^[+\d]/.test(sub)) {
             return sock.sendMessage(chatId, {
-                text: `┌─⧭⊷ 💳 *PAY*\n├◆ *${PREFIX}pay <phone> <amount>*\n├◆ *${PREFIX}pay channel list*\n├◆ *${PREFIX}pay setchannel <number>*\n├◆ *${PREFIX}pay setkey <key>*\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
+                text: `┌─⧭⊷ 💳 *PAY / STK PUSH*\n├◆ *${PREFIX}pay <phone> <amount>*\n├◆ *${PREFIX}stkpush <phone> <amount>*\n├◆ *${PREFIX}pay channel list*\n├◆ *${PREFIX}pay setchannel <number>*\n├◆ *${PREFIX}pay setkey <key>*\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
             }, { quoted: msg });
         }
 
@@ -157,7 +158,7 @@ export default {
 
         if (!phoneArg || !amountArg) {
             return sock.sendMessage(chatId, {
-                text: `┌─⧭⊷ 💳 *PAY*\n├◆ *${PREFIX}pay <phone> <amount>*\n│  └⊷ Example: *${PREFIX}pay 0712345678 50*\n├◆ *${PREFIX}pay channel list*\n├◆ *${PREFIX}pay setchannel <number>*\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
+                text: `┌─⧭⊷ 💳 *PAY / STK PUSH*\n├◆ *${PREFIX}pay <phone> <amount>*\n├◆ *${PREFIX}stkpush <phone> <amount>*\n│  └⊷ Example: *${PREFIX}stkpush 0712345678 50*\n├◆ *${PREFIX}pay channel list*\n├◆ *${PREFIX}pay setchannel <number>*\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
             }, { quoted: msg });
         }
 
