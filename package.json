@@ -1,7 +1,7 @@
 {
   "name": "wishbot",
   "version": "7.1.1",
-  "description": "WISHBOT - Smart WhatsApp Bot powered by AI",
+  "description": "WISHBOT - Smart WhatsApp bot powered by AI",
   "keywords": [
     "whatsapp",
     "bot",
@@ -20,10 +20,9 @@
     "lib": "lib"
   },
   "scripts": {
-    "postinstall": "node -e \"try{require('./scripts/patch-modules.cjs')}catch(e){}\"",
-    "start": "node --no-warnings --expose-gc --max-old-space-size=1024 --max-semi-space-size=64 --experimental-global-webcrypto index.js",
+    "start": "node --no-warnings index.js",
     "dev": "node --no-warnings index.js",
-    "test": "echo \"No tests specified\" && exit 0"
+    "test": "node --check index.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -68,7 +67,6 @@
   },
   "optionalDependencies": {
     "canvas": "^3.0.0",
-    "sharp": "^0.33.5",
     "formdata-node": "^6.0.3",
     "qrcode": "^1.5.4",
     "yt-search": "^2.13.1"
