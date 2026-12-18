@@ -121,7 +121,26 @@ export default {
 
       const secHeaders = Object.entries(securityHeaders).map(([k, v]) => `├◆ *${k}:* ${v}`).join('\n');
 
-      const result = `┌─⧭⊷ 🛡️ *FIREWALL / WAF DETECTION*\n│\n├◆ *Target:* ${target}\n├◆ *Status:* ${response.status} ${response.statusText}\n├◆ *Server:* ${server}\n├◆ *X-Powered-By:* ${poweredBy}\n│\n├◆ *── Detected WAF/CDN ──*\n${wafSection}\n│\n${evidenceSection ? \n└─⧭⊷`├─⊷ *── Evidence Headers ──*\n${evidenceSection}\n│\n` : ''}├◆ *── Security Headers ──*\n${secHeaders}\n│\n├◆ *Protection Level:* ${detectedWafs.length > 0 ? '🟢 WAF Detected' : '🔴 No WAF Detected'}\n│\n└─⧭⊷\n> *${getOwnerName().toUpperCase()} TECH*`;
+      const result = `┌─⧭⊷ 🛡️ *FIREWALL / WAF DETECTION*
+│
+├◆ *Target:* ${target}
+├◆ *Status:* ${response.status} ${response.statusText}
+├◆ *Server:* ${server}
+├◆ *X-Powered-By:* ${poweredBy}
+│
+├◆ *── Detected WAF/CDN ──*
+${wafSection}
+│
+${evidenceSection ? `├─⊷ *── Evidence Headers ──*
+${evidenceSection}
+│
+` : ''}├◆ *── Security Headers ──*
+${secHeaders}
+│
+├◆ *Protection Level:* ${detectedWafs.length > 0 ? '🟢 WAF Detected' : '🔴 No WAF Detected'}
+│
+└─⧭⊷
+> *${getOwnerName().toUpperCase()} TECH*`;
 
       await sock.sendMessage(jid, { text: result }, { quoted: m });
       await sock.sendMessage(jid, { react: { text: '✅', key: m.key } });

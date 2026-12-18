@@ -380,8 +380,6 @@ export default {
 // STEP 1 — Add these two imports at the top of index.js near your other imports
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { handleAutoView } from './commands/automation/autoviewstatus.js';
-
 // Also needed for LID → phone resolution (may already be in your file):
 import { getPhoneFromLid } from './lib/sudo-store.js';
 
