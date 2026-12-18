@@ -1,23 +1,22 @@
 {
   "name": "WISHBOT",
-  "description": "WISHBOT \u2014 Smart, cunning WhatsApp bot built on Baileys. Fast downloads, AI, and group management.",
-  "logo": "https://files.catbox.moe/uffies.jpeg",
+  "description": "WISHBOT WhatsApp bot with QR/pairing and SESSION_ID authentication",
+  "logo": "https://i.ibb.co/zWGkw7Jz/767022de0778.png",
   "keywords": [
     "whatsapp",
     "bot",
     "wishbot",
     "baileys",
-    "session",
-    "wishbot"
+    "session"
   ],
   "scripts": {
     "start": "node --no-warnings --experimental-global-webcrypto index.js"
   },
   "env": {
     "SESSION_ID": {
-      "description": "REQUIRED: Your WhatsApp session ID. Must begin with 'OthuomaBOT :~ey'.",
+      "description": "Optional WhatsApp session ID: OthuomaBOT:- followed by Base64-encoded JSON credentials. Legacy FOXY-BOT and WOLF-BOT formats remain supported.",
       "value": "",
-      "required": true
+      "required": false
     },
     "DATABASE_URL": {
       "description": "OPTIONAL: PostgreSQL connection string for persistent storage. Supports Heroku Postgres, Supabase, Neon, Railway, etc. Format: postgres://user:password@host:5432/dbname?sslmode=require \u2014 Leave blank to run on SQLite only.",
@@ -39,18 +38,28 @@
       "value": "",
       "required": false
     },
-    "PROWLPAY_KEY": {
-      "description": "OPTIONAL: Your ProwlPay API key. Required only if you use the .pay commands for M-Pesa / ProwlPay payments.",
-      "value": "",
+    "BOT_PREFIX": {
+      "description": "OPTIONAL: Command prefix for the bot (e.g. . or ! or ?). Defaults to '.' if not set. Automatically updated when you use .setprefix.",
+      "value": ".",
       "required": false
     },
-    "PROWLPAY_CHANNEL": {
-      "description": "OPTIONAL: Default ProwlPay channel ID or shortcode (e.g. 'mpesa' or a numeric channel). Used when no channel is set via .pay setchannel.",
-      "value": "",
+    "BOT_MODE": {
+      "description": "OPTIONAL: Bot operating mode. Options: public, private, group, solo, sudo, super, buttons, channel. Defaults to 'public'. Automatically updated when you use .setmode.",
+      "value": "public",
       "required": false
     },
-    "PROWLPAY_WEBHOOK_SECRET": {
-      "description": "OPTIONAL: Secret used to verify ProwlPay webhook callbacks. Leave blank if you don't use webhooks.",
+    "BOT_NAME": {
+      "description": "Optional display name for the bot. Defaults to WISHBOT.",
+      "value": "WISHBOT",
+      "required": false
+    },
+    "BOT_TIMEZONE": {
+      "description": "OPTIONAL: Timezone for time/date display in menus (e.g. Africa/Lagos, Asia/Kolkata, America/New_York). Defaults to UTC. Automatically updated when you use .settimezone.",
+      "value": "UTC",
+      "required": false
+    },
+    "OWNER_NUMBER": {
+      "description": "OPTIONAL: Your WhatsApp number in international format without + (e.g. 2348012345678). Used to scope settings to your bot instance and grant owner privileges.",
       "value": "",
       "required": false
     }
@@ -62,6 +71,9 @@
     }
   },
   "buildpacks": [
+    {
+      "url": "heroku-community/apt"
+    },
     {
       "url": "heroku/nodejs"
     },
