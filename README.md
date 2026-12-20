@@ -38,7 +38,13 @@ The owner-only update command is retained, but the former external update gatewa
 
 ## Pairing and community
 
-[Open the WISHBOT pairing page](https://othuoma123.pairsite.space)
+Use the WISHBOT pairing site in [`pairing-site/`](pairing-site/README.md):
+deploy that folder as its own app (e.g. on SadeNet, root directory
+`pairing-site`, start `npm start`), then open its URL to pair by pairing
+code or QR. Your `SESSION_ID` is sent by WhatsApp only to the number that
+paired — pair the owner number and it is dropped to the owner — and is also
+shown once on the site as a backup. See
+[`pairing-site/README.md`](pairing-site/README.md) for deploy steps.
 
 - [WhatsApp group](https://chat.whatsapp.com/JUBpCKJhYXL4A1dHBxlnzr?s=cl&p=a&iam=2)
 - [Othuoma Bot Soteck WhatsApp channel](https://whatsapp.com/channel/0029Vb9dWxU2ZjCuXrboQn0Y)

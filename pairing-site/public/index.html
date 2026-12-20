@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WISHBOT — Pair your WhatsApp</title>
+<meta name="description" content="Pair your WhatsApp number with WISHBOT using a pairing code or QR code. Your SESSION_ID is sent to your own number.">
+<meta name="theme-color" content="#06231c">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/banner.jpg">
+<meta property="og:title" content="WISHBOT — Pair your WhatsApp">
+<meta property="og:description" content="Get your WISHBOT SESSION_ID by pairing code or QR. Sent only to the number that pairs.">
+<meta property="og:image" content="/banner.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="page">
+  <section class="card" aria-labelledby="title">
+    <img class="banner" src="/banner.jpg" alt="WISHBOT — Smart WhatsApp Bot" width="1000" height="1000">
+    <h1 id="title">Pair with <span class="gold">WISHBOT</span></h1>
+    <p class="lede">Link your WhatsApp number and your <strong>SESSION_ID</strong> will be dropped
+      straight to <strong>that same number</strong> on WhatsApp — so when the owner pairs,
+      it lands on the owner’s number.</p>
+
+    <div class="tabs" role="tablist" aria-label="Pairing method">
+      <button id="tab-code" class="tab active" role="tab" aria-selected="true" aria-controls="panel-code" type="button">🔢 Pairing Code</button>
+      <button id="tab-qr" class="tab" role="tab" aria-selected="false" aria-controls="panel-qr" type="button">📷 QR Code</button>
+    </div>
+
+    <!-- Pairing code panel -->
+    <div id="panel-code" role="tabpanel" aria-labelledby="tab-code">
+      <form id="pair-form" novalidate>
+        <label for="phone">Your WhatsApp number</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+               placeholder="254136114450" aria-describedby="phone-hint" required>
+        <p id="phone-hint" class="hint">Full number with country code, digits only — no +, no spaces, no leading 0.</p>
+        <button id="pair-btn" class="primary" type="submit">Get pairing code</button>
+      </form>
+
+      <div id="code-box" class="result hidden" aria-live="polite">
+        <p class="result-label">Your pairing code</p>
+        <p id="pair-code" class="code" aria-label="Pairing code"></p>
+        <button id="copy-code" class="secondary" type="button">📋 Copy code</button>
+        <p class="countdown">Expires in <span id="code-countdown">3:00</span></p>
+        <ol class="steps">
+          <li>Open <strong>WhatsApp</strong> on that phone</li>
+          <li>Tap <strong>⋮ Menu → Linked devices</strong></li>
+          <li>Tap <strong>Link a device → Link with phone number instead</strong></li>
+          <li>Enter the code above</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- QR panel -->
+    <div id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" class="hidden">
+      <p class="hint center">Scan with WhatsApp → <strong>Linked devices → Link a device</strong>.
+        Best done from a second screen.</p>
+      <button id="qr-btn" class="primary" type="button">Show QR code</button>
+      <div id="qr-box" class="result hidden" aria-live="polite">
+        <img id="qr-img" class="qr" alt="WhatsApp pairing QR code" width="320" height="320">
+        <p class="countdown">Expires in <span id="qr-countdown">3:00</span> — it refreshes automatically while you wait.</p>
+      </div>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <!-- Done panel -->
+    <div id="done-box" class="result done hidden" aria-live="polite">
+      <p class="result-label">✅ Paired successfully</p>
+      <p id="done-note"></p>
+      <label for="session-id">Your SESSION_ID (shown once — copy it now)</label>
+      <textarea id="session-id" rows="4" readonly spellcheck="false"></textarea>
+      <button id="copy-session" class="secondary" type="button">📋 Copy SESSION_ID</button>
+      <p class="hint">Put it on your host as an environment variable, no quotes, no spaces:<br>
+        <code>SESSION_ID=OthuomaBOT:-…</code><br>then restart/redeploy the bot.</p>
+    </div>
+
+    <div class="security" role="note">
+      <strong>🔐 Your session stays yours.</strong>
+      The SESSION_ID is sent only to the number that paired — never to the owner or anyone else.
+      Anyone who gets it can take over that WhatsApp session, so never share it and never commit it to GitHub.
+    </div>
+
+    <footer>
+      <p>Owner: <a id="owner-link" href="https://wa.me/254136114450">+254136114450</a></p>
+      <p class="powered">🤖 Powered by WISHBOT</p>
+    </footer>
+  </section>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
