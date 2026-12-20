@@ -1,5 +1,5 @@
 import { createRequire } from 'module';
-import { getBotName, getOwnerName, getBotMode, getBotVersion, formatUptime, getRAMUsage, getMenuMedia } from '../../lib/menuHelper.js';
+import { getBotName, getOwnerName, getBotMode, getBotVersion, formatUptime, getRAMUsage, getMenuImageBuffer } from '../../lib/menuHelper.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
 import { getPlatformInfo } from '../../lib/platformDetect.js';
 
@@ -137,7 +137,7 @@ export default {
 
     const caption = `${infoHeader}\n\n╭─⌈ 📋 *CATEGORY MENUS* ⌋\n│\n${catList}│\n╰─⊷ *🤖 ${botName}*`;
 
-    const media = await getMenuMedia();
+    const media = await getMenuImageBuffer();
     if (media) {
       if (media.type === 'gif' && media.mp4Buffer) {
         await sock.sendMessage(chatId, { video: media.mp4Buffer, gifPlayback: true, caption, mimetype: 'video/mp4' }, { quoted: m });

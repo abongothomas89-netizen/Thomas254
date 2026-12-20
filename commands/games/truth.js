@@ -1,4 +1,5 @@
 import fetch from 'node-fetch';
+import { getWishbotLogoBuffer } from '../../lib/menuMedia.js';
 
 const truthCategories = {
     general: 'https://api.truthordarebot.xyz/v1/truth',
@@ -7,7 +8,6 @@ const truthCategories = {
     nhie: 'https://api.truthordarebot.xyz/v1/nhie'
 };
 
-const thumbnailUrl = 'https://i.ibb.co/gFhF4kdz/wolf-jpg.jpg'; // Corrected image URL
 
 const backupTruths = [
     "What's the most embarrassing thing you've ever done?",
@@ -43,10 +43,12 @@ export default {
             // Send with thumbnail image as caption
             const caption = formatTruthCaption(truth, userName, category);
             
-            return await sock.sendMessage(chatId, {
-                image: { url: thumbnailUrl },
-                caption: caption
-            }, { quoted: m });
+            const wishbotImage = await getWishbotLogoBuffer();
+            return await sock.sendMessage(chatId, wishbotImage ? {
+                image: wishbotImage,
+                caption: caption,
+                mimetype: 'image/jpeg'
+            } : { text: caption }, { quoted: m });
             
         } catch (error) {
             console.error("Truth error:", error);

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { getBotName } from '../../lib/botname.js';
+import { getWishbotThumbBuffer } from '../../lib/menuMedia.js';
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -59,28 +60,11 @@ export default {
       } catch (ownerError) {
         console.error("❌ [PING] Failed to read owner.json:", ownerError.message);
         ownerInfo.name = "WISHBOT";
-        ownerInfo.number = "254703397679";
-        ownerInfo.jid = "254703397679@s.whatsapp.net";
+        ownerInfo.number = "254136114450";
+        ownerInfo.jid = "254136114450@s.whatsapp.net";
       }
 
-      const githubOwner = "abongothomas89-netizen";
-      let githubData = _cachedGithubData || {
-        avatar_url: "https://avatars.githubusercontent.com/u/10639145",
-        html_url: `https://github.com/${githubOwner}`,
-        name: "WISHBOT"
-      };
-
-      if (!_cachedGithubData || Date.now() - _lastGithubFetch > GITHUB_CACHE_TTL) {
-        try {
-          const githubResponse = await axios.get(`https://api.github.com/users/${githubOwner}`, {
-            timeout: 5000,
-            headers: { "User-Agent": "WISHBOT-Bot", "Accept": "application/vnd.github.v3+json" }
-          });
-          _cachedGithubData = githubResponse.data;
-          _lastGithubFetch = Date.now();
-          githubData = _cachedGithubData;
-        } catch {}
-      }
+      const githubData = { html_url: 'https://github.com/abongothomas89-netizen' };
 
       const pingTime = Date.now() - pingStartTime;
       
@@ -107,7 +91,7 @@ export default {
               title: `🤖 ${getBotName()} Status`,
               body: `Ping: ${pingTime}ms • Uptime: ${hours}h ${minutes}m`,
               mediaType: 1,
-              thumbnailUrl: githubData.avatar_url,
+              thumbnail: getWishbotThumbBuffer(),
               sourceUrl: githubData.html_url,
               mediaUrl: `https://github.com/abongothomas89-netizen/Thomas254`,
               renderLargerThumbnail: true
@@ -141,7 +125,7 @@ export default {
                 title: `${getBotName()} Status`,
                 body: "Bot is online • Basic metrics",
                 mediaType: 1,
-                thumbnailUrl: "https://avatars.githubusercontent.com/u/10639145",
+                thumbnail: getWishbotThumbBuffer(),
                 sourceUrl: "https://github.com/abongothomas89-netizen/Thomas254"
               }
             }

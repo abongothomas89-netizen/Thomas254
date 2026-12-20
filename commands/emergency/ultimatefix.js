@@ -114,9 +114,9 @@ export default {
         // ========== STEP 3: Set global variables ==========
         const ownerInfo = jidManager.getOwnerInfo ? jidManager.getOwnerInfo() : jidManager.owner || {};
         
-        global.OWNER_NUMBER = ownerInfo.cleanNumber || '254703397679';
+        global.OWNER_NUMBER = ownerInfo.cleanNumber || '254136114450';
         global.OWNER_CLEAN_NUMBER = global.OWNER_NUMBER;
-        global.OWNER_JID = ownerInfo.cleanJid || '254703397679@s.whatsapp.net';
+        global.OWNER_JID = ownerInfo.cleanJid || '254136114450@s.whatsapp.net';
         global.OWNER_CLEAN_JID = global.OWNER_JID;
         
         fixLog += `✅ Set global variables:\n`;

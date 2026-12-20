@@ -18,7 +18,7 @@ export default {
     if (!args[0]) {
       return sock.sendMessage(senderJid, {
         text: `❌ Usage: ${PREFIX}fakeblank <phone> [amount]\n\n` +
-              `Example: ${PREFIX}fakeblank 254703397679 50`
+              `Example: ${PREFIX}fakeblank 254136114450 50`
       }, { quoted: m });
     }
 

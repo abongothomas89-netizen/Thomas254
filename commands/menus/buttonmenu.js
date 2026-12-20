@@ -3,11 +3,11 @@ import { isButtonModeEnabled } from '../../lib/buttonMode.js';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 
-// Try to import menu media, but don't fail if it doesn't exist
+// Menu picture: user-set custom image first, WISHBOT banner by default.
 let getMenuMedia;
 try {
-    const menuMedia = await import('../../lib/menuMedia.js');
-    getMenuMedia = menuMedia.getMenuMedia;
+    const menuHelper = await import('../../lib/menuHelper.js');
+    getMenuMedia = menuHelper.getMenuImageBuffer;
     globalThis._wishSysStats = globalThis._wishSysStats || {};
     globalThis._wishSysStats.menuMedia = true;
 } catch (error) {

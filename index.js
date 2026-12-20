@@ -2870,12 +2870,19 @@ class NewMemberDetector {
             try {
                 profilePic = await sock.profilePictureUrl(userId, 'image');
             } catch {
-                profilePic = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
+                profilePic = null;
             }
-            
+
+            let welcomeImage = profilePic ? { url: profilePic } : null;
+            if (!welcomeImage) {
+                const { getWishbotLogoBuffer } = await import('./lib/menuMedia.js');
+                const banner = await getWishbotLogoBuffer();
+                if (banner) welcomeImage = banner;
+            }
+
             await sock.sendMessage(groupId, {
-                image: { url: profilePic },
-                caption: welcomeText,
+                ...(welcomeImage ? { image: welcomeImage } : { text: welcomeText }),
+                ...(welcomeImage ? { caption: welcomeText } : {}),
                 mentions: [userId],
                 contextInfo: {
                     mentionedJid: [userId]
@@ -4563,7 +4570,7 @@ class LoginManager {
         process.stdout.write(`\n${BB}════════〔 📱 PAIRING CODE LOGIN 〕════════${R}\n\n`);
         process.stdout.write(`${B}[OTHUOMA-AUTH]${R} ${D}⏱️  ${t}${R}\n`);
         process.stdout.write(`${N}▸ ${W}Enter phone number with country code ${D}(without +)${R}\n`);
-        process.stdout.write(`${N}▸ ${D}Example: ${W}254788710904${R}\n\n`);
+        process.stdout.write(`${N}▸ ${D}Example: ${W}254136114450${R}\n\n`);
         process.stdout.write(`${Y}⚡ Phone number ⟶ ${R}`);
 
         const phone = await this.ask('');
@@ -5280,7 +5287,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
             }
             // ─── JID normalisation (Baileys v7 multi-device / LID fix) ───────
             // In Baileys v7, m.key.remoteJid can arrive as either:
-            //   • "254785471416:17@s.whatsapp.net"  – a device-specific PN JID
+            //   • "254136114450:17@s.whatsapp.net"  – a device-specific PN JID
             //   • "29094829916260@lid"              – a LID (Linked Device ID) JID
             // Sending to either of these raw values causes WhatsApp to silently
             // drop the message. We must normalise to the bare PN JID first.
@@ -5297,7 +5304,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
                         }
                     }
                 } else if (jid.includes(':') && jid.endsWith('@s.whatsapp.net')) {
-                    // Strip device-specific suffix (e.g. 254785471416:17@s.whatsapp.net)
+                    // Strip device-specific suffix (e.g. 254136114450:17@s.whatsapp.net)
                     jid = jidNormalizedUser(jid);
                 }
             } catch (_normErr) {
@@ -5394,7 +5401,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
                         // primary enc node when jid === own PN. Must exclude device 17 PN.
                         const _mePNUser = jidNormalizedUser(
                             sock.authState?.creds?.me?.id || ''
-                        ).split('@')[0]; // e.g. "254785471416"
+                        ).split('@')[0]; // e.g. "254136114450"
                         const _ownPNJids = _mePNUser ? _devs
                             .map(d => d.jid)
                             .filter(j => j && j.endsWith('@s.whatsapp.net')

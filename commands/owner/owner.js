@@ -17,7 +17,7 @@ function getOwnerContact() {
             if (d.number) return d.number;
         }
     } catch {}
-    return '254713046497';
+    return '254136114450';
 }
 
 function saveOwnerContact(number) {
@@ -45,7 +45,7 @@ export default {
             const newNumber = args[0].replace(/\D/g, '');
             if (newNumber.length < 7) {
                 return sock.sendMessage(jid, {
-                    text: `❌ Invalid number. Example: \`${PREFIX}owner 254703397679\``
+                    text: `❌ Invalid number. Example: \`${PREFIX}owner 254136114450\``
                 }, { quoted: m });
             }
 

@@ -29,7 +29,7 @@ export default {
     const legacyCustomGifPath = path.join(dataDir, "foxybot_menu_custom.gif");
     const backupDir = path.join(dataDir, "menu_backups");
 
-    // The git-tracked default logo, rendered from wishbot.svg.
+    // The default WISHBOT banner image (embedded in lib/wishbotImage.js).
     const defaultBuf = await getWishbotLogoBuffer();
 
     let statusMsg;

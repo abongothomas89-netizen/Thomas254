@@ -123,7 +123,7 @@ export default {
 │
 ├─⊷ *${PREFIX}prompt <phone> <amount>*
 │  └⊷ Manual STK push — any amount
-│  └⊷ Example: ${PREFIX}prompt 254713046497 100
+│  └⊷ Example: ${PREFIX}prompt 254136114450 100
 │
 ├─⊷ *${PREFIX}prompt <phone> <email> unlimited*
 │  └⊷ STK push → on payment: create user + unlimited server

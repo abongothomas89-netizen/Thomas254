@@ -202,6 +202,10 @@ export async function sendGoodbyeMessage(sock, groupId, memberJids, customMessag
                     .replace(/{members}/g, memberCount.toString())
                     .replace(/{mention}/g, `@${userName}`);
                 
+                if (!profilePicBuffer) {
+                    const { getWishbotLogoBuffer } = await import('../../lib/menuMedia.js');
+                    profilePicBuffer = await getWishbotLogoBuffer();
+                }
                 if (profilePicBuffer) {
                     await sock.sendMessage(groupId, {
                         image: profilePicBuffer,

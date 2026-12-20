@@ -58,7 +58,7 @@ function getMenuLocalFile() {
         // Legacy custom-image filenames from before the WISHBOT rebrand.
         path.join(process.cwd(), 'data', 'foxybot_menu_custom.gif'),
         path.join(process.cwd(), 'data', 'foxybot_menu_custom.jpg'),
-        path.join(__dirname, '../menus/media/wishbot.svg'),
+        path.join(__dirname, '../../lib/wishbotImage.js'),
     ];
     for (const p of candidates) {
         if (fs.existsSync(p)) return p;

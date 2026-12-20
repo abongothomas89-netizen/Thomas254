@@ -8,7 +8,7 @@ let getUserCaption;
 
 async function initializeCaptionSystem() {
   try {
-    const tiktokModule = await import('./tiktok.js');
+    const tiktokModule = await import('../downloaders/tiktok.js');
     getUserCaption = tiktokModule.getUserCaption || ((userId) => `${getBotName()} is the Alpha`);
   } catch (error) {
     getUserCaption = (userId) => `${getBotName()} is the Alpha`;

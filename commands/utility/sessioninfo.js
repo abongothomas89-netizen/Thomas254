@@ -26,7 +26,7 @@ function fmtDate(ms) {
 }
 
 function parsePhone(jid) {
-    // "254713046497:26@s.whatsapp.net"  →  { phone: '+254713046497', slot: '26' }
+    // "254136114450:26@s.whatsapp.net"  →  { phone: '+254136114450', slot: '26' }
     const raw = (jid || '').split('@')[0];
     const [num, slot] = raw.split(':');
     return { phone: `+${num}`, slot: slot || '0' };

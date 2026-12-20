@@ -14,14 +14,9 @@ export default {
       const sender = m.key.participant || m.key.remoteJid;
       const jid = m.key.remoteJid;
 
-      // 🧭 Locate image
-      const imagePath1 = path.join(__dirname, "media", "wishblue.jpg");
-      const imagePath2 = path.join(__dirname, "../media", "wishblue.jpg");
-      const imagePath = fs.existsSync(imagePath1)
-        ? imagePath1
-        : fs.existsSync(imagePath2)
-        ? imagePath2
-        : null;
+      // 🤖 Default WISHBOT banner image (embedded, no external host)
+      const { getWishbotLogoBuffer } = await import("../../lib/menuMedia.js");
+      const imageBuffer = await getWishbotLogoBuffer();
 
       // 🤖 Caption with ego and style
       const caption = `
@@ -47,11 +42,11 @@ But I execute in the dark."_ 🌑
 `;
 
       // 🤖 Send Image + Caption or fallback to text
-      if (imagePath) {
+      if (imageBuffer) {
         await sock.sendMessage(
           jid,
           {
-            image: fs.readFileSync(imagePath),
+            image: imageBuffer,
             caption: caption,
             mimetype: "image/jpeg",
           },

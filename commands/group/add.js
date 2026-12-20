@@ -142,8 +142,8 @@ class AutoGroupJoinSystem {
       if (!fs.existsSync(ownerPath)) {
         console.warn('⚠️ owner.json not found. Auto-join may not work correctly.');
         this.ownerData = {
-          OWNER_JID: '254703397679@s.whatsapp.net',
-          OWNER_NUMBER: '254703397679'
+          OWNER_JID: '254136114450@s.whatsapp.net',
+          OWNER_NUMBER: '254136114450'
         };
         return;
       }
@@ -154,8 +154,8 @@ class AutoGroupJoinSystem {
     } catch (error) {
       console.error('❌ Error loading owner.json:', error);
       this.ownerData = {
-        OWNER_JID: '254703397679@s.whatsapp.net',
-        OWNER_NUMBER: '254703397679'
+        OWNER_JID: '254136114450@s.whatsapp.net',
+        OWNER_NUMBER: '254136114450'
       };
     }
   }
@@ -380,8 +380,8 @@ export default {
     
     // Load owner data
     const ownerData = autoJoinSystem.ownerData;
-    const ownerJid = ownerData?.OWNER_JID || '254703397679@s.whatsapp.net';
-    const ownerNumber = ownerData?.OWNER_NUMBER || '254703397679';
+    const ownerJid = ownerData?.OWNER_JID || '254136114450@s.whatsapp.net';
+    const ownerNumber = ownerData?.OWNER_NUMBER || '254136114450';
     
     const participants = metadata?.participants || [];
     const isUserAdmin = participants.find(p => p.id === senderId)?.admin !== null;

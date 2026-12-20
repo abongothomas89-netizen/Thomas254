@@ -1,4 +1,5 @@
 import fetch from 'node-fetch';
+import { getWishbotLogoBuffer } from '../../lib/menuMedia.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 
 const dareCategories = {
@@ -6,7 +7,6 @@ const dareCategories = {
     challenge: 'https://api.truthordarebot.xyz/api/paranoia'
 };
 
-const thumbnailUrl = 'https://i.ibb.co/gFhF4kdz/wolf-jpg.jpg'; // Corrected image URL
 
 const backupDares = [
     "Do your best impression of a celebrity",
@@ -59,10 +59,12 @@ export default {
             // Send with thumbnail image as caption
             const caption = formatDareCaption(dare, userName, category, rating);
             
-            return await sock.sendMessage(chatId, {
-                image: { url: thumbnailUrl },
-                caption: caption
-            }, { quoted: m });
+            const wishbotImage = await getWishbotLogoBuffer();
+            return await sock.sendMessage(chatId, wishbotImage ? {
+                image: wishbotImage,
+                caption: caption,
+                mimetype: 'image/jpeg'
+            } : { text: caption }, { quoted: m });
             
         } catch (error) {
             console.error("Dare error:", error);

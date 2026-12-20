@@ -22,30 +22,26 @@ export default {
         return;
       }
 
-      // Try to get the group profile picture
-      let ppUrl;
+      // Try to get the group profile picture; if the group has none,
+      // fall back to the default WISHBOT banner image.
+      let imageBuffer = null;
+      let caption = `🤖 Group profile picture retrieved successfully!`;
       try {
-        ppUrl = await sock.profilePictureUrl(chatId, "image");
+        const ppUrl = await sock.profilePictureUrl(chatId, "image");
+        const response = await axios.get(ppUrl, { responseType: "arraybuffer" });
+        imageBuffer = Buffer.from(response.data);
       } catch {
-        ppUrl = "https://files.catbox.moe/lvcwnf.jpg"; // fallback image if no group pic
+        const { getWishbotLogoBuffer } = await import("../../lib/menuMedia.js");
+        imageBuffer = await getWishbotLogoBuffer();
+        caption = `🤖 This group has no profile picture — showing the WISHBOT banner instead.`;
       }
 
-      // Download the image temporarily
-      const tmpDir = path.join(process.cwd(), "tmp");
-      if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
-      const filePath = path.join(tmpDir, `wish_getgpp_${Date.now()}.jpg`);
-
-      const response = await axios.get(ppUrl, { responseType: "arraybuffer" });
-      fs.writeFileSync(filePath, Buffer.from(response.data));
-
-      // Send the group profile picture as a reply
       await sock.sendMessage(chatId, {
-        image: { url: filePath },
-        caption: `🤖 Group profile picture retrieved successfully!`,
+        image: imageBuffer,
+        caption,
+        mimetype: "image/jpeg",
         contextInfo: { stanzaId: m.key.id, participant: m.key.participant, quotedMessage: m.message },
       });
-
-      fs.unlinkSync(filePath);
 
     } catch (error) {
       console.error("🤖 Error in getgpp command:", error);

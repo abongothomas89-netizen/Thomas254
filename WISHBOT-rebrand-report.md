@@ -85,3 +85,38 @@ and stored-data key whose rename would break the bot.
   retained compatibility tokens listed above.
 - The bot was not launched and WhatsApp was not connected; the full
   dependency tree was not installed.
+
+## Custom WISHBOT picture + owner number (2026-12-20, second pass)
+
+- Custom WISHBOT banner artwork (emerald/gold robot mascot,
+  "WISHBOT / Smart WhatsApp Bot") is embedded as base64 JPEG in
+  `lib/wishbotImage.js` (1000x1000 main, 320x320 thumbnail) so it lives
+  in git as text and needs no external image host or sharp.
+  `lib/menuMedia.js` `getWishbotLogoBuffer()` returns it first; the SVG
+  logo remains only as a fallback.
+- It is now the default picture everywhere the bot sends a branded or
+  default image: main menu, submenus, button menu (fixed its import of
+  the non-existent `getMenuMedia` from `lib/menuMedia.js`), menu2,
+  carousel cards, repo, about, truth/dare, ping/up/panel ad-reply
+  thumbnails, welcome/goodbye fallbacks, index.js welcome fallback
+  (was a Pixabay blank-profile image), getgpp no-group-pic fallback
+  (was a catbox image), restore-menu-image and getsettings defaults.
+  User-set custom menu images still take priority.
+- Removed branded external picture URLs: i.ibb.co wolf-jpg (truth/dare),
+  i.ibb.co app.json logo (now the repo's wishbot.svg raw URL — Heroku
+  needs a URL, it cannot use the embedded buffer), catbox fallback,
+  Pixabay blank profile, GitHub avatar thumbnails.
+- Content images are unchanged: YouTube/news thumbnails, generated
+  images, and real user/group profile pictures when they exist.
+- Owner/developer numbers: all hardcoded owner/dev numbers
+  (254703397679, 254713046497, 254733961184, 254785471416,
+  254788710904) replaced with 254136114450, including dev fallback
+  lists (deduplicated), owner contact default, and the app.json
+  OWNER_NUMBER deploy default. Generic example numbers in usage text
+  (254712345678, 254703123456, 254798765432) were left as examples.
+  OWNER_NUMBER env override behaviour is unchanged. Note: reactdev
+  also merges a remote dev list (7-w.vercel.app/foxy-dev.json); the
+  owner number is now always kept in that list, but the remote list
+  itself is external and may still add other numbers.
+- Also fixed the four imagegen caption imports
+  (`./tiktok.js` -> `../downloaders/tiktok.js`) so custom captions work.

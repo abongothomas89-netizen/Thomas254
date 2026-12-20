@@ -128,7 +128,7 @@
 //                     externalAdReply: {
 //                         title: "🤖 WISHBOT AI IMAGINE",
 //                         body: "AI Image Generation Command",
-//                         thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
+//                         thumbnailUrl: "",
 //                         sourceUrl: "https://github.com/abongothomas89-netizen",
 //                         mediaType: 1
 //                     }
@@ -192,7 +192,7 @@
 //                 externalAdReply: {
 //                     title: "🤖 WISHBOT AI IMAGINE",
 //                     body: "Processing your request...",
-//                     thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
+//                     thumbnailUrl: "",
 //                     sourceUrl: "https://github.com/abongothomas89-netizen",
 //                     mediaType: 1
 //                 }
@@ -231,7 +231,7 @@
 //                     externalAdReply: {
 //                         title: "🤖 WISHBOT AI IMAGINE",
 //                         body: "AI Image Generation Complete",
-//                         thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
+//                         thumbnailUrl: "",
 //                         sourceUrl: "https://github.com/abongothomas89-netizen",
 //                         mediaType: 1
 //                     }
@@ -251,7 +251,7 @@
 //                     externalAdReply: {
 //                         title: "🤖 WISHBOT AI IMAGINE",
 //                         body: "Generation Failed - Try Again",
-//                         thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
+//                         thumbnailUrl: "",
 //                         sourceUrl: "https://github.com/abongothomas89-netizen",
 //                         mediaType: 1
 //                     }
@@ -298,7 +298,7 @@
 //             externalAdReply: {
 //                 title: "🤖 WISHBOT AI IMAGINE",
 //                 body: "All Available Styles & Models",
-//                 thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
+//                 thumbnailUrl: "",
 //                 sourceUrl: "https://github.com/abongothomas89-netizen",
 //                 mediaType: 1
 //             }
@@ -431,7 +431,7 @@ let getUserCaption;
 
 async function initializeCaptionSystem() {
   try {
-    const tiktokModule = await import('./tiktok.js');
+    const tiktokModule = await import('../downloaders/tiktok.js');
     getUserCaption = tiktokModule.getUserCaption || ((userId) => `Created by ${getBotName()}`);
   } catch (error) {
     getUserCaption = (userId) => `Created by ${getBotName()}`;

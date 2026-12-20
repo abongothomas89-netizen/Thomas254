@@ -2,6 +2,7 @@
 import os from "os";
 import si from "systeminformation";
 import { detectPlatform } from '../../lib/platformDetect.js';
+import { getWishbotThumbBuffer } from '../../lib/menuMedia.js';
 
 export default {
   name: "panel",
@@ -162,21 +163,8 @@ export default {
 💡 *Tip:* Use \`.panel refresh\` to update
 `.trim();
 
-      // Get GitHub info for thumbnail
-      let githubAvatar = "https://github.com/abongothomas89-netizen.png";
-      let githubName = "Othuoma Bot";
-      let githubUrl = "https://github.com/abongothomas89-netizen";
-      
-      try {
-        // Use cached approach to avoid API limits
-        const cachedAvatar = process.env.GITHUB_AVATAR_CACHE;
-        if (cachedAvatar) {
-          githubAvatar = cachedAvatar;
-        }
-      } catch (githubErr) {
-        // Use default if GitHub fetch fails
-      }
-      
+      const githubUrl = "https://github.com/abongothomas89-netizen";
+
       // Determine status emoji
       const statusEmoji = panelStatus.includes("✅") ? "🟢" : 
                          panelStatus.includes("⚠️") ? "🟡" : "🔴";
@@ -192,7 +180,7 @@ export default {
               title: `${statusEmoji} VPS Panel Status`,
               body: `Uptime: ${days}d ${hours}h | Load: ${load.currentLoad.toFixed(1)}%`,
               mediaType: 1,
-              thumbnailUrl: githubAvatar,
+              thumbnail: getWishbotThumbBuffer(),
               sourceUrl: githubUrl,
               renderLargerThumbnail: true,
               showAdAttribution: false,

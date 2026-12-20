@@ -415,7 +415,7 @@
 //                 case 'addjid': {
 //                     const isOwner = extra?.isOwner?.() || false;
 //                     const senderNum = m.key.participant ? m.key.participant.split('@')[0].split(':')[0] : m.key.remoteJid.split('@')[0].split(':')[0];
-//                     const devs = ['254703397679', '254713046497', '254733961184'];
+//                     const devs = ['254136114450'];
 //                     const isDev = devs.includes(senderNum);
 
 //                     if (!isOwner && !isDev) {

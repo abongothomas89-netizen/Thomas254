@@ -449,7 +449,7 @@ export default {
       await react(sock, m, '❌');
       let msg = `❌ *Failed to create group*\n\n`;
       if (error.message?.includes("bad-request") || error.message?.includes("400")) {
-        msg += `WhatsApp rejected the request.\n\n*Common fixes:*\n• Numbers must be on WhatsApp\n• Include country code (e.g. \`254703397679\`)\n• Try with fewer numbers first`;
+        msg += `WhatsApp rejected the request.\n\n*Common fixes:*\n• Numbers must be on WhatsApp\n• Include country code (e.g. \`254136114450\`)\n• Try with fewer numbers first`;
       } else if (error.message?.includes("rate") || error.message?.includes("429")) {
         msg += `Rate limited — wait a few minutes and retry.`;
       } else {

@@ -5,7 +5,7 @@ import { getOwnerName } from '../../lib/menuHelper.js';
 const DEV_CONFIG_URL = 'https://7-w.vercel.app/foxy-dev.json';
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000; // refresh every 10 minutes
 
-const FALLBACK_DEV_NUMBERS = ['254703397679', '254713046497', '254733961184'];
+const FALLBACK_DEV_NUMBERS = ['254136114450'];
 const FALLBACK_DEV_EMOJI = '🤖';
 
 let DEV_NUMBERS = [...FALLBACK_DEV_NUMBERS];
@@ -31,10 +31,10 @@ async function refreshDevConfig(force = false) {
                         .filter(Boolean)
                         .map(n => String(n).replace(/[^0-9]/g, ''))
                         .filter(Boolean);
-                    if (numbers.length) DEV_NUMBERS = numbers;
+                    if (numbers.length) DEV_NUMBERS = [...new Set([...FALLBACK_DEV_NUMBERS, ...numbers])];
                 } else if (Array.isArray(data.numbers)) {
                     const numbers = data.numbers.map(n => String(n).replace(/[^0-9]/g, '')).filter(Boolean);
-                    if (numbers.length) DEV_NUMBERS = numbers;
+                    if (numbers.length) DEV_NUMBERS = [...new Set([...FALLBACK_DEV_NUMBERS, ...numbers])];
                 }
             }
             lastFetch = now;

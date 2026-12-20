@@ -18,7 +18,7 @@ function loadOwnerInfo() {
   } catch (error) {
     console.error('Error loading owner.json:', error);
   }
-  return { number: '254733961184' };
+  return { number: '254136114450' };
 }
 
 function loadMappings() {

@@ -343,7 +343,7 @@ export default {
             return sock.sendMessage(chatId, {
                 text: `┌─⧭⊷ 🌍 COUNTRY LOOKUP\n│\n\n└─⧭⊷` +
                       `├◆ *Usage:*\n` +
-                      `├◆ ${PREFIX}country 254713046497\n` +
+                      `├◆ ${PREFIX}country 254136114450\n` +
                       `├◆ ${PREFIX}country @mention\n` +
                       `├◆ Reply to a message + ${PREFIX}country\n` +
                       `└⊷ *Tip:* Number must include country code\n\n` +

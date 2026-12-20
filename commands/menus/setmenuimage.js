@@ -250,7 +250,7 @@ export default {
       console.log(`✅ Media downloaded: ${fileSizeMB}MB, type: ${contentType}`);
 
       // Custom images are stored in data/ (git-ignored) so they survive bot updates.
-      // The git-tracked commands/menus/media/wishbot.svg logo is the default fallback.
+      // The embedded WISHBOT banner (lib/wishbotImage.js) is the default fallback.
       const dataDir = path.join(process.cwd(), 'data');
       const wishbotImgPath = path.join(dataDir, "wishbot_menu_custom.jpg");
       const wishbotGifPath = path.join(dataDir, "wishbot_menu_custom.gif");

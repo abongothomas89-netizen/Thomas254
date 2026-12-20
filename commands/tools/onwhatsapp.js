@@ -17,7 +17,7 @@ export default {
             return sock.sendMessage(chatId, {
                 text: `┌─⧭⊷ 📱 ON WHATSAPP\n│\n\n└─⧭⊷` +
                       `├◆ *Usage:* ${PREFIX}onwhatsapp <number>\n` +
-                      `├◆ *Example:* ${PREFIX}onwhatsapp 254713046497\n` +
+                      `├◆ *Example:* ${PREFIX}onwhatsapp 254136114450\n` +
                       `└⊷ *Tip:* Include country code (no + needed)\n\n` +
                       `└─⧭⊷ *${getBotName()} Tools* 🐾`
             }, { quoted: msg });
@@ -28,7 +28,7 @@ export default {
 
         if (!/^\d{7,15}$/.test(number)) {
             return sock.sendMessage(chatId, {
-                text: `❌ *Invalid number format.*\n\nPlease enter a valid number with country code.\n*Example:* ${PREFIX}onwhatsapp 254713046497`
+                text: `❌ *Invalid number format.*\n\nPlease enter a valid number with country code.\n*Example:* ${PREFIX}onwhatsapp 254136114450`
             }, { quoted: msg });
         }
 

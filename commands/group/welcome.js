@@ -237,7 +237,11 @@ export async function sendWelcomeMessage(sock, groupId, memberJids, customMessag
 
                 const allMentions = approvedBy ? [userId, approvedBy] : [userId];
                 
-                const sendImage = memberPpBuffer || groupPpBuffer;
+                let sendImage = memberPpBuffer || groupPpBuffer;
+                if (!sendImage) {
+                    const { getWishbotLogoBuffer } = await import('../../lib/menuMedia.js');
+                    sendImage = await getWishbotLogoBuffer();
+                }
                 
                 if (sendImage) {
                     const msgPayload = {
@@ -250,7 +254,7 @@ export async function sendWelcomeMessage(sock, groupId, memberJids, customMessag
                                 title: `🤖 Welcome to ${groupName}`,
                                 body: `👥 Member #${memberCount}`,
                                 mediaType: 1,
-                                thumbnailUrl: groupPpUrl || '',
+                                ...(groupPpUrl ? { thumbnailUrl: groupPpUrl } : { thumbnail: (await import('../../lib/menuMedia.js')).getWishbotThumbBuffer() }),
                                 sourceUrl: '',
                                 renderLargerThumbnail: false
                             }

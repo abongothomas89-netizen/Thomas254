@@ -27,18 +27,6 @@ function getConfiguredRepository() {
 }
 
 async function getRepoImage() {
-  const dirs = [
-    path.join(__dirname, '../menus/media'),
-    path.join(__dirname, '../media'),
-  ];
-  for (const dir of dirs) {
-    for (const ext of ['png', 'jpg']) {
-      const imagePath = path.join(dir, `wishbot.${ext}`);
-      if (fs.existsSync(imagePath)) {
-        try { return { type: 'buffer', data: fs.readFileSync(imagePath) }; } catch {}
-      }
-    }
-  }
   const logo = await getWishbotLogoBuffer();
   return logo ? { type: 'buffer', data: logo } : null;
 }

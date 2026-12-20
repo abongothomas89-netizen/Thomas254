@@ -1,7 +1,7 @@
 {
   "name": "WISHBOT",
   "description": "WISHBOT WhatsApp bot with QR/pairing and SESSION_ID authentication",
-  "logo": "https://i.ibb.co/zWGkw7Jz/767022de0778.png",
+  "logo": "https://raw.githubusercontent.com/abongothomas89-netizen/Thomas254/main/commands/menus/media/wishbot.svg",
   "keywords": [
     "whatsapp",
     "bot",
@@ -59,8 +59,8 @@
       "required": false
     },
     "OWNER_NUMBER": {
-      "description": "OPTIONAL: Your WhatsApp number in international format without + (e.g. 2348012345678). Used to scope settings to your bot instance and grant owner privileges.",
-      "value": "",
+      "description": "OPTIONAL: Your WhatsApp number in international format without + (e.g. 254136114450). Used to scope settings to your bot instance and grant owner privileges.",
+      "value": "254136114450",
       "required": false
     }
   },

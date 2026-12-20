@@ -65,7 +65,7 @@ async function handleManual(sock, msg, args, PREFIX, BOT, jid, phone) {
             text:
                 `┌─⧭⊷ 💳 *PROMPT*\n\n└─⧭⊷` +
                 `├◆ *${PREFIX}prompt <phone> <amount>*\n` +
-                `│  └⊷ Example: ${PREFIX}prompt 254713046497 100\n` +
+                `│  └⊷ Example: ${PREFIX}prompt 254136114450 100\n` +
                 `└─⧭⊷ Phone formats: 254..., +254..., or 07...`
         }, { quoted: msg });
     }
