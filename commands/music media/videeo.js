@@ -37,39 +37,38 @@ async function remuxFaststart(buf) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
-// Resolve the song's audio URL with the bot's own downloader key, so the
-// videeo API doesn't burn its shared resolve quota (5/day) per request.
+// Resolve the song's audio URL via NovaPlay, so the videeo API
+// doesn't burn its shared resolve quota (5/day) per request.
 // Falls back to query-only (API resolves it) if anything here fails.
 async function resolveAudioUrl(query) {
   try {
     let videoId = String(query).match(/(?:v=|youtu\.be\/|\/shorts\/|\/live\/)([^&?\/\s]{11})/i)?.[1];
     if (!videoId) {
-      const { default: yts } = await import('yt-search');
-      const { videos } = await yts(query.replace(/\s+by\s+/i, ' '));
+      const { novaSearch } = await import('../../lib/novaplayApi.js');
+      const videos = await novaSearch(query.replace(/\s+by\s+/i, ' '), 10);
       if (!videos?.length) return null;
       const bad = /live|cover|remix|karaoke|sped|slowed|instrumental|reaction|tutorial|kidz bop|kids version|children/i;
       const qn = query.replace(/\s+by\s+/i, ' ').toLowerCase();
       const vscore = v => {
         let sc = 0; const t = (v.title || '').toLowerCase();
-        const author = (v.author?.name || '').toLowerCase();
+        const author = (v.author || '').toLowerCase();
         if (bad.test(t) || bad.test(author)) sc -= 60;
         sc += Math.min(28, Math.log10(Math.max(10, v.views || 0)) * 3); // popularity -> real original
         if (author && t.startsWith(author)) sc += 12;
         if (/official audio/.test(t)) sc += 30;
         else if (/official (music )?video/.test(t)) sc += 18;
         else if (/lyric/.test(t)) sc += 6;
-        if (/- topic$/i.test(v.author?.name || '')) sc += 25;
+        if (/- topic$/i.test(v.author || '')) sc += 25;
         for (const w of qn.split(/\s+/)) if (w.length > 2 && t.includes(w)) sc += 2;
-        const d = v.duration?.seconds || 0;
+        const d = v.durationSeconds || 0;
         if (d && (d < 60 || d > 1200)) sc -= 20; // long worship songs are legit
         return sc;
       };
-      videoId = [...videos].sort((a, b) => vscore(b) - vscore(a))[0].videoId;
+      videoId = [...videos].sort((a, b) => vscore(b) - vscore(a))[0].id;
     }
-    const { wishResolveMp3 } = await import('../../lib/wishApi.js');
-    const w = await wishResolveMp3(videoId, 128);
-    const url = w.proxyURL || w.downloadURL || null;
-    return url ? { url, title: w.title || '' } : null;
+    const { novaResolve } = await import('../../lib/novaplayApi.js');
+    const w = await novaResolve(`https://www.youtube.com/watch?v=${videoId}`, 'mp3', 128);
+    return w.downloadUrl ? { url: w.downloadUrl, title: w.title || '' } : null;
   } catch (e) {
     console.log('[videeo] audio resolve fallback:', e.message);
     return null;
@@ -142,7 +141,7 @@ async function downloadSong(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const r = await fetch(url, {
-        headers: { Referer: 'https://apix.wolvarex.com/', Origin: 'https://apix.wolvarex.com', 'User-Agent': 'Mozilla/5.0' },
+        headers: { 'User-Agent': 'Mozilla/5.0' },
         signal: AbortSignal.timeout(120000),
       });
       if (!r.ok) throw new Error('audio download HTTP ' + r.status);

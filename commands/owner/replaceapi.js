@@ -43,8 +43,8 @@ export default {
                 styleList + `\n` +
                 `│\n` +
                 `├◆ *Examples:*\n` +
-                `│  └⊷ ${PREFIX}replaceapi ytmp3 https://api.giftedtech.co.ke/api/download/ytaudio gifted\n` +
-                `│  └⊷ ${PREFIX}replaceapi ytmp3 https://apiskeith.top/download/audio yturl\n` +
+                `│  └⊷ ${PREFIX}replaceapi ytmp3 https://novaplay.apps.sadenet.tech/api/download novaplay\n` +
+                `│  └⊷ ${PREFIX}replaceapi ytmp4 https://novaplay.apps.sadenet.tech/api/download novaplay\n` +
                 `│  └⊷ ${PREFIX}replaceapi gpt https://apis.xwolf.space/download/audio keyword\n` +
                 `│  └⊷ ${PREFIX}replaceapi gpt reset\n` +
                 `│\n` +

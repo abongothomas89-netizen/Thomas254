@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { getMusicSession, clearMusicSession } from '../../lib/musicSession.js';
 import { getBotName } from '../../lib/botname.js';
-import { keithVideo } from '../../lib/keithApi.js';
+import { novaVideo } from '../../lib/novaplayApi.js';
 
 export default {
   name: 'viddl',
@@ -26,7 +26,7 @@ export default {
       console.log(`🎬 [VIDDL] Downloading: ${v.title || v.url}`);
       await sock.sendMessage(jid, { react: { text: '📥', key: m.key } });
 
-      const videoBuffer = await keithVideo(v.url);
+      const videoBuffer = await novaVideo(v.url, 360);
 
       if (!videoBuffer) {
         await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });

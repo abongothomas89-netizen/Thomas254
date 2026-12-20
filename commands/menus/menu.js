@@ -17,6 +17,18 @@ import { getWishbotLogoBuffer } from '../../lib/menuMedia.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// December = Christmas season (snow/tree decorations in the menu).
+function isChristmasSeason(date = new Date()) {
+  return date.getMonth() === 11;
+}
+
+function plainTextMenu(botName) {
+  return `🤖 *${botName} MENU*\n\n` +
+    `🏠 *Group:* .groupmenu\n🎨 *Menus:* .menumenu\n⬇️ *Downloaders:* .downloadmenu\n` +
+    `🎵 *Music:* .musicmenu\n🤖 *AI:* .aimenu\n🎮 *Games:* .gamesmenu\n` +
+    `🛠️ *Tools:* .toolsmenu\n👑 *Owner:* .ownermenu\n\nType a command to use it, e.g. *.play <song>*`;
+}
+
 
 let _cachedMenuImage = null;
 let _cachedMenuImageTime = 0;
@@ -111,8 +123,15 @@ export default {
   description: "Shows the Othuoma Tech Command Center in various styles",
   async execute(sock, m, args) {
     const jid = m.key.remoteJid;
-    let style = getCurrentMenuStyle();
-    setLastMenu(style);
+    let style = 1;
+    try { style = getCurrentMenuStyle() || 1; } catch (e) { console.error('❌ [MENU] style read failed, using style 1:', e.message); }
+    try { setLastMenu(style); } catch {}
+    if (style !== 1) {
+      // Only style 1 is implemented in this command; never send nothing.
+      console.log(`[MENU] style ${style} not implemented here, falling back to style 1`);
+      style = 1;
+    }
+    let finalCaption = '';
 
     try {
       switch (style) {
@@ -138,7 +157,6 @@ export default {
           await sock.sendMessage(jid, { text: `⚡ ${currentBotName} menu loading...`, _skipChannelMode: true }, { quoted: m });
           await new Promise(resolve => setTimeout(resolve, 800));
 
-          let finalCaption = "";
 
           const createFadedEffect = (text) => {
             const fadeChars = ['\u200D', '\u200C', '\u2060', '\uFEFF'];
@@ -272,9 +290,12 @@ export default {
           };
 
           const now = new Date();
-          const _tz = globalThis._timezone || 'UTC';
-          const currentTime = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: _tz });
-          const currentDate = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: _tz });
+          let _tz = globalThis._timezone || 'UTC';
+          let currentTime, currentDate;
+          try {
+            currentTime = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: _tz });
+            currentDate = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: _tz });
+          } catch { _tz = 'UTC'; currentTime = now.toUTCString(); currentDate = now.toDateString(); }
 
           const ownerName = getOwnerName();
           const botPrefix = getBotPrefix();
@@ -945,7 +966,8 @@ ${footerLine}`;
 
           finalCaption = createReadMoreEffect(fadedInfoSection, commandsText);
 
-          const media = await getMenuMedia();
+          let media = null;
+          try { media = await getMenuMedia(); } catch (e) { console.error('❌ [MENU] media failed, sending text menu:', e.message); }
           if (!media) {
             await sock.sendMessage(jid, { text: finalCaption }, { quoted: fkontak });
             return;
@@ -969,7 +991,13 @@ ${footerLine}`;
 
     } catch (err) {
       console.error("❌ [MENU] ERROR:", err);
-      await sock.sendMessage(jid, { text: "⚠ Failed to load menu." }, { quoted: m });
+      // Always give the user a menu, even if the styled one blew up.
+      try {
+        await sock.sendMessage(jid, { text: finalCaption || plainTextMenu(_getBotName()) }, { quoted: m });
+      } catch (fallbackErr) {
+        console.error("❌ [MENU] fallback menu also failed:", fallbackErr);
+        await sock.sendMessage(jid, { text: plainTextMenu('WISHBOT') }, { quoted: m }).catch(() => {});
+      }
     }
   },
 };

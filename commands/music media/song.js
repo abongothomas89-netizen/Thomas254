@@ -1,51 +1,31 @@
 import { createRequire } from 'module';
 import { buildAudioMessage, buildAudioDocumentMessage } from '../../lib/audioMessage.js';
 import axios from 'axios';
-import yts from 'yt-search';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
 import { setMusicSession } from '../../lib/musicSession.js';
-import { wishSearch } from '../../lib/wishDownloadApi.js';
+import { novaSearch, novaAudioById } from '../../lib/novaplayApi.js';
 import { downloadAudioWithFallback } from '../../lib/audioDownloader.js';
-import { ravenAudio } from '../../lib/ravenApi.js';
-import { wolvarexYtmp3Search, wolvarexYtmp3Download } from '../../lib/wolvarexApi.js';
 
 const require = createRequire(import.meta.url);
 let giftedBtns;
 try { giftedBtns = require('gifted-btns'); } catch (e) {}
 
-// ── David Cyril API — metadata + URL resolver ─────────────────────────────
-async function davidcyrilSongMeta(query) {
+// ── NovaPlay metadata resolver ────────────────────────────────────────────
+async function novaMeta(query) {
   try {
-    const res  = await axios.get('https://apis.davidcyril.name.ng/song', {
-      params: { query },
-      timeout: 15000
-    });
-    const data = res.data;
-    if (!data?.status || !data?.result?.video_url) return null;
-    const { title, video_url, thumbnail, duration } = data.result;
-    return { title, thumbnail, duration, videoUrl: video_url };
-  } catch {
-    return null;
-  }
+    if (/^https?:\/\//i.test(query)) return { title: '', thumbnail: '', duration: '', videoUrl: query };
+    const items = await novaSearch(query, 1);
+    if (!items.length) return null;
+    const v = items[0];
+    return { title: v.title, thumbnail: v.thumbnail, duration: v.duration, videoUrl: v.url };
+  } catch { return null; }
 }
 
-// ── Search fallback: yt-search ────────────────────────────────────────────
+// ── Search: NovaPlay ─────────────────────────────────────────────────────
 async function ytsSearch(query, limit = 5) {
-  try {
-    const { videos } = await yts(query);
-    if (!videos?.length) return [];
-    return videos.slice(0, limit).map(v => ({
-      id:           v.videoId,
-      title:        v.title,
-      channelTitle: v.author?.name || '',
-      duration:     v.timestamp   || '',
-      thumbnail:    v.thumbnail   || `https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg`
-    }));
-  } catch {
-    return [];
-  }
+  try { return await novaSearch(query, limit); } catch { return []; }
 }
 
 export default {
@@ -74,14 +54,14 @@ export default {
 
     try {
       // ── Step 1: resolve search → YouTube URL + metadata ──────────────────
-      // Priority: David Cyril → wishSearch → yt-search
+      // Priority: NovaPlay
       const isUrl = /^https?:\/\//i.test(searchQuery);
       let videoInfo = { title: searchQuery, channelTitle: '', duration: '', thumbnail: '' };
 
       if (!isUrl) {
-        // ── Primary: WOLVAREX ytmp3-search ──
-        console.log(`🎵 [SONG] Trying WOLVAREX ytmp3-search...`);
-        const tracks = await wolvarexYtmp3Search(searchQuery, 5);
+        // ── Primary: NovaPlay search ──
+        console.log(`🎵 [SONG] Trying NovaPlay search...`);
+        const tracks = await novaSearch(searchQuery, 5);
         if (tracks.length) {
           const top = tracks[0];
           videoInfo = {
@@ -114,16 +94,16 @@ export default {
             } catch {}
           }
         } else {
-          // Fallback: David Cyril → wishSearch → yt-search
-          console.log(`🎵 [SONG] WOLVAREX empty, trying David Cyril...`);
-          const dc = await davidcyrilSongMeta(searchQuery);
+          // Fallback: NovaPlay
+          console.log(`🎵 [SONG] NovaPlay empty, retrying metadata...`);
+          const dc = await novaMeta(searchQuery);
           if (dc?.videoUrl) {
             if (dc.title)     videoInfo.title     = dc.title;
             if (dc.thumbnail) videoInfo.thumbnail = dc.thumbnail;
             if (dc.duration)  videoInfo.duration  = dc.duration;
             searchQuery = dc.videoUrl;
           } else {
-            let items = await wishSearch(searchQuery, 5);
+            let items = await novaSearch(searchQuery, 5);
             if (!items.length) items = await ytsSearch(searchQuery, 5);
             if (items.length) {
               const top = items[0];
@@ -138,7 +118,7 @@ export default {
       } else {
         const videoId = searchQuery.match(/(?:v=|youtu\.be\/)([^&?\/\s]{11})/i)?.[1] || '';
         if (videoId) videoInfo.thumbnail = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-        const dc = await davidcyrilSongMeta(searchQuery);
+        const dc = await novaMeta(searchQuery);
         if (dc?.title)     videoInfo.title     = dc.title;
         if (dc?.thumbnail) videoInfo.thumbnail = dc.thumbnail;
         if (dc?.duration)  videoInfo.duration  = dc.duration;
@@ -147,17 +127,16 @@ export default {
 
       await sock.sendMessage(jid, { react: { text: '📥', key: m.key } });
 
-      // ── Step 2: download — WOLVAREX ytmp3 → Raven → Keith → yt-dlp → Cobalt
+      // ── Step 2: download — NovaPlay
       let audioBuffer = null;
       const videoId = searchQuery.match(/(?:v=|youtu\.be\/)([^&?\/\s]{11})/i)?.[1] || '';
       if (videoId) {
-        const ytmp3Result = await wolvarexYtmp3Download(videoId);
+        const ytmp3Result = await novaAudioById(videoId);
         if (ytmp3Result?.buffer) {
           audioBuffer = ytmp3Result.buffer;
           if (ytmp3Result.title && videoInfo.title === searchQuery) videoInfo.title = ytmp3Result.title;
         }
       }
-      if (!audioBuffer) audioBuffer = await ravenAudio(searchQuery);
       if (!audioBuffer) audioBuffer = await downloadAudioWithFallback(searchQuery);
 
       if (!audioBuffer) {

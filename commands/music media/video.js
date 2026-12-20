@@ -1,12 +1,11 @@
 import axios from 'axios';
-import yts from 'yt-search';
 import { createRequire } from 'module';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
 import { setMusicSession } from '../../lib/musicSession.js';
-import { keithVideo, keithFacebook } from '../../lib/keithApi.js';
-import { ravenVideo } from '../../lib/ravenApi.js';
+import { keithFacebook } from '../../lib/keithApi.js';
+import { novaSearch, novaVideo } from '../../lib/novaplayApi.js';
 
 let _getUserCaption;
 try {
@@ -84,9 +83,9 @@ export default {
             let metaTitle = '', metaThumb = '', metaAuthor = '', metaDuration = '';
 
             if (!searchQuery.match(/(youtube\.com|youtu\.be)/i)) {
-                const result = await yts(searchQuery);
-                if (result?.videos?.length) {
-                    videos = result.videos.slice(0, 5);
+                const found = await novaSearch(searchQuery, 5).catch(() => []);
+                if (found.length) {
+                    videos = found.map(v => ({ url: v.url, title: v.title, author: { name: v.author || '' }, timestamp: v.duration || '', videoId: v.id, thumbnail: v.thumbnail }));
                     videoUrl     = videos[0].url;
                     metaTitle    = videos[0].title;
                     metaAuthor   = videos[0].author?.name || '';
@@ -135,13 +134,9 @@ export default {
 
             await sock.sendMessage(jid, { react: { text: '📥', key: m.key } });
 
-            // ── Download: Raven (primary) → Keith API (fallback) ──────────
-            console.log(`🎬 [VIDEO] Downloading via Raven: ${videoUrl}`);
-            let videoBuffer = await ravenVideo(videoUrl);
-            if (!videoBuffer) {
-                console.log(`🎬 [VIDEO] Raven failed, trying Keith API: ${videoUrl}`);
-                videoBuffer = await keithVideo(videoUrl);
-            }
+            // ── Download: NovaPlay ───────────────────────────────────────
+            console.log(`🎬 [VIDEO] Downloading via NovaPlay: ${videoUrl}`);
+            let videoBuffer = await novaVideo(videoUrl, 360);
 
             if (!videoBuffer) {
                 await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });

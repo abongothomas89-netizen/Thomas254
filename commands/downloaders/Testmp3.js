@@ -5,7 +5,7 @@ import { join } from 'path';
 import axios from 'axios';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
-import { wishResolveMp3, wishDownloadMp3 } from '../../lib/wishApi.js';
+import { novaSearch, novaAudioById } from '../../lib/novaplayApi.js';
 
 function freeDiskMB() { try { const s = statfsSync(tmpdir()); return Math.floor((s.bavail * s.bsize) / (1024 * 1024)); } catch { return -1; } }
 
@@ -84,8 +84,7 @@ export default {
           return sock.sendMessage(jid, { text: `❌ Could not extract a YouTube video ID.` }, { quoted: m });
         }
       } else {
-        const { wishSearch } = await import('../../lib/wishDownloadApi.js');
-        const items = await wishSearch(query, 1);
+        const items = await novaSearch(query, 1);
         if (!items.length) {
           await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });
           return sock.sendMessage(jid, { text: `❌ No results for: ${query}` }, { quoted: m });
@@ -96,17 +95,17 @@ export default {
 
       await sock.sendMessage(jid, { react: { text: '📥', key: m.key } });
 
-      let wish = await wishResolveMp3(videoId, 128);
-      let mp3Buffer = await wishDownloadMp3(wish);
+      let wish = await novaAudioById(videoId);
+      let mp3Buffer = wish?.buffer || null;
       if (!mp3Buffer) {
         console.log(`🧪 [TESTMP3] Retrying download...`);
         await new Promise(r => setTimeout(r, 1500));
-        wish = await wishResolveMp3(videoId, 128);
-        mp3Buffer = await wishDownloadMp3(wish);
+        wish = await novaAudioById(videoId);
+        mp3Buffer = wish?.buffer || null;
       }
       if (!mp3Buffer) {
         await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });
-        return sock.sendMessage(jid, { text: `❌ Download failed from Othuoma API.` }, { quoted: m });
+        return sock.sendMessage(jid, { text: `❌ Download failed from NovaPlay.` }, { quoted: m });
       }
 
       const mp3MB = (mp3Buffer.length / 1024 / 1024).toFixed(1);

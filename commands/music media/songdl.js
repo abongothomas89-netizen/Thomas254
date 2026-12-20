@@ -2,7 +2,7 @@ import axios from 'axios';
 import { buildAudioMessage, buildAudioDocumentMessage } from '../../lib/audioMessage.js';
 import { getMusicSession, clearMusicSession } from '../../lib/musicSession.js';
 import { getBotName } from '../../lib/botname.js';
-import { keithAudio } from '../../lib/keithApi.js';
+import { novaAudio } from '../../lib/novaplayApi.js';
 
 export default {
   name: 'songdl',
@@ -27,7 +27,7 @@ export default {
       console.log(`🎵 [SONGDL] Downloading: ${v.title || v.url}`);
       await sock.sendMessage(jid, { react: { text: '📥', key: m.key } });
 
-      const audioBuffer = await keithAudio(v.url);
+      const audioBuffer = await novaAudio(v.url);
 
       if (!audioBuffer) {
         await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });

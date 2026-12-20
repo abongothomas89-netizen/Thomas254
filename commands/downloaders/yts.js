@@ -1,54 +1,24 @@
 import { createRequire } from 'module';
-import yts from 'yt-search';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
-import { wishSearch } from '../../lib/wishDownloadApi.js';
+import { novaSearch } from '../../lib/novaplayApi.js';
 
 const _require = createRequire(import.meta.url);
 let giftedBtns;
 try { giftedBtns = _require('gifted-btns'); } catch (e) {}
 
 async function searchVideos(q, limit = 15) {
-  const out = [];
-
-  // Primary: yt-search
   try {
-    const { videos } = await yts(q);
-    if (videos?.length) {
-      for (const v of videos.slice(0, limit)) {
-        out.push({
-          id: v.videoId,
-          title: v.title || q,
-          channelTitle: v.author?.name || '',
-          duration: v.timestamp || '',
-          thumbnail: v.thumbnail || `https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg`
-        });
-      }
-    }
+    const items = await novaSearch(q, limit);
+    return items.map(v => ({
+      id: v.id, title: v.title || q, channelTitle: v.channelTitle || '',
+      duration: v.duration || '', thumbnail: v.thumbnail,
+    }));
   } catch (e) {
-    console.log(`[YTS] yt-search failed: ${e.message}`);
+    console.log(`[YTS] NovaPlay search failed: ${e.message}`);
+    return [];
   }
-
-  // Secondary: wishSearch
-  if (!out.length) {
-    try {
-      const items = await wishSearch(q, limit);
-      for (const v of items) {
-        out.push({
-          id: v.id,
-          title: v.title || q,
-          channelTitle: v.channelTitle || '',
-          duration: v.duration || '',
-          thumbnail: `https://img.youtube.com/vi/${v.id}/hqdefault.jpg`
-        });
-      }
-    } catch (e) {
-      console.log(`[YTS] wishSearch failed: ${e.message}`);
-    }
-  }
-
-  return out;
 }
 
 export default {

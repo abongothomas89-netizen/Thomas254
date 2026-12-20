@@ -157,21 +157,21 @@ export default {
                 await sock.sendMessage(jid, { react: { text: '🔍', key: m.key } });
 
                 try {
-                    const yts = (await import('yt-search')).default;
-                    const results = await yts(searchQuery);
+                    const { novaSearch } = await import('../../lib/novaplayApi.js');
+                    const videos = await novaSearch(searchQuery, 5);
 
-                    if (!results?.videos?.length) {
+                    if (!videos.length) {
                         return sock.sendMessage(jid, {
                             text: `❌ No results found for "${searchQuery}"`
                         }, { quoted: m });
                     }
 
-                    const top = results.videos.slice(0, 5);
+                    const top = videos.slice(0, 5);
                     let text = `🎵 *Search Results for:* "${searchQuery}"\n\n`;
                     top.forEach((v, i) => {
                         text += `${i + 1}. *${v.title}*\n`;
-                        text += `   👤 ${v.author.name}\n`;
-                        text += `   ⏱️ ${v.timestamp} | 👁️ ${v.views?.toLocaleString() || 'N/A'}\n`;
+                        text += `   👤 ${v.author}\n`;
+                        text += `   ⏱️ ${v.duration} | 👁️ ${v.views?.toLocaleString() || 'N/A'}\n`;
                         text += `   🔗 ${v.url}\n\n`;
                     });
 

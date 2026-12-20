@@ -1,5 +1,5 @@
 import axios from 'axios';
-import yts from 'yt-search';
+import { novaSearch } from '../../lib/novaplayApi.js';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 
@@ -115,8 +115,7 @@ export default {
     }
 
     try {
-      const results = await yts(input);
-      const videos = results?.videos?.slice(0, 8) || [];
+      const videos = await novaSearch(input, 8).catch(() => []);
 
       if (!videos.length) {
         await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });
@@ -132,7 +131,7 @@ export default {
       videos.forEach((v, i) => {
         text += `*${i + 1}. ${v.title}*\n`;
         text += `🅦 ${v.url}\n`;
-        text += `⏱️ ${v.timestamp || 'N/A'} • 👤 ${v.author?.name || 'Unknown'}\n\n`;
+        text += `⏱️ ${v.duration || 'N/A'} • 👤 ${v.author || 'Unknown'}\n\n`;
       });
 
       text += `💡 Find a video on FB → use *${p}fbsearch <fb_url>* for download links`;
