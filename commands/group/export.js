@@ -318,7 +318,7 @@ export default {
             `│ ✧ *ETA:* ${etaString(pendingJids.length)}\n│\n` +
             `├◆ Progress: *${PREFIX}export queuestatus*\n` +
             `├◆ Cancel:   *${PREFIX}export cancelqueue*\n` +
-            `└─⧭⊷ You'll get a message when done 🦊`
+            `└─⧭⊷ You'll get a message when done 🤖`
         );
     }
 };

@@ -1106,8 +1106,8 @@ async function loadStats() {
                 leaderboard.set(userId, data);
             }
         }
-        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-        globalThis._wolfSysStats.tetrisPlayers = tetrisStats.size;
+        globalThis._wishSysStats = globalThis._wishSysStats || {};
+        globalThis._wishSysStats.tetrisPlayers = tetrisStats.size;
     } catch (error) {
         console.log("No existing Tetris stats found, starting fresh...");
     }

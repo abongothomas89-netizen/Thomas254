@@ -101,7 +101,7 @@ export default {
 async function generateAnimeImage(prompt) {
   const timestamp = Date.now();
   const rand = Math.random().toString(36).slice(2);
-  const imagePath = `/tmp/foxybot_anime_${timestamp}_${rand}.png`;
+  const imagePath = `/tmp/wishbot_anime_${timestamp}_${rand}.png`;
 
   try {
     // Try Prodia API first (fast, free, reliable for anime)

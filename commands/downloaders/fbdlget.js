@@ -8,5 +8,5 @@ export default{name:'fbdlget',aliases:[],description:'Download Facebook video fr
   deleteActionSession(key);const r=await downloadFacebook(session.url);
   if(!r.success)return sock.sendMessage(jid,{text:`❌ Download failed: ${r.error}`},{quoted:m});
   const buf=await downloadToFile(r.videoUrl);
-  await sock.sendMessage(jid,{video:buf,mimetype:'video/mp4',caption:`📘 Facebook Video | 🦊 ${getBotName()}`},{quoted:m});
+  await sock.sendMessage(jid,{video:buf,mimetype:'video/mp4',caption:`📘 Facebook Video | 🤖 ${getBotName()}`},{quoted:m});
  }};

@@ -53,12 +53,12 @@ function getMenuStyle() {
 
 function getMenuLocalFile() {
     const candidates = [
+        path.join(process.cwd(), 'data', 'wishbot_menu_custom.gif'),
+        path.join(process.cwd(), 'data', 'wishbot_menu_custom.jpg'),
+        // Legacy custom-image filenames from before the WISHBOT rebrand.
         path.join(process.cwd(), 'data', 'foxybot_menu_custom.gif'),
         path.join(process.cwd(), 'data', 'foxybot_menu_custom.jpg'),
-        path.join(__dirname, '../menus/media/foxybot.gif'),
-        path.join(__dirname, '../menus/media/foxybot.jpg'),
-        path.join(__dirname, '../media/foxybot.gif'),
-        path.join(__dirname, '../media/foxybot.jpg'),
+        path.join(__dirname, '../menus/media/wishbot.svg'),
     ];
     for (const p of candidates) {
         if (fs.existsSync(p)) return p;
@@ -83,7 +83,7 @@ function getMenuImageStatus() {
     const localFile = getMenuLocalFile();
     const fileName = localFile ? path.basename(localFile) : null;
     const isCustomFile = localFile &&
-        (localFile.includes('foxybot_menu_custom.jpg') || localFile.includes('foxybot_menu_custom.gif'));
+        (localFile.includes('wishbot_menu_custom') || localFile.includes('foxybot_menu_custom'));
 
     if (!data) {
         if (!localFile || !isCustomFile) return 'Default';
@@ -246,7 +246,7 @@ function getChatbotState() {
         const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
         const mode = cfg.mode || 'off';
         if (mode === 'off') return 'OFF';
-        const name = cfg.chatbotName || 'W.O.L.F';
+        const name = cfg.chatbotName || 'Othuoma';
         const model = cfg.preferredModel || 'gpt';
         const dmCount = (cfg.allowedDMs || []).length;
         const gcCount = (cfg.allowedGroups || []).length;
@@ -518,7 +518,7 @@ export default {
             body += `└─⧭⊷\n`;
 
             body += `\n🕒 *Updated:* ${new Date().toLocaleString()}\n`;
-            body += `\n🦊 *POWERED BY ${(global.OWNER_NAME || 'Othuoma').toUpperCase()} TECH* 🦊`;
+            body += `\n🤖 *POWERED BY ${(global.OWNER_NAME || 'Othuoma').toUpperCase()} TECH* 🤖`;
 
             // ── Combine and send ──────────────────────────────────────────
             const fullText = createReadMoreEffect(fadedHeader, body);

@@ -93,7 +93,7 @@ async function generateSteelLogo(text) {
   // Add welding and metal texture
   addMetalTexture(ctx, width, height);
 
-  // Add Silent Wolf signature
+  // Add WISHBOT signature
   addSignature(ctx, width, height);
 
   addWatermark(ctx, width, height);
@@ -339,7 +339,7 @@ function addMetalTexture(ctx, width, height) {
 }
 
 /**
- * Add Silent Wolf signature
+ * Add WISHBOT signature
  */
 function addSignature(ctx, width, height) {
   ctx.save();

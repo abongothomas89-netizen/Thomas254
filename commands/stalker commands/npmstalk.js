@@ -45,7 +45,7 @@ export default {
       const created = d.created || d.time?.created ? new Date(d.created || d.time.created).toLocaleDateString() : 'N/A';
       const modified = d.modified || d.time?.modified ? new Date(d.modified || d.time?.modified).toLocaleDateString() : 'N/A';
 
-      const caption = `┌─⧭⊷ 📦 *NPM PACKAGE INFO*\n│\n├◆ *📦 Package:* ${name}\n├◆ *🔢 Version:* ${version}\n├◆ *📝 Description:* ${description}\n├◆ *👤 Author:* ${author}\n├◆ *📄 License:* ${license}\n├◆ *🏷️ Keywords:* ${keywords}${downloads !== 'N/A' ? `\n├─⊷ *📊 Downloads:* ${downloads}` : ''}\n├◆ *📅 Created:* ${created}\n├◆ *🔄 Updated:* ${modified}\n├◆ *🌐 Homepage:* ${homepage}\n│\n└─⧭⊷\n> 🦊 *${getBotName()} STALKER*`;
+      const caption = `┌─⧭⊷ 📦 *NPM PACKAGE INFO*\n│\n├◆ *📦 Package:* ${name}\n├◆ *🔢 Version:* ${version}\n├◆ *📝 Description:* ${description}\n├◆ *👤 Author:* ${author}\n├◆ *📄 License:* ${license}\n├◆ *🏷️ Keywords:* ${keywords}${downloads !== 'N/A' ? `\n├─⊷ *📊 Downloads:* ${downloads}` : ''}\n├◆ *📅 Created:* ${created}\n├◆ *🔄 Updated:* ${modified}\n├◆ *🌐 Homepage:* ${homepage}\n│\n└─⧭⊷\n> 🤖 *${getBotName()} STALKER*`;
 
       await sock.sendMessage(jid, { text: caption }, { quoted: m });
       await sock.sendMessage(jid, { react: { text: '✅', key: m.key } });

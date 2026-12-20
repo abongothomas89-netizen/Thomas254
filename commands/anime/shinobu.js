@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".shinobu",
   async execute(sock, m) {
-    return sendAnime(sock, m, "shinobu", ({ sender, target, tag }) => `🦋 *SHINOBU* 🦋\nShinobu source is down — random waifu instead! ✨🦊`);
+    return sendAnime(sock, m, "shinobu", ({ sender, target, tag }) => `🦋 *SHINOBU* 🦋\nShinobu source is down — random waifu instead! ✨🤖`);
   },
 };

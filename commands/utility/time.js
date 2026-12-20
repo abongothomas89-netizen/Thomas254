@@ -1,4 +1,4 @@
-// .time [city] — defaults to Africa/Nairobi (foxy's timezone), not UTC.
+// .time [city] — defaults to Africa/Nairobi (wishbot's timezone), not UTC.
 // Uses built-in Intl instead of moment-timezone so a missing/renamed
 // dependency can never break the command, and never prints "undefined".
 
@@ -43,7 +43,7 @@ export default {
 
         if (!zone) {
             return sock.sendMessage(jid, {
-                text: `🦊❌ Othuoma couldn't find *${query}* in its star map.\nTry: ${PREFIX}time Nairobi | ${PREFIX}time Tokyo | ${PREFIX}time New York`
+                text: `🤖❌ Othuoma couldn't find *${query}* in its star map.\nTry: ${PREFIX}time Nairobi | ${PREFIX}time Tokyo | ${PREFIX}time New York`
             }, { quoted: m });
         }
 
@@ -58,7 +58,7 @@ export default {
             const label = zone === 'Africa/Nairobi' ? 'Nairobi, Kenya' : zone.replace(/_/g, ' ');
 
             const reply =
-                `🌙🦊 *Othuoma Time* 🦊🌙\n` +
+                `🌙🤖 *Othuoma Time* 🤖🌙\n` +
                 `━━━━━━━━━━━━━━━━━━\n` +
                 `📍 Location: *${label}*\n` +
                 `📅 Date: ${date}\n` +
@@ -70,7 +70,7 @@ export default {
         } catch (err) {
             console.error('[time]', err.message);
             await sock.sendMessage(jid, {
-                text: '🦊⚠️ Othuoma tripped over the clock… try again later.'
+                text: '🤖⚠️ Othuoma tripped over the clock… try again later.'
             }, { quoted: m });
         }
     }

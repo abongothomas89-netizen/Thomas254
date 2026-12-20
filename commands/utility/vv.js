@@ -9,7 +9,7 @@ import { extractQuotedContext, retrieveViewOnce } from '../../lib/viewOnce.js';
 // via .setvvcaption never applied.
 
 function defaultCaption() {
-    return `*Retrieved by ${getBotName()}* 🦊`;
+    return `*Retrieved by ${getBotName()}* 🤖`;
 }
 
 async function loadCaptionPref(chatId) {

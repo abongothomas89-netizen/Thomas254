@@ -104,7 +104,7 @@ export default {
             `✅ *Sent:*   ${sent}\n` +
             `❌ *Failed:* ${failed}\n` +
             `│\n` +
-            `🦊 _${getOwnerName().toUpperCase()} TECH_`;
+            `🤖 _${getOwnerName().toUpperCase()} TECH_`;
 
         try {
             await sock.sendMessage(chatId, { text: summary, edit: statusMsg.key });

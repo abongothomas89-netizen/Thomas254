@@ -3,7 +3,7 @@ import { createYtHandler } from '../../lib/ytDownloader.js';
 
 export default {
   name: 'yta3',
-  aliases: ['wolfyta3', 'yta2'],
+  aliases: ['wishyta3', 'yta2'],
   description: 'Download audio via Othuoma API',
   category: 'Downloader',
   execute: createYtHandler({ mode: 'audio', document: false, label: 'YTA3' }),

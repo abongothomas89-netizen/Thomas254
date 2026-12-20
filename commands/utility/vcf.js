@@ -63,9 +63,9 @@ function getDisplayName(participant, sock) {
 }
 
 const RANDOM_EMOJIS = [
-    '🦊', '🔥', '⚡', '💎', '🌟', '✨', '🎯', '🦁', '🐉', '🌙',
+    '🤖', '🔥', '⚡', '💎', '🌟', '✨', '🎯', '🦁', '🐉', '🌙',
     '💫', '🗡️', '🛡️', '👑', '🎭', '🌀', '💠', '🔮', '🧿', '❄️',
-    '🌊', '🍀', '🦅', '🐍', '🦊', '🐾', '💀', '🎪', '🏴', '⭐',
+    '🌊', '🍀', '🦅', '🐍', '🤖', '🐾', '💀', '🎪', '🏴', '⭐',
     '🌸', '🦋', '🔱', '🎖️', '🏆', '💥', '🌈', '🎩', '🧨', '🃏',
     '🦇', '🐲', '🦈', '🦂', '🕷️', '🐧', '🦌', '🦎', '🐊', '🦉'
 ];
@@ -143,14 +143,14 @@ export default {
             }
 
             const safeGroupName = groupName.replace(/[^a-zA-Z0-9 ]/g, '_').trim();
-            let caption = `📇 *${count}* contacts saved as *${brandName}*\n🦊 From: *${groupName}*\n✨ Each contact has a unique emoji + number`;
+            let caption = `📇 *${count}* contacts saved as *${brandName}*\n🤖 From: *${groupName}*\n✨ Each contact has a unique emoji + number`;
             if (skipped > 0) {
                 caption += `\n_${skipped} members had unavailable numbers_`;
             }
 
             await sock.sendMessage(chatId, {
                 document: Buffer.from(vcfContent),
-                fileName: `${safeGroupName}_FOXY.vcf`,
+                fileName: `${safeGroupName}_WISHBOT.vcf`,
                 mimetype: 'text/vcard',
                 caption: caption
             }, { quoted: msg });

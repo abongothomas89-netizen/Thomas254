@@ -1,7 +1,7 @@
 // ====== commands/ai/chatbot.js ======
-// FOXY Chatbot — a public-facing AI assistant for group chats and DMs.
+// WISHBOT Chatbot — a public-facing AI assistant for group chats and DMs.
 //
-// Unlike Fox AI (lib/wolfai.js) which is a private JARVIS for the owner,
+// Unlike Wish AI (lib/wishai.js) which is a private JARVIS for the owner,
 // the chatbot is designed for regular users.  It responds to free-form text
 // in groups and DMs when chatbot mode is active.
 //
@@ -17,7 +17,7 @@
 // Config stored in data/chatbot/chatbot_config_<botId>.json:
 //   mode           — off | on | groups | dms | both
 //   preferredModel — which AI model to try first
-//   chatbotName    — the chatbot's display name (default: "FOXY")
+//   chatbotName    — the chatbot's display name (default: "WISHBOT")
 //   allowedGroups  — whitelist of group JIDs (if set, only these groups)
 //   allowedDMs     — whitelist of DM numbers (if set, only these contacts)
 //   stats          — running counters for total queries and media actions
@@ -37,8 +37,8 @@ import { callAIChat, isLeak } from '../../lib/aiHelper.js';
 const DATA_DIR         = './data/chatbot';
 const CONVERSATIONS_DIR = path.join(DATA_DIR, 'conversations');
 
-// Default chatbot display name. Legacy stored names (W.O.L.F / WOLF) are
-// migrated to FOXY so old configs don't keep showing wolf branding.
+// Default chatbot display name. Legacy stored names are
+// migrated to WISHBOT so old configs don't keep showing wish branding.
 const DEFAULT_CHATBOT_NAME = 'Othuoma';
 function getChatbotName(config) {
   const name = String(config?.chatbotName || '').trim();
@@ -152,8 +152,8 @@ const MEDIA_PROMPTS = {
 const INTENT_PATTERNS = {
   image: {
     vaguePatterns: [
-      /^(?:can you |could you |(?:wolf|foxy),?\s+)?(?:generate|create|make|draw|design|paint|sketch)\s+(?:an?\s+)?(?:image|picture|photo|art|artwork|illustration|pic|img|drawing|painting)\s*\??$/i,
-      /^(?:can you |could you |(?:wolf|foxy),?\s+)?(?:generate|create|make|draw|design)\s+(?:for me|something|an image|a picture)\s*\??$/i,
+      /^(?:can you |could you |(?:wish|wishbot),?\s+)?(?:generate|create|make|draw|design|paint|sketch)\s+(?:an?\s+)?(?:image|picture|photo|art|artwork|illustration|pic|img|drawing|painting)\s*\??$/i,
+      /^(?:can you |could you |(?:wish|wishbot),?\s+)?(?:generate|create|make|draw|design)\s+(?:for me|something|an image|a picture)\s*\??$/i,
       /^(?:i want|i need|i'd like)\s+(?:an?\s+)?(?:image|picture|photo|art|drawing)\s*\.?$/i,
       /^(?:generate|create|make|draw)\s+(?:an?\s+)?(?:image|picture|photo)\s*\??$/i
     ],
@@ -162,32 +162,32 @@ const INTENT_PATTERNS = {
       /^(?:generate|create|make|draw|design|paint|sketch)\s+(?:me\s+)?(?:an?\s+)?.{5,}/i,
       /(?:image|picture|photo|art|drawing|painting)\s+(?:of|about|for|with)\s+.{3,}/i,
       /^imagine\s+.{3,}/i,
-      /^(?:can you |please |(?:wolf|foxy),?\s+)?(?:generate|create|make|draw|design)\s+(?:an?\s+)?(?:image|picture|photo)\s+(?:of|about|for|with|showing)\s+.{3,}/i
+      /^(?:can you |please |(?:wish|wishbot),?\s+)?(?:generate|create|make|draw|design)\s+(?:an?\s+)?(?:image|picture|photo)\s+(?:of|about|for|with|showing)\s+.{3,}/i
     ],
     extractQuery: (text) => {
       let query = text;
-      query = query.replace(/^(?:can you |could you |please |(?:wolf|foxy),?\s+)?(?:generate|create|make|draw|design|paint|sketch)\s+(?:me\s+)?(?:an?\s+)?(?:image|picture|photo|art|artwork|illustration|pic|img|drawing|painting)\s*(?:of|about|for|with|showing)?\s*/i, '');
+      query = query.replace(/^(?:can you |could you |please |(?:wish|wishbot),?\s+)?(?:generate|create|make|draw|design|paint|sketch)\s+(?:me\s+)?(?:an?\s+)?(?:image|picture|photo|art|artwork|illustration|pic|img|drawing|painting)\s*(?:of|about|for|with|showing)?\s*/i, '');
       query = query.replace(/^imagine\s+/i, '');
-      query = query.replace(/^(?:can you |could you |please |(?:wolf|foxy),?\s+)?(?:generate|create|make|draw|design|paint|sketch)\s+(?:me\s+)?(?:an?\s+)?/i, '');
+      query = query.replace(/^(?:can you |could you |please |(?:wish|wishbot),?\s+)?(?:generate|create|make|draw|design|paint|sketch)\s+(?:me\s+)?(?:an?\s+)?/i, '');
       return query.trim();
     },
     command: 'imagine'
   },
   playAudio: {
     vaguePatterns: [
-      /^(?:can you |could you |(?:wolf|foxy),?\s+)?(?:play|sing|find)\s+(?:a\s+)?(?:song|music|something|audio)\s*\??$/i,
+      /^(?:can you |could you |(?:wish|wishbot),?\s+)?(?:play|sing|find)\s+(?:a\s+)?(?:song|music|something|audio)\s*\??$/i,
       /^(?:play|sing)\s+(?:me\s+)?(?:something|a song|music)\s*\??$/i,
       /^(?:i want to (?:hear|listen to)|let me hear)\s+(?:a\s+)?(?:song|music|something)\s*\??$/i
     ],
     specificPatterns: [
       /^(?:play|sing|find me|put on|listen to)\s+(?:the\s+)?(?:song\s+)?(?!(?:a\s+)?(?:song|music|something|audio)\s*\??$).{3,}/i,
-      /^(?:can you |please |(?:wolf|foxy),?\s+)?(?:play|sing|find me|put on)\s+(?!(?:a\s+)?(?:song|music|something)\s*\??$).{3,}/i,
+      /^(?:can you |please |(?:wish|wishbot),?\s+)?(?:play|sing|find me|put on)\s+(?!(?:a\s+)?(?:song|music|something)\s*\??$).{3,}/i,
       /^(?:play|download)\s+(?:me\s+)?(?:the\s+)?(?:song|music|audio|mp3)\s+.{3,}/i,
       /^(?:i want to (?:hear|listen)|let me hear|play me)\s+.{3,}/i
     ],
     extractQuery: (text) => {
       let query = text;
-      query = query.replace(/^(?:can you |could you |please |(?:wolf|foxy),?\s+)?(?:play|sing|find me|put on|listen to|download)\s+(?:me\s+)?(?:the\s+)?(?:song|music|track|audio|mp3)?\s*/i, '');
+      query = query.replace(/^(?:can you |could you |please |(?:wish|wishbot),?\s+)?(?:play|sing|find me|put on|listen to|download)\s+(?:me\s+)?(?:the\s+)?(?:song|music|track|audio|mp3)?\s*/i, '');
       query = query.replace(/^(?:i want to (?:hear|listen)|let me hear|play me)\s+/i, '');
       query = query.replace(/\s+(?:on youtube|from youtube|for me|please)$/i, '');
       return query.trim();
@@ -196,19 +196,19 @@ const INTENT_PATTERNS = {
   },
   playVideo: {
     vaguePatterns: [
-      /^(?:can you |could you |(?:wolf|foxy),?\s+)?(?:play|download|get|find|show)\s+(?:a\s+)?(?:video|vid|clip)\s*\??$/i,
+      /^(?:can you |could you |(?:wish|wishbot),?\s+)?(?:play|download|get|find|show)\s+(?:a\s+)?(?:video|vid|clip)\s*\??$/i,
       /^(?:i want to (?:watch|see)|let me (?:watch|see)|show me)\s+(?:a\s+)?(?:video|something)\s*\??$/i
     ],
     specificPatterns: [
       /^(?:play|download|get|find|show)\s+(?:the\s+)?(?:video|vid|clip|movie)\s+(?:of|about|for)?\s*.{3,}/i,
       /^(?:play|download|get|find|show)\s+(?:me\s+)?(?:the\s+)?video\s+.{3,}/i,
-      /^(?:can you |please |(?:wolf|foxy),?\s+)?(?:play|download|get|show)\s+(?:the\s+)?(?:video|vid)\s+.{3,}/i,
+      /^(?:can you |please |(?:wish|wishbot),?\s+)?(?:play|download|get|show)\s+(?:the\s+)?(?:video|vid)\s+.{3,}/i,
       /^(?:i want to (?:watch|see)|let me (?:watch|see)|show me)\s+.{3,}/i,
       /^(?:play|download)\s+.{3,}\s+video$/i
     ],
     extractQuery: (text) => {
       let query = text;
-      query = query.replace(/^(?:can you |could you |please |(?:wolf|foxy),?\s+)?(?:play|download|get|find|show)\s+(?:me\s+)?(?:the\s+)?(?:video|vid|clip|movie)\s*(?:of|about|for)?\s*/i, '');
+      query = query.replace(/^(?:can you |could you |please |(?:wish|wishbot),?\s+)?(?:play|download|get|find|show)\s+(?:me\s+)?(?:the\s+)?(?:video|vid|clip|movie)\s*(?:of|about|for)?\s*/i, '');
       query = query.replace(/^(?:i want to (?:watch|see)|let me (?:watch|see)|show me)\s+/i, '');
       query = query.replace(/\s+(?:video|vid|clip)$/i, '');
       query = query.replace(/\s+(?:on youtube|from youtube|for me|please)$/i, '');
@@ -218,7 +218,7 @@ const INTENT_PATTERNS = {
   },
   song: {
     vaguePatterns: [
-      /^(?:can you |could you |(?:wolf|foxy),?\s+)?(?:download|get|send|give)\s+(?:me\s+)?(?:a\s+)?(?:song|music|audio)\s*\??$/i
+      /^(?:can you |could you |(?:wish|wishbot),?\s+)?(?:download|get|send|give)\s+(?:me\s+)?(?:a\s+)?(?:song|music|audio)\s*\??$/i
     ],
     specificPatterns: [
       /^(?:download|get)\s+(?:the\s+)?(?:song|music|audio|mp3)\s+.{3,}/i,
@@ -470,7 +470,7 @@ async function getAIResponse(query, conversation, preferredModel = 'gpt', botNam
 function cleanAIResponse(text, botName = DEFAULT_CHATBOT_NAME) {
   if (!text) return '';
   // Prompt-leak guard: never show echoed instructions/context to users.
-  if (isLeak(text)) return `I'm ${botName}, an AI assistant by Othuoma Tech. How can I help? 🦊`;
+  if (isLeak(text)) return `I'm ${botName}, an AI assistant by Othuoma Tech. How can I help? 🤖`;
   const n        = botName;
   const nEscaped = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -496,13 +496,13 @@ function cleanAIResponse(text, botName = DEFAULT_CHATBOT_NAME) {
   text = text.replace(/\bbuilt by (OpenAI|Google|Anthropic|Microsoft|Meta|xAI)\b/gi, 'built by Othuoma Tech');
   text = text.replace(/\btrained by (OpenAI|Google|Anthropic|Microsoft|Meta|xAI)\b/gi, 'trained by Othuoma Tech');
 
-  // Remove legacy wolf branding from AI output
+  // Remove legacy wish branding from AI output
   text = text.replace(/\bW\.?O\.?L\.?F\.?\b/gi, n);
   text = text.replace(/\b(Silent\s+Wolf\s*AI|Silent\s+Wolf|Wolf\s*AI|WolfAI|Wolf\s*Chat|Wolf\s*Bot)\b/gi, n);
   text = text.replace(/\b(Wolf\s*Tech|WOLFTECH(?:-254)?)\b/gi, 'Othuoma Tech');
   text = text.replace(/\b(I'?m|I am|This is|name is)\s+Wolf\b/gi, `$1 ${n}`);
 
-  // Collapse repeated bot name ("FOXY FOXY" → "FOXY")
+  // Collapse repeated bot name ("WISHBOT WISHBOT" → "WISHBOT")
   text = text.replace(new RegExp(`(${nEscaped}[\\s,]*){2,}`, 'g'), `${n} `);
   text = text.replace(/\n\s*\n\s*\n/g, '\n\n');
   return text.trim();
@@ -611,7 +611,7 @@ function createSilentSock(sock, chatId, originalMsg) {
 
           // Always allow media with captions — prepend a user-friendly header
           if (content.image || content.video || content.audio || content.document || content.sticker) {
-            if (content.caption) content.caption = `🦊 Here is your result!\n\n${content.caption}`;
+            if (content.caption) content.caption = `🤖 Here is your result!\n\n${content.caption}`;
             return target.sendMessage(jid, content, options);
           }
 
@@ -733,7 +733,7 @@ export async function handleChatbotMessage(sock, msg, commandsMap) {
 
     // User cancelled the action
     if (CANCEL_WORDS.includes(userText.toLowerCase()) || userText.length < 3) {
-      await sock.sendMessage(chatId, { text: `🦊 Alright, cancelled!` }, { quoted: msg });
+      await sock.sendMessage(chatId, { text: `🤖 Alright, cancelled!` }, { quoted: msg });
       return true;
     }
 
@@ -761,7 +761,7 @@ export async function handleChatbotMessage(sock, msg, commandsMap) {
       setPendingAction(senderJid, chatId, intent.type, intent.command);
       const promptInfo = MEDIA_PROMPTS[intent.type];
       await sock.sendMessage(chatId, {
-        text: `🦊 ${promptInfo?.ask || 'Sure! What would you like?'}`
+        text: `🤖 ${promptInfo?.ask || 'Sure! What would you like?'}`
       }, { quoted: msg });
 
       // Record in conversation
@@ -798,7 +798,7 @@ export async function handleChatbotMessage(sock, msg, commandsMap) {
 
     if (!aiResult) {
       await sock.sendMessage(chatId, {
-        text: `🦊 _I'm having trouble connecting right now. Try again in a moment._`
+        text: `🤖 _I'm having trouble connecting right now. Try again in a moment._`
       }, { quoted: msg });
       return true;
     }
@@ -817,7 +817,7 @@ export async function handleChatbotMessage(sock, msg, commandsMap) {
     config.stats.modelsUsed[aiResult.model] = (config.stats.modelsUsed[aiResult.model] || 0) + 1;
     saveConfig(config);
 
-    await sock.sendMessage(chatId, { text: `🦊 ${finalResponse}` }, { quoted: msg });
+    await sock.sendMessage(chatId, { text: `🤖 ${finalResponse}` }, { quoted: msg });
     return true;
   } catch (error) {
     console.error(`[${botName}] Chat error:`, error.message);
@@ -846,7 +846,7 @@ export default {
   name: 'chatbot',
   description: 'Othuoma AI Chatbot System',
   category: 'ai',
-  aliases: ['foxychat', 'aichat', 'foxybot'],
+  aliases: ['wishchat', 'aichat', 'wishbot'],
   usage: 'chatbot <on|off|groups|dms|both|model>',
   ownerOnly: true,
 
@@ -868,7 +868,7 @@ export default {
 
       const chatbotName = getChatbotName(config);
       const helpText =
-        `┌─⧭⊷ 🦊 *${chatbotName} CHATBOT*\n\n└─⧭⊷` +
+        `┌─⧭⊷ 🤖 *${chatbotName} CHATBOT*\n\n└─⧭⊷` +
         `│ ${modeEmoji[config.mode] || '🔴'} Status: ${config.mode.toUpperCase()}\n` +
         `│ ${currentModel.icon} Model: ${currentModel.name}\n` +
         `│ 🏷️ Name: ${chatbotName}\n` +
@@ -940,7 +940,7 @@ export default {
     // ── Stats ────────────────────────────────────────────────────────────
     if (subCommand === 'stats') {
       const stats = config.stats || { totalQueries: 0, modelsUsed: {}, mediaActions: {} };
-      let statsText = `🦊 *${getChatbotName(config)} Stats*\n│\n\n` +
+      let statsText = `🤖 *${getChatbotName(config)} Stats*\n│\n\n` +
                       `📊 *Total Queries:* ${stats.totalQueries}\n` +
                       `🤖 *Model:* ${(AI_MODELS[config.preferredModel] || AI_MODELS.gpt).name}\n` +
                       `📡 *Mode:* ${config.mode.toUpperCase()}\n\n`;
@@ -994,7 +994,7 @@ export default {
 
       const cbName = getChatbotName(config);
       const settingsText =
-        `🦊 *${cbName} Settings*\n│\n\n` +
+        `🤖 *${cbName} Settings*\n│\n\n` +
         `🏷️ *Name:* ${cbName}\n` +
         `${modeEmoji[config.mode] || '🔴'} *Mode:* ${config.mode.toUpperCase()}\n` +
         `${model.icon} *Model:* ${model.name}\n` +

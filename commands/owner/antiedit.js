@@ -7,7 +7,7 @@ import { recordViewOnceBuffer } from '../../lib/viewOnce.js';
 const publicModeChatCooldowns = new Map();
 const PUBLIC_MODE_COOLDOWN_MS = 5000;
 
-// ── Antiedit box logger (matches Wolf bot log style) ─────────────────────────
+// ── Antiedit box logger (matches Wish bot log style) ─────────────────────────
 const _AE = {
     NB : '\x1b[1m\x1b[38;2;255;200;0m',   // bold yellow-gold
     N  : '\x1b[38;2;255;200;0m',
@@ -203,7 +203,7 @@ function getExtensionFromMime(mimetype) {
 }
 
 // .vv fallback: antiedit often already downloaded the view-once buffer.
-globalThis.__foxyAntieditMedia = (stanzaId, chatId, type) => {
+globalThis.__wishbotAntieditMedia = (stanzaId, chatId, type) => {
     try {
         if (stanzaId) for (const [k, v] of antieditState.mediaCache) if (k.startsWith(stanzaId + '_v')) return { ...v, match: 'exact' };
         const recent = [...antieditState.mediaCache.values()].reverse()

@@ -1,4 +1,4 @@
-import { THEME_COLORS, isGroupAdmin, isOwner } from '../../lib/wolfFeatures.js';
+import { THEME_COLORS, isGroupAdmin, isOwner } from '../../lib/wishFeatures.js';
 import { setChatColorScheme, clearChatTheme } from '../../lib/chatTheme.js';
 
 export default {

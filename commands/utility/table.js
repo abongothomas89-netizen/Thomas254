@@ -1,8 +1,8 @@
-import { parseTableInput } from '../../lib/wolfFeatures.js';
+import { parseTableInput } from '../../lib/wishFeatures.js';
 
 export default {
   name: 'table',
-  aliases: ['mdtable', 'wolftable'],
+  aliases: ['mdtable', 'wishtable'],
   description: 'Send a native WhatsApp table (wolfmd)',
   category: 'utility',
   usage: 'table Name,Score; Othuoma,10; Othuoma,8',

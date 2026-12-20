@@ -23,7 +23,7 @@ export default {
         hashes[algo] = crypto.createHash(algo).update(input).digest('hex');
       }
 
-      const hmacSha256 = crypto.createHmac('sha256', 'foxybot').update(input).digest('hex');
+      const hmacSha256 = crypto.createHmac('sha256', 'wishbot').update(input).digest('hex');
       const base64 = Buffer.from(input).toString('base64');
 
       let result = `┌─⧭⊷ 🔐 *HASH GENERATOR*\n│\n\n└─⧭⊷`;

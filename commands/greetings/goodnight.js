@@ -16,7 +16,7 @@ export default {
       const jid = m.key.remoteJid;
       const sender = m.key.participant || jid;
 
-      // 🦊 Image path (search in local and parent media dirs)
+      // 🤖 Image path (search in local and parent media dirs)
       const img1 = path.join(__dirname, "media", "image.png");
       const img2 = path.join(__dirname, "../media", "image.png");
       const imagePath = fs.existsSync(img1) ? img1 : fs.existsSync(img2) ? img2 : null;
@@ -51,11 +51,11 @@ export default {
         captionMention = `@${sender.split("@")[0]}`;
       }
 
-      // 🦊 Border + caption (with a soul-tingling line)
+      // 🤖 Border + caption (with a soul-tingling line)
       const caption = `
-🌑🦊════════════🌑🦊
-🦊 GOOD NIGHT, ${captionMention} 🦊
-🌑🦊════════════🌑🦊
+🌑🤖════════════🌑🤖
+🤖 GOOD NIGHT, ${captionMention} 🤖
+🌑🤖════════════🌑🤖
 
 Rest your bones, mortal. The guardian watches as the world exhales.
 Dream well — or dream wisely, for I am the velvet shadow that lingers at the edge of sleep.
@@ -63,10 +63,10 @@ Under my moonlit gaze, even your bravest thoughts shiver. Let your soul remember
 Sleep... while you can.
 
 _"The hunt sleeps, but the watcher never truly rests."_ 🐾
-🌑🦊════════════🌑🦊
+🌑🤖════════════🌑🤖
 `.trim();
 
-      // 🦊 Send image + caption if available, otherwise fallback to text
+      // 🤖 Send image + caption if available, otherwise fallback to text
       if (imagePath) {
         await sock.sendMessage(
           jid,

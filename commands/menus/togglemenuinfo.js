@@ -55,7 +55,7 @@
 //     // Get the CURRENT menu style dynamically
 //     const currentMenuStyle = await getCurrentMenuStyle();
     
-//     console.log(`🦊 [TOGGLEMENUINFO] Owner ${cleaned.cleanNumber} toggling menu style ${currentMenuStyle}`);
+//     console.log(`🤖 [TOGGLEMENUINFO] Owner ${cleaned.cleanNumber} toggling menu style ${currentMenuStyle}`);
 
 //     // Check if the current menu is toggleable (5, 6, or 7)
 //     if (![5, 6, 7].includes(currentMenuStyle)) {
@@ -99,7 +99,7 @@
 //       await sock.sendMessage(
 //         jid,
 //         { 
-//           text: `🦊 *Menu Style ${currentMenuStyle} Info Toggles*\n\n*Current Status:*\n${fields}\n\n*Usage:* ${PREFIX}togglemenuinfo <field>\n\n*Available fields:* user, owner, mode, host, speed, prefix, uptime, version, usage, ram${ownerNote}` 
+//           text: `🤖 *Menu Style ${currentMenuStyle} Info Toggles*\n\n*Current Status:*\n${fields}\n\n*Usage:* ${PREFIX}togglemenuinfo <field>\n\n*Available fields:* user, owner, mode, host, speed, prefix, uptime, version, usage, ram${ownerNote}` 
 //         },
 //         { 
 //           quoted: m // Reply format
@@ -213,7 +213,7 @@ export default {
     // Get the CURRENT menu style dynamically
     const currentMenuStyle = await getCurrentMenuStyle();
     
-    console.log(`🦊 [TOGGLEMENUINFO] Owner ${cleaned.cleanNumber} toggling menu style ${currentMenuStyle}`);
+    console.log(`🤖 [TOGGLEMENUINFO] Owner ${cleaned.cleanNumber} toggling menu style ${currentMenuStyle}`);
 
     // Check if the current menu is toggleable (5, 6, or 7)
     if (![5, 6, 7].includes(currentMenuStyle)) {
@@ -280,7 +280,7 @@ export default {
         }).join("\n");
       };
       
-      let toggleList = `*🦊 Menu Style ${currentMenuStyle} Info Toggles*\n\n`;
+      let toggleList = `*🤖 Menu Style ${currentMenuStyle} Info Toggles*\n\n`;
       toggleList += `*👤 Basic Info:*\n${formatFieldList(basicFields)}\n\n`;
       toggleList += `*📅 Time & Date:*\n${formatFieldList(timeFields)}\n\n`;
       toggleList += `*⚡ Performance:*\n${formatFieldList(performanceFields)}\n\n`;

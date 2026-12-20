@@ -147,7 +147,7 @@
 //         }
 //       } else {
 //         resultText += `\n🎉 *All ${successful} members are now admins!*\n`;
-//         resultText += `Everyone got Alpha rank! 🦊`;
+//         resultText += `Everyone got Alpha rank! 🤖`;
 //       }
 
 //       await sock.sendMessage(jid, { 
@@ -309,7 +309,7 @@ export default {
           if (failedUsers.length > 5) resultText += ` and ${failedUsers.length - 5} more`;
         }
       } else {
-        resultText += `\n🎉 *All ${successful} members are now Alpha rank!* 🦊\n`;
+        resultText += `\n🎉 *All ${successful} members are now Alpha rank!* 🤖\n`;
         resultText += `The pack has grown stronger! 💪`;
       }
 

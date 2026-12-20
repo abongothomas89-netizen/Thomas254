@@ -5,9 +5,9 @@ const CONFIG_DB_KEY = 'reactowner_config';
 
 function loadConfig() {
     try {
-        return supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: '🦊' });
+        return supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: '🤖' });
     } catch {}
-    return { enabled: false, emoji: '🦊' };
+    return { enabled: false, emoji: '🤖' };
 }
 
 function saveConfig(config) {
@@ -21,7 +21,7 @@ export function isReactOwnerEnabled() {
 }
 
 export function getReactOwnerEmoji() {
-    return loadConfig().emoji || '🦊';
+    return loadConfig().emoji || '🤖';
 }
 
 export async function handleReactOwner(sock, msg) {
@@ -47,7 +47,7 @@ export async function handleReactOwner(sock, msg) {
         if (!isFromMe) return;
 
         await sock.sendMessage(remoteJid, {
-            react: { text: config.emoji || '🦊', key: msg.key }
+            react: { text: config.emoji || '🤖', key: msg.key }
         });
     } catch {}
 }
@@ -65,9 +65,9 @@ export default {
 
         if (!args[0]) {
             const status = config.enabled ? '✅ ON' : '❌ OFF';
-            const emoji = config.emoji || '🦊';
+            const emoji = config.emoji || '🤖';
             return await sock.sendMessage(chatId, {
-                text: `┌─⧭⊷ 🦊 *REACT OWNER*\n│\n│ Status: ${status}\n│ Emoji: ${emoji}\n│\n├◆ *reactowner on*\n│  └⊷ Enable auto-react\n├◆ *reactowner off*\n│  └⊷ Disable auto-react\n├◆ *reactowner emoji <emoji>*\n│  └⊷ Change emoji\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
+                text: `┌─⧭⊷ 🤖 *REACT OWNER*\n│\n│ Status: ${status}\n│ Emoji: ${emoji}\n│\n├◆ *reactowner on*\n│  └⊷ Enable auto-react\n├◆ *reactowner off*\n│  └⊷ Disable auto-react\n├◆ *reactowner emoji <emoji>*\n│  └⊷ Change emoji\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
             });
         }
 
@@ -77,7 +77,7 @@ export default {
             config.enabled = true;
             saveConfig(config);
             return await sock.sendMessage(chatId, {
-                text: `✅ *React Owner enabled!*\n\nEmoji: ${config.emoji || '🦊'}\n_Bot will react to your group messages_`
+                text: `✅ *React Owner enabled!*\n\nEmoji: ${config.emoji || '🤖'}\n_Bot will react to your group messages_`
             });
         }
 
@@ -93,7 +93,7 @@ export default {
             const newEmoji = args.slice(1).join(' ').trim();
             if (!newEmoji) {
                 return await sock.sendMessage(chatId, {
-                    text: `┌─⧭⊷ ⚠️ *REACT OWNER*\n│\n├◆ *reactowner emoji 🦊*\n│  └⊷ Provide an emoji\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
+                    text: `┌─⧭⊷ ⚠️ *REACT OWNER*\n│\n├◆ *reactowner emoji 🤖*\n│  └⊷ Provide an emoji\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
                 });
             }
             config.emoji = newEmoji;

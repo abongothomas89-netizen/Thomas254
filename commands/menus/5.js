@@ -34,7 +34,7 @@
       
 //     } catch (error) {}
     
-//     return 'FOXY BOT';
+//     return 'WISHBOT';
 //   };
   
 //   // Get the current bot name
@@ -47,12 +47,12 @@
 //       key: {
 //         remoteJid: "status@broadcast",
 //         fromMe: false,
-//         id: "WOLF-X"
+//         id: "WISH-X"
 //       },
 //       message: {
 //         contactMessage: {
-//           displayName: "WOLF BOT",
-//           vcard: `BEGIN:VCARD\nVERSION:3.0\nN:Sy;Bot;;;\nFN:WOLF BOT\nitem1.TEL;waid=${jid}:${jid}\nitem1.X-ABLabel:Ponsel\nEND:VCARD`
+//           displayName: "WISHBOT",
+//           vcard: `BEGIN:VCARD\nVERSION:3.0\nN:Sy;Bot;;;\nFN:WISHBOT\nitem1.TEL;waid=${jid}:${jid}\nitem1.X-ABLabel:Ponsel\nEND:VCARD`
 //         }
 //       },
 //       participant: "0@s.whatsapp.net"
@@ -658,7 +658,7 @@
 // │  • deepseek+
 // │  • analyze
 // │  • suno
-// │  • foxybot
+// │  • wishbot
 // │  • videogen
 // │
 // ╰─⊷
@@ -764,7 +764,7 @@
 // │
 // ╰─⊷
 
-// 🦊 *POWERED BY WOLF TECH* 🦊`;
+// 🤖 *POWERED BY WISH TECH* 🤖`;
 
 //   // ========== APPLY "READ MORE" EFFECT ==========
 //   // Combine faded info section (visible) and commands (hidden) with "Read more"

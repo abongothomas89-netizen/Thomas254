@@ -21,7 +21,7 @@
     
 // //     // ====== HELP SECTION ======
 // //     if (args.length === 0 || args[0].toLowerCase() === 'help') {
-// //       const helpText = `🔍 *FOXY BOT AI SCANNER*\n\n` +
+// //       const helpText = `🔍 *WISHBOT AI SCANNER*\n\n` +
 // //         `🤖 *AI-powered content analysis for safety and moderation*\n\n` +
 // //         `📌 *Usage:*\n` +
 // //         `• \`${PREFIX}aiscanner your text here\` - Scan text\n` +
@@ -273,7 +273,7 @@
 // //       },
 // //       timeout: 30000,
 // //       headers: {
-// //         'User-Agent': 'Foxy Bot-AIScanner/1.0'
+// //         'User-Agent': 'WISHBOT-AIScanner/1.0'
 // //       }
 // //     });
     
@@ -335,7 +335,7 @@
 // //       },
 // //       timeout: 40000,
 // //       headers: {
-// //         'User-Agent': 'Foxy Bot-MediaScanner/1.0'
+// //         'User-Agent': 'WISHBOT-MediaScanner/1.0'
 // //       }
 // //     });
     
@@ -424,7 +424,7 @@
 // //   const emoji = mediaType === 'image' ? '🖼️' : 
 // //                 mediaType === 'video' ? '🎥' : '📝';
   
-// //   let resultText = `${emoji} *FOXY BOT AI SCANNER*\n\n`;
+// //   let resultText = `${emoji} *WISHBOT AI SCANNER*\n\n`;
   
 // //   // Content preview
 // //   if (mediaType) {
@@ -511,7 +511,7 @@
 // //   }
   
 // //   resultText += `\n\n🔍 *Scan completed at:* ${new Date().toLocaleTimeString()}`;
-// //   resultText += `\n⚡ *Powered by FOXY BOT AI*`;
+// //   resultText += `\n⚡ *Powered by WISHBOT AI*`;
   
 // //   return resultText;
 // // }

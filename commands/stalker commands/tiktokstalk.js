@@ -6,7 +6,7 @@ const API_PRIMARY  = 'https://apis.xwolf.space/api/stalk/tiktok';
 const API_FALLBACK = 'https://api.giftedtech.co.ke/api/stalk/tiktokstalk';
 
 async function fetchProfile(username) {
-    // ── Primary: xwolf API ──────────────────────────────────────────
+    // ── Primary: wish API ──────────────────────────────────────────
     try {
         const res = await axios.get(API_PRIMARY, {
             params: { username },
@@ -26,7 +26,7 @@ async function fetchProfile(username) {
                 verified:   d.verified  ?? false,
                 private:    d.privateAccount ?? false,
                 profileUrl: d.profileUrl || null,
-                source:     'xwolf'
+                source:     'wish'
             };
         }
     } catch {}
@@ -65,7 +65,7 @@ export default {
 
         if (!args || !args[0]) {
             return sock.sendMessage(jid, {
-                text: `┌─⧭⊷ 🔍 *TIKTOK STALKER*\n│\n├◆ *${prefix}tiktokstalk <username>*\n│  └⊷ Stalk a TikTok profile\n│\n├◆ *Example:*\n│  └⊷ ${prefix}tiktokstalk maskedwolf908\n│\n└─⧭⊷\n> *${getBotName()} STALKER*`
+                text: `┌─⧭⊷ 🔍 *TIKTOK STALKER*\n│\n├◆ *${prefix}tiktokstalk <username>*\n│  └⊷ Stalk a TikTok profile\n│\n├◆ *Example:*\n│  └⊷ ${prefix}tiktokstalk wishbot254\n│\n└─⧭⊷\n> *${getBotName()} STALKER*`
             }, { quoted: m });
         }
 
@@ -97,7 +97,7 @@ export default {
             lines.push(`├◆ *✅ Verified:* ${d.verified ? 'Yes ✔️' : 'No'}`);
             lines.push(`├◆ *🔒 Private:* ${d.private ? 'Yes' : 'No'}`);
             if (d.profileUrl) lines.push(`├◆ *🔗 Profile:* ${d.profileUrl}`);
-            lines.push(`│`, `> *Powered by Othuoma Tech*`, `> 🦊 *${getBotName()} STALKER*`);
+            lines.push(`│`, `> *Powered by Othuoma Tech*`, `> 🤖 *${getBotName()} STALKER*`);
 
             const caption = lines.join('\n');
 

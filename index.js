@@ -1,4 +1,4 @@
-//INNER-PEACE - SILENT WOLF
+//INNER-PEACE - WISHBOT
 
 // ── Silence Node.js process warnings before ANY imports run ──────────────────
 // NODE_NO_WARNINGS is the env-var equivalent of --no-warnings. Setting it here
@@ -26,7 +26,7 @@ process.on('warning', (warning) => {
     // All other warnings fall through to Node.js's default stderr output
 });
 
-// ====== FOXY BOT - ULTIMATE CLEAN EDITION (SPEED OPTIMIZED) ======
+// ====== WISHBOT - ULTIMATE CLEAN EDITION (SPEED OPTIMIZED) ======
 // This is the main entry point for the entire bot.
 // All WhatsApp communication flows through here via the Baileys library.
 //
@@ -36,7 +36,7 @@ process.on('warning', (warning) => {
 //   → command found in `commands` Map → cmd.execute() runs the actual feature
 //
 // Key library files this file talks to:
-//   lib/wolfai.js       — Fox AI DM assistant (natural language command execution)
+//   lib/wishai.js       — Wish AI DM assistant (natural language command execution)
 //   lib/botname.js      — reads/writes the bot's display name
 //   lib/commandButtons.js — wraps outgoing messages with interactive buttons
 //   lib/supabase.js     — database (stores config, session, media, etc.)
@@ -59,7 +59,7 @@ process.on('warning', (warning) => {
 // or prettify every line.  The raw originals are kept in `originalConsoleMethods`
 // so UltraCleanLogger can still write to the terminal without going through
 // the filter again (which would cause infinite recursion).
-//Silent Wolf
+//WISHBOT
 
 const originalConsoleMethods = {
     log: console.log,
@@ -112,7 +112,7 @@ const _noisyTokens = [
 
 const _importantTokens = [
     'command','┌','│','└','╔','║','╚',
-    '✅','❌','👥','👤','📊','🔧','🦊','🚀','⚠️',
+    '✅','❌','👥','👤','📊','🔧','🤖','🚀','⚠️',
     '📱','🗑️','📤','👑','🎯','🛡️','🎵','🎬','📘',
     '📷','💾','🔒','🔍','💬'
 ];
@@ -211,8 +211,8 @@ process.env.PINO_DISABLE = 'true';
 //   sudo-store.js     — manages the sudo (trusted helper) phone number list
 //   database.js       — Supabase/SQLite DB wrapper; stores all persistent config
 //   authState.js      — reads/writes WhatsApp session credentials from DB
-//   botname.js        — returns the current bot display name (e.g. "Silent Wolf")
-//   wolfai.js         — Fox AI assistant: handles natural-language DM commands
+//   botname.js        — returns the current bot display name (e.g. "WISHBOT")
+//   wishai.js         — Wish AI assistant: handles natural-language DM commands
 //   buttonMode.js     — toggle that wraps every bot reply with interactive buttons
 //   channelMode.js    — makes the bot appear to forward from a WA channel/newsletter
 //   musicMode.js      — Music Mode: auto-sends music clips in enabled groups
@@ -236,7 +236,7 @@ import { isSudoNumber, isSudoJid, getSudoMode, addSudoJid, mapLidToPhone, isSudo
 import supabaseDb, { setConfigBotId, isUsingWasm, forceBackup } from './lib/database.js';
 import { useSQLiteAuthState, getSessionStats } from './lib/authState.js';
 import { getBotName as _getBotName, clearBotNameCache } from './lib/botname.js';
-import WolfAI from './lib/wolfai.js';
+import WishAI from './lib/wishai.js';
 import { markConnectionOpen, isReplayMessage, getDrainStats } from './lib/quickConnect.js';
 import { isButtonModeEnabled } from './lib/buttonMode.js';
 import { createRemoteListFetcher, isAutoFollowEnabled } from './lib/remoteList.js';
@@ -725,9 +725,9 @@ import { initAntiedit, updateAntieditSock } from './commands/owner/antiedit.js';
 import { initStatusAntidelete, statusAntideleteStoreMessage, statusAntideleteHandleUpdate, updateStatusAntideleteSock } from './commands/owner/antideletestatus.js';
 import { initStatusReplyListener } from './lib/statusReplyListener.js';
 
-// Import W.O.L.F chatbot system
+// Import WISHBOT chatbot system
 // chatbot.js handles group chatbot mode (responds to all messages in a group, any user)
-// This is separate from Fox AI, which is the owner-only DM assistant in wolfai.js
+// This is separate from Wish AI, which is the owner-only DM assistant in wishai.js
 import { isChatbotActiveForChat, handleChatbotMessage } from './commands/ai/chatbot.js';
 
 // ====== SECTION 6: ENVIRONMENT & GLOBAL CONSTANTS ======
@@ -1163,7 +1163,7 @@ const STICKER_DELAY = 400;
 // const SEND_WELCOME_MESSAGE = true;
 // const GROUP_LINK = 'https://chat.whatsapp.com/G3RopQF1UcSD7AeoVsd6PG';
 // const GROUP_INVITE_CODE = GROUP_LINK.split('/').pop();
-// const GROUP_NAME = 'Foxy Bot Community';
+// const GROUP_NAME = 'WISHBOT Community';
 // const AUTO_JOIN_LOG_FILE = './auto_join_log.json';
 
 // ====== SILENCE BAILEYS ======
@@ -1240,7 +1240,7 @@ function _isLogSuppressed(msg) {
     return false;
 }
 
-// ── Cyberpunk Wolf colour palette ──────────────────────────────────────────
+// ── Cyberpunk Wish colour palette ──────────────────────────────────────────
 const _G    = '\x1b[38;2;255;110;0m';       // #00FF9C  neon green (primary)
 const _GB   = '\x1b[1m\x1b[38;2;255;110;0m';
 const _GD   = '\x1b[2m\x1b[38;2;255;110;0m';
@@ -1398,7 +1398,7 @@ function _boxRow(DOT, D, N, W, R, lbl, val) {
     return `  ${DOT}  ${D}${lbl}${pad}${R}${N}:${R} ${W}${val}${R}`;
 }
 
-// ── Wolf Command Box (neon green) ───────────────────────────────────────────
+// ── Wish Command Box (neon green) ───────────────────────────────────────────
 function _printCommandBox({ sender, command, location, role, ms }) {
     const NB = '\x1b[1m\x1b[38;2;255;110;0m';
     const N  = '\x1b[38;2;255;110;0m';
@@ -1426,7 +1426,7 @@ function _printCommandBox({ sender, command, location, role, ms }) {
     ].join('\n'));
 }
 
-// ── Wolf Reconnect Box (neon green, two-row) ────────────────────────────────
+// ── Wish Reconnect Box (neon green, two-row) ────────────────────────────────
 function _printReconnectBox(number) {
     const NB  = '\x1b[1m\x1b[38;2;255;110;0m';
     const N   = '\x1b[38;2;255;110;0m';
@@ -1444,7 +1444,7 @@ function _printReconnectBox(number) {
     ].join('\n'));
 }
 
-// ── Wolf Incoming Message Box ───────────────────────────────────────────────
+// ── Wish Incoming Message Box ───────────────────────────────────────────────
 // chatType: 'GROUP' (blue) | 'DM' (orange) | 'OWNER' (violet)
 function _printMessageBox({ phone, chatType, groupName, text }) {
     const isGroup = chatType === 'GROUP';
@@ -1476,7 +1476,7 @@ function _printMessageBox({ phone, chatType, groupName, text }) {
 
 class UltraCleanLogger {
     static log(...args) {
-        if (globalThis._wolfStartupPhase) return;
+        if (globalThis._wishStartupPhase) return;
         const firstArg = args[0];
         if (typeof firstArg === 'string') {
             const lower = firstArg.toLowerCase();
@@ -1500,7 +1500,7 @@ class UltraCleanLogger {
     }
 
     static success(...args) {
-        if (globalThis._wolfStartupPhase) return;
+        if (globalThis._wishStartupPhase) return;
         const text = args.join(' ');
         if (_isSystemLog(text)) { _bufferSystemLog(text); return; }
         const time = _getTime();
@@ -1508,7 +1508,7 @@ class UltraCleanLogger {
     }
 
     static info(...args) {
-        if (globalThis._wolfStartupPhase) return;
+        if (globalThis._wishStartupPhase) return;
         const text = args.join(' ');
         if (!text || !text.trim()) return;
         if (_isSystemLog(text)) { _bufferSystemLog(text); return; }
@@ -1517,7 +1517,7 @@ class UltraCleanLogger {
     }
 
     static warning(...args) {
-        if (globalThis._wolfStartupPhase) return;
+        if (globalThis._wishStartupPhase) return;
         const message = args.join(' ').toLowerCase();
         for (let i = 0; i < _warnSuppressArr.length; i++) {
             if (message.includes(_warnSuppressArr[i])) return;
@@ -1592,10 +1592,10 @@ console.warn = UltraCleanLogger.warning;
 console.debug = () => {};
 
 // ── Startup phase: suppress individual log entries until bot is fully connected ──
-// Flip to false (and call printWolfStartupBlock) once connection is confirmed.
+// Flip to false (and call printWishStartupBlock) once connection is confirmed.
 // Safety valve: release after 45s so interactive login / pairing mode still logs.
-globalThis._wolfStartupPhase = true;
-setTimeout(() => { globalThis._wolfStartupPhase = false; }, 45_000);
+globalThis._wishStartupPhase = true;
+setTimeout(() => { globalThis._wishStartupPhase = false; }, 45_000);
 
 // Add custom methods
 global.logSuccess = UltraCleanLogger.success;
@@ -1643,7 +1643,7 @@ const ultraSilentLogger = {
 //
 // The prefix is also checked in handleIncomingMessage() (Section 22) before any
 // command is dispatched — if isPrefixless=false and the message doesn't start with
-// prefixCache, the message is skipped silently (unless chatbot/wolf AI handles it).
+// prefixCache, the message is skipped silently (unless chatbot/wish AI handles it).
 let prefixCache = DEFAULT_PREFIX;
 let prefixHistory = [];
 let isPrefixless = false;
@@ -2245,8 +2245,8 @@ const DiskManager = {
         this._intervals.push(setInterval(() => {
             if (!this.isLow) this.runCleanupAsync(false).catch(() => {});
         }, this.CLEANUP_INTERVAL));
-        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-        globalThis._wolfSysStats.diskManager = true;
+        globalThis._wishSysStats = globalThis._wishSysStats || {};
+        globalThis._wishSysStats.diskManager = true;
     }
 };
 
@@ -2325,8 +2325,8 @@ class JidManager {
         this.loadOwnerData();
         this.loadWhitelist();
         
-        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-        globalThis._wolfSysStats.jidManager = true;
+        globalThis._wishSysStats = globalThis._wishSysStats || {};
+        globalThis._wishSysStats.jidManager = true;
     }
     
     loadOwnerData() {
@@ -2688,8 +2688,8 @@ class NewMemberDetector {
         this.groupMembersCache = new Map();
         this.loadDetectionData();
         
-        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-        globalThis._wolfSysStats.memberDetector = true;
+        globalThis._wishSysStats = globalThis._wishSysStats || {};
+        globalThis._wishSysStats.memberDetector = true;
     }
     
     loadDetectionData() {
@@ -2698,8 +2698,8 @@ class NewMemberDetector {
                 for (const [groupId, members] of Object.entries(_cache_member_detection.detectedMembers)) {
                     this.detectedMembers.set(groupId, members);
                 }
-                globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-                globalThis._wolfSysStats.memberGroups = this.detectedMembers.size;
+                globalThis._wishSysStats = globalThis._wishSysStats || {};
+                globalThis._wishSysStats.memberGroups = this.detectedMembers.size;
                 return;
             }
             supabaseDb.getConfig('member_detection', {}).then(data => {
@@ -2709,8 +2709,8 @@ class NewMemberDetector {
                         for (const [groupId, members] of Object.entries(data.detectedMembers)) {
                             this.detectedMembers.set(groupId, members);
                         }
-                        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-                        globalThis._wolfSysStats.memberGroups = this.detectedMembers.size;
+                        globalThis._wishSysStats = globalThis._wishSysStats || {};
+                        globalThis._wishSysStats.memberGroups = this.detectedMembers.size;
                     }
                 } catch {}
             }).catch(err => {
@@ -3008,8 +3008,8 @@ globalThis._memberDetector = memberDetector;
         
 //         try {
 //             await sock.sendMessage(userJid, {
-//                 text: `🎉 *WELCOME TO FOXY BOT!*\n\n` +
-//                       `Thank you for connecting with Foxy Bot! 🤖\n\n` +
+//                 text: `🎉 *WELCOME TO WISHBOT!*\n\n` +
+//                       `Thank you for connecting with WISHBOT! 🤖\n\n` +
 //                       `✨ *Features Available:*\n` +
 //                       `• Multiple command categories\n` +
 //                       `• Group management tools\n` +
@@ -3768,8 +3768,8 @@ class StatusDetector {
         this.setupDataDir();
         this.loadStatusLogs();
         
-        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-        globalThis._wolfSysStats.statusDetector = true;
+        globalThis._wishSysStats = globalThis._wishSysStats || {};
+        globalThis._wishSysStats.statusDetector = true;
     }
     
     setupDataDir() {
@@ -4229,7 +4229,7 @@ class MessageStore {
 //   - Called for every sub-folder at startup (see the loadAllCommands() block below)
 //
 // After loading, global.commandsMap = commands so any lib file can look up commands.
-// Fox AI uses this to answer questions like "what does .play do?" (lookupCommand).
+// Wish AI uses this to answer questions like "what does .play do?" (lookupCommand).
 const commands = new Map();
 const commandCategories = new Map();
 
@@ -4321,7 +4321,7 @@ function checkSessionValidity() {
 }
 
 // ====== SESSION ID PARSER ======
-function parseFoxyBotSession(sessionString) {
+function parseWishbotSession(sessionString) {
     try {
         return parseSessionId(sessionString);
     } catch (error) {
@@ -4338,7 +4338,7 @@ function setupHerokuSession() {
         if (!herokuSessionId || !herokuSessionId.trim()) return false;
 
         UltraCleanLogger.success('🚀 Detected Heroku deployment with SESSION_ID');
-        const sessionData = parseFoxyBotSession(herokuSessionId);
+        const sessionData = parseWishbotSession(herokuSessionId);
         if (!sessionData) {
             UltraCleanLogger.error('❌ Heroku SESSION_ID could not be parsed; verify the prefix and JSON payload.');
             return false;
@@ -4408,7 +4408,7 @@ async function authenticateWithSessionId(sessionId) {
     try {
         UltraCleanLogger.info('🔄 Processing Session ID...');
         
-        const sessionData = parseFoxyBotSession(sessionId);
+        const sessionData = parseWishbotSession(sessionId);
         
         if (!sessionData) {
             throw new Error('Could not parse session data');
@@ -4455,8 +4455,8 @@ class LoginManager {
     }
     
     async selectMode() {
-        globalThis._wolfStartupPhase = false; // release so login prompts show
-        printWolfBootSequence();
+        globalThis._wishStartupPhase = false; // release so login prompts show
+        printWishBootSequence();
 
         const N = '\x1b[38;2;255;110;0m';
         const B = '\x1b[38;2;34;193;255m';
@@ -4624,7 +4624,7 @@ function updateTerminalHeader() {
 
 let _dbInitReady = false;
 
-function printWolfBootSequence() {
+function printWishBootSequence() {
     const N  = '\x1b[38;2;255;110;0m';
     const NB = '\x1b[1m\x1b[38;2;255;110;0m';
     const ND = '\x1b[2m\x1b[38;2;255;110;0m';
@@ -4676,7 +4676,7 @@ function printStartupBox() {
 
     const lines = [
         `${c()}╭${bar}╮${R}`,
-        row(`🦊 ${getCurrentBotName()} v${VERSION}`, true),
+        row(`🤖 ${getCurrentBotName()} v${VERSION}`, true),
         `${c()}├${bar}┤${R}`,
         row(`Prefix : ${prefixDisplay}   Mode: ${modeDisplay}`),
         row(`SQLite : ${dbDisplay}`),
@@ -4714,7 +4714,7 @@ function printConnectionBox(botName) {
     const name = botName || 'Othuoma Bot';
     const lines = [
         `${c()}╭${bar}╮${R}`,
-        row(`🦊 ${name} — CONNECTED`, true),
+        row(`🤖 ${name} — CONNECTED`, true),
         `${c()}├${bar}┤${R}`,
         row(`✅ WhatsApp connected`),
         row(`✅ Sudo initialized`),
@@ -4730,11 +4730,11 @@ function printConnectionBox(botName) {
     process.stdout.write('\n' + lines.join('\n') + '\n\n');
 }
 
-// ── Wolf Startup Block ──────────────────────────────────────────────────────
+// ── Wish Startup Block ──────────────────────────────────────────────────────
 // Prints ONE consolidated status block at connection time, replacing all the
 // individual startup log entries. Called from handleConnectionOpen().
-function printWolfStartupBlock({ botName, version, platform, prefix, mode,
-    ownerNumber, commandCount, sqliteDriver, wolfAiOn, isReconnect }) {
+function printWishStartupBlock({ botName, version, platform, prefix, mode,
+    ownerNumber, commandCount, sqliteDriver, wishAiOn, isReconnect }) {
 
     const NB  = '\x1b[1m\x1b[38;2;255;110;0m';
     const N   = '\x1b[38;2;255;110;0m';
@@ -4758,7 +4758,7 @@ function printWolfStartupBlock({ botName, version, platform, prefix, mode,
     const INNER = 38;
     const dashStr = (n) => '─'.repeat(Math.max(0, n));
 
-    // Top border — centred title like FOXY BOT CONTROL CORE
+    // Top border — centred title like WISHBOT CONTROL CORE
     const title = `〔  ${botName} v${version} · ${status} 〕`;
     const tlen  = title.length; // JS length (close enough for centering)
     const lpad  = Math.floor((INNER - tlen) / 2);
@@ -4767,7 +4767,7 @@ function printWolfStartupBlock({ botName, version, platform, prefix, mode,
     const bot   = `${NB}└${dashStr(INNER + 2)}┘${R}`;
     const div   = `  ${D}${dashStr(INNER + 2)}${R}`;
 
-    // Label rows — same style as FOXY BOT CONTROL CORE
+    // Label rows — same style as WISHBOT CONTROL CORE
     const DOT = `${N}▣${R}`;
     const row = (label, val, col) => {
         const labelW = 14;
@@ -4803,10 +4803,10 @@ function printWolfStartupBlock({ botName, version, platform, prefix, mode,
         row('Status Detect',  flag(true)),
         row('Member Detect',  flag(true)),
         row('Auto-Reconnect', flag(true)),
-        row('Othuoma AI',        flag(wolfAiOn)),
+        row('Othuoma AI',        flag(wishAiOn)),
         div,
         ...((() => {
-            const s   = globalThis._wolfSysStats || {};
+            const s   = globalThis._wishSysStats || {};
             const on  = (v) => v ? `${OK}✔ ready${R}` : `${OFF}✘ pending${R}`;
             const num = (n, unit) => `${W}${n ?? 0} ${unit}${R}`;
             const txt = (v, fallback) => v ? `${W}${v}${R}` : `${D}${fallback || 'pending'}${R}`;
@@ -5019,7 +5019,7 @@ const _dbInitPromise = initDatabase().then(() => {
 //   3. Call makeWASocket() with custom options:
 //        - logger: ultraSilentLogger (no Baileys noise in the terminal)
 //        - auth: the SQLite auth state
-//        - browser: ['Foxy Bot', 'Safari', '1.0.0']
+//        - browser: ['WISHBOT', 'Safari', '1.0.0']
 //        - msgRetryCounterCache: shared NodeCache
 //   4. Override sock.sendMessage() to apply the current font style automatically
 //      (see Section 20 below) and capture outgoing messages for MessageStore
@@ -5101,8 +5101,8 @@ async function startBot(loginMode = 'auto', loginData = null) {
             saveCreds = authState.saveCreds;
 
             const stats = getSessionStats(rawDb);
-            globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-            globalThis._wolfSysStats.authState = { registered: state.creds.registered, keys: stats.totalKeys };
+            globalThis._wishSysStats = globalThis._wishSysStats || {};
+            globalThis._wishSysStats.authState = { registered: state.creds.registered, keys: stats.totalKeys };
             
         } catch (authError) {
             UltraCleanLogger.error(`❌ Auth state error: ${authError.message}`);
@@ -5228,16 +5228,16 @@ async function startBot(loginMode = 'auto', loginData = null) {
         const originalSendMessage = sock.sendMessage.bind(sock);
         let _ownDeviceSessionsRefreshed = false;
         
-        let _wolfBtns = null;
+        let _wishBtns = null;
         // Bisect toggles: WOLFBTNS=0 / WOLFMD=0 / WOLFCAROUSEL=0 disable
-        // each optional wolf package without uninstalling.
-        const _wolfOff = (k) => ['0','false','off','no'].includes(String(process.env[k] || '').toLowerCase());
-        console.log(`[Othuoma] wolfbtns=${_wolfOff('WOLFBTNS') ? 'off' : 'on'} wolfmd=${_wolfOff('WOLFMD') ? 'off' : 'on'} wolfcarousel=${_wolfOff('WOLFCAROUSEL') ? 'off' : 'on'}`);
+        // each optional wish package without uninstalling.
+        const _wishOff = (k) => ['0','false','off','no'].includes(String(process.env[k] || '').toLowerCase());
+        console.log(`[Othuoma] wolfbtns=${_wishOff('WOLFBTNS') ? 'off' : 'on'} wolfmd=${_wishOff('WOLFMD') ? 'off' : 'on'} wolfcarousel=${_wishOff('WOLFCAROUSEL') ? 'off' : 'on'}`);
         try {
-            if (_wolfOff('WOLFBTNS')) throw new Error('disabled via WOLFBTNS=0');
-            _wolfBtns = await import('wolfbtns');
-            globalThis._wolfBtns = _wolfBtns;
-            globalThis._giftedBtns = _wolfBtns; // compat alias for cpanel & other commands
+            if (_wishOff('WOLFBTNS')) throw new Error('disabled via WOLFBTNS=0');
+            _wishBtns = await import('wolfbtns');
+            globalThis._wishBtns = _wishBtns;
+            globalThis._giftedBtns = _wishBtns; // compat alias for cpanel & other commands
         } catch (e) {
             UltraCleanLogger.info('⚠️ wolfbtns not available for button mode');
         }
@@ -5448,7 +5448,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
             if (_activeCmd && _noWrapCommands.has(_activeCmd.command)) {
                 return _storeResult(await _sendWithRetry(jid, content, options, ...rest));
             }
-            if (isButtonModeEnabled() && _wolfBtns && content && !_isDmJid) {
+            if (isButtonModeEnabled() && _wishBtns && content && !_isDmJid) {
                 if (!content.buttons && !content.templateButtons && !content.interactiveButtons && !content.contacts && !content.react) {
                     const msgText = content.text || content.caption || '';
                     const isTextOnly = typeof content.text === 'string' && content.text.length > 0;
@@ -5483,7 +5483,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
                                 
                                 if (foundCmds.length > 0) {
                                     foundCmds.slice(0, 5).forEach(cmd => {
-                                        interactiveButtons.push(_wolfBtns.btn.reply(`${currentPrefix}${cmd}`, `${currentPrefix}${cmd}`));
+                                        interactiveButtons.push(_wishBtns.btn.reply(`${currentPrefix}${cmd}`, `${currentPrefix}${cmd}`));
                                     });
                                 }
                                 
@@ -5494,18 +5494,18 @@ async function startBot(loginMode = 'auto', loginData = null) {
                                         const url = um[0].replace(/[).,;:!?]+$/, '');
                                         if (!seenUrls.has(url)) {
                                             seenUrls.add(url);
-                                            interactiveButtons.push(_wolfBtns.btn.url('🔗 Open Link', url));
+                                            interactiveButtons.push(_wishBtns.btn.url('🔗 Open Link', url));
                                         }
                                     });
                                 }
                                 
                                 const copyMatches = msgText.match(/(?:code|token|key|id|session|pair|link)[\s:]*[`*]?([A-Za-z0-9\-_+=/.]{6,})[`*]?/i);
                                 if (copyMatches) {
-                                    interactiveButtons.push(_wolfBtns.btn.copy('📋 Copy', copyMatches[1]));
+                                    interactiveButtons.push(_wishBtns.btn.copy('📋 Copy', copyMatches[1]));
                                 }
                                 
                                 if (interactiveButtons.length === 0) {
-                                    interactiveButtons.push(_wolfBtns.btn.reply('🏠 Menu', `${currentPrefix}menu`));
+                                    interactiveButtons.push(_wishBtns.btn.reply('🏠 Menu', `${currentPrefix}menu`));
                                 }
                             }
                             
@@ -5513,7 +5513,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
                                 const botName = _getBotName();
                                 const btnPayload = {
                                     text: msgText,
-                                    footer: `🦊 ${botName}`,
+                                    footer: `🤖 ${botName}`,
                                     interactiveButtons
                                 };
                                 if (content.contextInfo) btnPayload.contextInfo = content.contextInfo;
@@ -5526,7 +5526,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
                                 
                                 if (isTextOnly && !hasMedia) {
                                     try {
-                                        const sendResult = await _wolfBtns.sendButtons(sock, jid, btnPayload);
+                                        const sendResult = await _wishBtns.sendButtons(sock, jid, btnPayload);
                                         try {
                                             if (sendResult?.key?.id && store) store.addSentMessage(jid, sendResult.key.id, content);
                                         } catch {}
@@ -5620,12 +5620,12 @@ async function startBot(loginMode = 'auto', loginData = null) {
                 setTimeout(async () => {
                     try {
                         if (!isConnected) return;
-                        const _wolf = await import('wolfsocket');
-                        if (typeof _wolf.makeSyncKeyAutoResolver !== 'function') return;
+                        const _wish = await import('wolfsocket');
+                        if (typeof _wish.makeSyncKeyAutoResolver !== 'function') return;
                         const _requestKey = sock.requestAppStateSyncKey?.bind(sock)
-                            || _wolf.requestAppStateSyncKey;
+                            || _wish.requestAppStateSyncKey;
                         if (typeof _requestKey !== 'function') return;
-                        const _resolve = _wolf.makeSyncKeyAutoResolver({
+                        const _resolve = _wish.makeSyncKeyAutoResolver({
                             authState: { creds: state.creds, keys: state.keys },
                             requestKey: (ids) => _requestKey(ids),
                             logger: ultraSilentLogger,
@@ -5806,7 +5806,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
                     memoryMonitor.start();
                 }, 3000);
 
-                // printConnectionBox removed — replaced by printWolfStartupBlock in handleConnectionOpen
+                // printConnectionBox removed — replaced by printWishStartupBlock in handleConnectionOpen
                 
                 // ====== THE ONLY SUCCESS MESSAGE ======
                 // Sent once per process; reconnects stay silent (see the
@@ -5834,10 +5834,10 @@ async function startBot(loginMode = 'auto', loginData = null) {
                         const githubRepositoryUrl = repositoryPartsAreValid
                             ? `https://github.com/${repositoryOwner}/${repositoryName}`
                             : null;
-                        const successMessage = `┌─⧭⊷ 🦊 *${getCurrentBotName()}*\n│\n├◆ *Name:* ${getCurrentBotName()}\n├◆ *Prefix:* ${getCurrentPrefix() || 'none (prefixless)'}\n├◆ *Owner:* ${displayOwnerNumber}\n├◆ *Platform:* ${detectPlatform()}\n├◆ *Mode:* ${BOT_MODE}\n├◆ *Status:* ✅ Connected\n│\n└─⧭⊷ *Powered by WISHBOT*${githubRepositoryUrl ? `\n\n⭐ Repository: ${githubRepositoryUrl}` : ''}`;
+                        const successMessage = `┌─⧭⊷ 🤖 *${getCurrentBotName()}*\n│\n├◆ *Name:* ${getCurrentBotName()}\n├◆ *Prefix:* ${getCurrentPrefix() || 'none (prefixless)'}\n├◆ *Owner:* ${displayOwnerNumber}\n├◆ *Platform:* ${detectPlatform()}\n├◆ *Mode:* ${BOT_MODE}\n├◆ *Status:* ✅ Connected\n│\n└─⧭⊷ *Powered by WISHBOT*${githubRepositoryUrl ? `\n\n⭐ Repository: ${githubRepositoryUrl}` : ''}`;
                         const interactiveButtons = githubRepositoryUrl
-                            ? [globalThis._wolfBtns
-                                ? globalThis._wolfBtns.btn.url('WISHBOT GitHub', githubRepositoryUrl)
+                            ? [globalThis._wishBtns
+                                ? globalThis._wishBtns.btn.url('WISHBOT GitHub', githubRepositoryUrl)
                                 : {
                                     name: 'cta_url',
                                     buttonParamsJson: JSON.stringify({
@@ -5853,9 +5853,9 @@ async function startBot(loginMode = 'auto', loginData = null) {
                             sock,
                             targetJid,
                             text: successMessage,
-                            footer: `🦊 ${getCurrentBotName()}`,
+                            footer: `🤖 ${getCurrentBotName()}`,
                             interactiveButtons,
-                            wolfBtns: globalThis._wolfBtns,
+                            wishBtns: globalThis._wishBtns,
                             sendPlain: (jid, content) => originalSendMessage(jid, content),
                             useButtons: isButtonModeEnabled() && interactiveButtons.length > 0,
                         });
@@ -6022,7 +6022,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
         // metadata query returns subject='' (attr present, value empty)
         // — the synced chat name is then the only real name source.
         globalThis._captureGroupNames = (list) => { try { for (const c of (Array.isArray(list)?list:[list])) { const n=c?.subject||c?.name||c?.notify; if (c?.id?.endsWith?.('@g.us') && typeof n==='string' && n.trim()) (globalThis.groupNameCache ||= new Map()).set(c.id, n.trim()); } } catch {} };
-        try { if (!sock._foxyGroupNameListener) { sock._foxyGroupNameListener = true;
+        try { if (!sock._wishbotGroupNameListener) { sock._wishbotGroupNameListener = true;
             sock.ev.on('groups.update', (u) => globalThis._captureGroupNames(u));
             sock.ev.on('groups.upsert', (u) => globalThis._captureGroupNames(u));
             sock.ev.on('chats.upsert', (u) => globalThis._captureGroupNames(u));
@@ -6093,8 +6093,8 @@ async function startBot(loginMode = 'auto', loginData = null) {
         await commandLoadPromise;
         if (!commandsLoaded) {
             globalThis._loadedCommandCount = commands.size;
-            globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-            globalThis._wolfSysStats.commandsLoaded = commands.size;
+            globalThis._wishSysStats = globalThis._wishSysStats || {};
+            globalThis._wishSysStats.commandsLoaded = commands.size;
             commandsLoaded = true;
         }
         updateWebStatus({ commands: commands.size, botName: getCurrentBotName(), version: VERSION, botMode: BOT_MODE, prefix: getCurrentPrefix(), owner: global.OWNER_NUMBER || 'Unknown', antispam: !!(globalThis._antispamConfig?.enabled), antibug: !!(globalThis._antibugConfig?.enabled), antilink: !!(globalThis._antilinkConfig?.enabled), antidelete: true, autoread: false });
@@ -7201,8 +7201,8 @@ async function startBot(loginMode = 'auto', loginData = null) {
         
         if (!commandsLoaded) {
             globalThis._loadedCommandCount = commands.size;
-            globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-            globalThis._wolfSysStats.commandsLoaded = commands.size;
+            globalThis._wishSysStats = globalThis._wishSysStats || {};
+            globalThis._wishSysStats.commandsLoaded = commands.size;
             commandsLoaded = true;
         }
         updateWebStatus({ commands: commands.size, botName: getCurrentBotName(), version: VERSION, botMode: BOT_MODE, prefix: getCurrentPrefix(), owner: global.OWNER_NUMBER || 'Unknown', antispam: !!(globalThis._antispamConfig?.enabled), antibug: !!(globalThis._antibugConfig?.enabled), antilink: !!(globalThis._antilinkConfig?.enabled), antidelete: true, autoread: false });
@@ -7324,9 +7324,9 @@ async function handleSuccessfulConnection(sock, loginMode, loginData) {
     }
     
     // End startup phase — all subsequent logs flow normally
-    globalThis._wolfStartupPhase = false;
+    globalThis._wishStartupPhase = false;
 
-    printWolfStartupBlock({
+    printWishStartupBlock({
         botName:      getCurrentBotName(),
         version:      VERSION,
         platform:     detectPlatform(),
@@ -7335,7 +7335,7 @@ async function handleSuccessfulConnection(sock, loginMode, loginData) {
         ownerNumber:  ownerInfo.ownerNumber,
         commandCount: commands.size,
         sqliteDriver: isUsingWasm() ? 'wasm' : 'native',
-        wolfAiOn:     WolfAI.isEnabled(),
+        wishAiOn:     WishAI.isEnabled(),
         isReconnect:  isAutoReconnect,
     });
     
@@ -7346,7 +7346,7 @@ async function handleSuccessfulConnection(sock, loginMode, loginData) {
             const cleaned = jidManager.cleanJid(OWNER_JID);
             
             const loadingMessage = await sock.sendMessage(OWNER_JID, {
-                text: `🦊 *${getCurrentBotName()}* is starting up... █▒▒▒▒▒▒▒▒▒`
+                text: `🤖 *${getCurrentBotName()}* is starting up... █▒▒▒▒▒▒▒▒▒`
             });
 
             const latency = Date.now() - start;
@@ -7371,7 +7371,7 @@ async function handleSuccessfulConnection(sock, loginMode, loginData) {
 ┃  🎯 *Mood:* Ready to Serve
 ┃  👑 *Owner:* ✅ Yes
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯
-_🦊 The Moon Watches — Welcome New Owner_
+_🤖 The Moon Watches — Welcome New Owner_
 `,
                 edit: loadingMessage.key
             });
@@ -7541,7 +7541,7 @@ async function handleConnectCommand(sock, msg, args, cleaned, opts = {}) {
         const platform = detectPlatform();
         
         // const loadingMessage = await sock.sendMessage(chatJid, {
-        //     text: `🦊 *${getCurrentBotName()}* is checking connection... █▒▒▒▒▒▒▒▒▒`
+        //     text: `🤖 *${getCurrentBotName()}* is checking connection... █▒▒▒▒▒▒▒▒▒`
         // }, { quoted: msg });
 
         const latency = Date.now() - start;
@@ -7586,7 +7586,7 @@ async function handleConnectCommand(sock, msg, args, cleaned, opts = {}) {
 // ┃  🎯 *Mood:* ${mood}
 // ┃  👑 *Owner:* ${isOwnerUser ? '✅ Yes' : '❌ No'}
 // ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯
-// _🦊 The Moon Watches — ..._
+// _🤖 The Moon Watches — ..._
 // `,
 //             edit: loadingMessage.key
 //         }, { quoted: msg });
@@ -7697,8 +7697,8 @@ function extractTextFromMessage(messageObj) {
 //         dms    → only respond in DMs
 //   5.  Check if sender is blocked (blocked_users list) → silently ignore
 //   6.  Check whitelist (if enabled) → only respond to whitelisted chats
-//   7.  Fox AI DM check: if message is in owner/sudo DM AND wolf AI is enabled →
-//         WolfAI.handle() (lib/wolfai.js) takes over; command execution may follow
+//   7.  Wish AI DM check: if message is in owner/sudo DM AND wish AI is enabled →
+//         WishAI.handle() (lib/wishai.js) takes over; command execution may follow
 //   8.  Group chatbot check: if isChatbotActiveForChat(chatId) → handleChatbotMessage
 //   9.  Prefix detection:
 //         isPrefixless=false → message must start with prefixCache (e.g. ".")
@@ -7874,7 +7874,7 @@ async function handleIncomingMessage(sock, msg) {
                                 const _ownerDmJid = _ownerInfo?.ownerJid
                                     || `${senderJid.split('@')[0].split(':')[0]}@s.whatsapp.net`;
 
-                                const _caption = `*Retrieved by ${global.BOT_NAME || 'Othuoma Bot'}* 🦊`;
+                                const _caption = `*Retrieved by ${global.BOT_NAME || 'Othuoma Bot'}* 🤖`;
                                 const _mime    = _mediaMsg.mimetype
                                     || (_mediaType === 'video' ? 'video/mp4' : _mediaType === 'audio' ? 'audio/mpeg' : 'image/jpeg');
 
@@ -8000,15 +8000,15 @@ async function handleIncomingMessage(sock, msg) {
                 UltraCleanLogger.ownerMessage(preview);
             }
 
-            // Fox AI: prefixless DM assistant — only for owner/sudo, only in DMs (not groups)
-            const _wolfIsDM = !isGroup && chatId !== 'status@broadcast';
-            if (_wolfIsDM && WolfAI.isEnabled()) {
+            // Wish AI: prefixless DM assistant — only for owner/sudo, only in DMs (not groups)
+            const _wishIsDM = !isGroup && chatId !== 'status@broadcast';
+            if (_wishIsDM && WishAI.isEnabled()) {
                 const _isOwnerW = jidManager.isOwner(msg);
                 const _isSudoW = jidManager.isSudo(msg);
                 if (_isOwnerW || _isSudoW) {
                     try {
-                        const _wolfPrefix = getCurrentPrefix();
-                        const _executeWolfCmd = async (cmdName, cmdArgs) => {
+                        const _wishPrefix = getCurrentPrefix();
+                        const _executeWishCmd = async (cmdName, cmdArgs) => {
                             const cmd = commands.get(cmdName);
                             if (!cmd) return;
                             if (cmd.ownerOnly && !_isOwnerW && !_isSudoW) {
@@ -8017,7 +8017,7 @@ async function handleIncomingMessage(sock, msg) {
                             }
                             setActiveCommand(chatId, cmdName, cmdArgs, senderJid);
                             try {
-                                await cmd.execute(sock, msg, cmdArgs, _wolfPrefix, {
+                                await cmd.execute(sock, msg, cmdArgs, _wishPrefix, {
                                     OWNER_NUMBER: OWNER_CLEAN_NUMBER,
                                     OWNER_JID: OWNER_CLEAN_JID,
                                     OWNER_LID: OWNER_LID,
@@ -8033,13 +8033,13 @@ async function handleIncomingMessage(sock, msg) {
                                 clearActiveCommand(chatId, senderJid);
                             }
                         };
-                        const _wolfHandled = await WolfAI.handle(sock, msg, commands, _executeWolfCmd, textMsg);
-                        if (_wolfHandled) {
-                            UltraCleanLogger.info(`🦊 Othuoma AI: ${getDisplayNumber(senderJid)} [DM] → "${textMsg.length > 50 ? textMsg.substring(0, 50) + '…' : textMsg}"`);
+                        const _wishHandled = await WishAI.handle(sock, msg, commands, _executeWishCmd, textMsg);
+                        if (_wishHandled) {
+                            UltraCleanLogger.info(`🤖 Othuoma AI: ${getDisplayNumber(senderJid)} [DM] → "${textMsg.length > 50 ? textMsg.substring(0, 50) + '…' : textMsg}"`);
                             return;
                         }
-                    } catch (_wolfErr) {
-                        UltraCleanLogger.error(`🦊 Othuoma AI error: ${_wolfErr.message}`);
+                    } catch (_wishErr) {
+                        UltraCleanLogger.error(`🤖 Othuoma AI error: ${_wishErr.message}`);
                     }
                 }
             }
@@ -8240,7 +8240,7 @@ async function handleDefaultCommands(commandName, sock, msg, args, currentPrefix
                 break;
                 
             case 'help':
-                let helpText = `🦊 *${getCurrentBotName()} HELP*\n\n`;
+                let helpText = `🤖 *${getCurrentBotName()} HELP*\n\n`;
                 helpText += `Prefix: "${isPrefixless ? 'none (prefixless)' : currentPrefix}"\n`;
                 helpText += `Mode: ${BOT_MODE}\n`;
                 helpText += `Commands: ${commands.size}\n\n`;
@@ -8456,7 +8456,7 @@ async function handleDefaultCommands(commandName, sock, msg, args, currentPrefix
 //         UltraCleanLogger.info(`Rate limit protection: ${RATE_LIMIT_ENABLED ? '✅' : '❌'}`);
 //         UltraCleanLogger.info(`Console filtering: ✅ ULTRA CLEAN ACTIVE`);
 //         UltraCleanLogger.info(`⚡ Response speed: OPTIMIZED (Reduced delays by 50-70%)`);
-//         UltraCleanLogger.info(`🔐 Session ID support: ✅ ENABLED (FOXY-BOT: format)`);
+//         UltraCleanLogger.info(`🔐 Session ID support: ✅ ENABLED (WISHBOT format)`);
 //         UltraCleanLogger.info(`🎯 Member Detection: ✅ ENABLED (New members in groups)`);
 //         UltraCleanLogger.info(`👥 Welcome System: ✅ ENABLED (Auto-welcome new members)`);
 //         UltraCleanLogger.info(`🎯 Background processes: ✅ ENABLED`);
@@ -8494,7 +8494,7 @@ async function handleDefaultCommands(commandName, sock, msg, args, currentPrefix
 //             UltraCleanLogger.info('🔐 Found SESSION_ID in .env, attempting auto-login...');
             
 //             try {
-//                 const sessionData = parseFoxyBotSession(sessionIdFromEnv);
+//                 const sessionData = parseWishbotSession(sessionIdFromEnv);
 //                 if (sessionData) {
 //                     UltraCleanLogger.success('✅ Valid session ID found in .env, auto-connecting...');
 //                     await startBot('session', sessionIdFromEnv);
@@ -8565,7 +8565,7 @@ async function main() {
     try {
         // ====== WEB SERVER — must bind to PORT before anything else (Heroku boot timeout) ======
         try { await _dbInitPromise; } catch {}
-        // printStartupBox removed — replaced by printWolfStartupBlock in handleConnectionOpen
+        // printStartupBox removed — replaced by printWishStartupBlock in handleConnectionOpen
         await setupWebServer();
         setupHerokuKeepAlive();
 
@@ -8655,7 +8655,7 @@ async function main() {
 
             UltraCleanLogger.info('🔐 Applying SESSION_ID to creds.json...');
             try {
-                const parsedSession = parseFoxyBotSession(sessionIdFromEnv);
+                const parsedSession = parseWishbotSession(sessionIdFromEnv);
                 if (parsedSession) {
                     ensureSessionDir();
                     fs.writeFileSync(credsPath, JSON.stringify(parsedSession, null, 2));

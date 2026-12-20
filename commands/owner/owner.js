@@ -72,7 +72,7 @@ export default {
             try {
                 await giftedBtns.sendInteractiveMessage(sock, jid, {
                     text: `👑 *${getBotName()} OWNER*\n\n📱 *+${ownerNumber}*`,
-                    footer: `🦊 ${getBotName()}`,
+                    footer: `🤖 ${getBotName()}`,
                     interactiveButtons: [
                         {
                             name: 'cta_copy',

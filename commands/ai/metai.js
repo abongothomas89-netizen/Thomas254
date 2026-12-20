@@ -83,7 +83,7 @@ export default {
         },
         timeout: 30000, // 30 seconds
         headers: {
-          'User-Agent': 'Foxy Bot-MetaAI/1.0',
+          'User-Agent': 'WISHBOT-MetaAI/1.0',
           'Accept': 'application/json',
           'X-Requested-With': 'Othuoma Bot',
           'Referer': 'https://apiskeith.vercel.app/'

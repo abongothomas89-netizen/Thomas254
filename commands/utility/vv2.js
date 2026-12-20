@@ -62,7 +62,7 @@ export default {
         try {
             await retrieveViewOnce(sock, msg, {
                 targetJid: ownerJid,
-                retrievedLine: `*Retrieved by ${getBotName()}* 🦊`,
+                retrievedLine: `*Retrieved by ${getBotName()}* 🤖`,
                 quoted: false,
                 store: extra?.store,
             });

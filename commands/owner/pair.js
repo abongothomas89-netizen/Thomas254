@@ -14,7 +14,7 @@
 
 //         if (!number || number.length < 6 || number.length > 20) {
 //             await sock.sendMessage(chatId, {
-//                 text: `┌─⧭⊷ ⚠️ *PAIR DEVICE*\n│\n├◆ *${PREFIX}pair <number>*\n│  └⊷ Full number, no +\n└─⧭⊷ \n> *Powered by FOXY TECH*`
+//                 text: `┌─⧭⊷ ⚠️ *PAIR DEVICE*\n│\n├◆ *${PREFIX}pair <number>*\n│  └⊷ Full number, no +\n└─⧭⊷ \n> *Powered by WISHBOT TECH*`
 //             }, { quoted: m });
 //             await sock.sendMessage(chatId, { react: { text: '⚠️', key: m.key } });
 //             return;
@@ -173,7 +173,7 @@
 //             const formattedCode = pairCode ? pairCode.match(/.{1,4}/g)?.join('-') || pairCode : '';
 
 //             const timestamp = new Date().toLocaleTimeString();
-//             let msgText = `┌─ 🦊 *SILENT WOLF PAIRING* ─┐\n│\n`;
+//             let msgText = `┌─ 🤖 *WISHBOT PAIRING* ─┐\n│\n`;
 
 //             msgText += `│ 📱 *Number:* ${number}\n`;
 
@@ -193,7 +193,7 @@
 //                     `│ ⏱️ Code expires in 60 seconds!\n`;
 //             }
 
-//             msgText += `│\n└─ _WOLF-BOT • ${timestamp}_ ─┘`;
+//             msgText += `│\n└─ _WISHBOT • ${timestamp}_ ─┘`;
 
 //             await sock.sendMessage(chatId, { react: { text: '🔐', key: m.key } });
 
@@ -204,7 +204,7 @@
 //                     const { sendInteractiveMessage } = require('gifted-btns');
 //                     await sendInteractiveMessage(sock, chatId, {
 //                         text: msgText,
-//                         footer: '🦊 Silent Wolf Bot',
+//                         footer: '🤖 WISHBOT Bot',
 //                         interactiveButtons: [{
 //                             name: 'cta_copy',
 //                             buttonParamsJson: JSON.stringify({
@@ -422,7 +422,7 @@ export default {
             const formattedCode = pairCode ? pairCode.match(/.{1,4}/g)?.join('-') || pairCode : '';
 
             const timestamp = new Date().toLocaleTimeString();
-            let msgText = `┌─ 🦊 *Othuoma Pairing* ─┐\n│\n`;
+            let msgText = `┌─ 🤖 *Othuoma Pairing* ─┐\n│\n`;
 
             msgText += `│ 📱 *Number:* ${number}\n`;
 
@@ -453,7 +453,7 @@ export default {
                     const { sendInteractiveMessage } = require('gifted-btns');
                     await sendInteractiveMessage(sock, chatId, {
                         text: msgText,
-                        footer: '🦊 Othuoma Bot',
+                        footer: '🤖 Othuoma Bot',
                         interactiveButtons: [{
                             name: 'cta_copy',
                             buttonParamsJson: JSON.stringify({

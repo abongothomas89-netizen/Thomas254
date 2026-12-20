@@ -98,7 +98,7 @@
 // //   saveConfig();
   
 // //   const status = menuToggles[styleKey][field] ? "✅ enabled" : "❌ disabled";
-// //   return `🦊 Menu ${menu} - "${field}" is now ${status}.`;
+// //   return `🤖 Menu ${menu} - "${field}" is now ${status}.`;
 // // }
 
 // // export function getFieldStatus(menu, field) {
@@ -241,7 +241,7 @@
 //   saveConfig();
   
 //   const status = menuToggles[styleKey][field] ? "✅ enabled" : "❌ disabled";
-//   return `🦊 Menu ${menu} - "${field}" is now ${status}.`;
+//   return `🤖 Menu ${menu} - "${field}" is now ${status}.`;
 // }
 
 // export function getFieldStatus(menu, field) {
@@ -410,7 +410,7 @@ export function toggleField(menu, field) {
   saveConfig();
   
   const status = menuToggles[styleKey][field] ? "✅ enabled" : "❌ disabled";
-  return `🦊 Menu ${menu} - "${field}" is now ${status}.`;
+  return `🤖 Menu ${menu} - "${field}" is now ${status}.`;
 }
 
 export function getFieldStatus(menu, field) {

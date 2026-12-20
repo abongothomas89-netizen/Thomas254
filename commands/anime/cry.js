@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".cry",
   async execute(sock, m) {
-    return sendAnime(sock, m, "cry", ({ sender, target, tag }) => `😢 *CRY* 😢\nSometimes even Othuoma feels sad… 🦊💔`);
+    return sendAnime(sock, m, "cry", ({ sender, target, tag }) => `😢 *CRY* 😢\nSometimes even Othuoma feels sad… 🤖💔`);
   },
 };

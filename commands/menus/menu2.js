@@ -82,7 +82,7 @@ export default {
         {
           name: 'quick_reply',
           buttonParamsJson: JSON.stringify({
-            display_text: '🦊 Main Menu',
+            display_text: '🤖 Main Menu',
             id: `${prefix}menu`
           })
         },
@@ -97,8 +97,8 @@ export default {
 
       try {
         await giftedBtns.sendInteractiveMessage(sock, chatId, {
-          text: `🦊 *${botName} CATEGORY MENU*\n\nSelect a category from the list below to explore its commands.`,
-          footer: `🦊 ${botName}`,
+          text: `🤖 *${botName} CATEGORY MENU*\n\nSelect a category from the list below to explore its commands.`,
+          footer: `🤖 ${botName}`,
           interactiveButtons
         });
         return;
@@ -135,7 +135,7 @@ export default {
       catList += `├─⊷ *${prefix}${cat.name}*\n│  └⊷ ${cat.icon} ${cat.desc}\n`;
     });
 
-    const caption = `${infoHeader}\n\n╭─⌈ 📋 *CATEGORY MENUS* ⌋\n│\n${catList}│\n╰─⊷ *🦊 ${botName}*`;
+    const caption = `${infoHeader}\n\n╭─⌈ 📋 *CATEGORY MENUS* ⌋\n│\n${catList}│\n╰─⊷ *🤖 ${botName}*`;
 
     const media = await getMenuMedia();
     if (media) {

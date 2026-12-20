@@ -11,7 +11,7 @@ import { getBotName } from '../../lib/botname.js';
 //     try {
 //       if (args.length === 0) {
 //         await sock.sendMessage(jid, { 
-//           text: `🔥 *Fire Logo*\n\nUsage: ${global.prefix}firelogo <text>\n\n*Example:*\n${global.prefix}firelogo WOLF\n${global.prefix}firelogo HELLO WORLD` 
+//           text: `🔥 *Fire Logo*\n\nUsage: ${global.prefix}firelogo <text>\n\n*Example:*\n${global.prefix}firelogo WISH\n${global.prefix}firelogo HELLO WORLD` 
 //         }, { quoted: m });
 //         return;
 //       }

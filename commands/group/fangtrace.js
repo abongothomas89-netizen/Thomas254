@@ -51,7 +51,7 @@
 //       }
 
 //       // 5. Send Response
-//       const response = `🦊 *FANG TRACE RESULT*\n\n` +
+//       const response = `🤖 *FANG TRACE RESULT*\n\n` +
 //                        `📱 *Number:* +${number}\n` +
 //                        `📝 *Bio:* ${bio}\n` +
 //                        `🖼️ *DP URL:* ${dp}`;
@@ -119,7 +119,7 @@ export default {
       }
 
       // 6. Send info
-      const msg = `🦊 *FANG TRACE RESULT*\n\n` +
+      const msg = `🤖 *FANG TRACE RESULT*\n\n` +
                   `📱 *Number:* +${number}\n` +
                   `📝 *Bio:* ${bio}\n` +
                   `🖼️ *DP:* ${pp}`;

@@ -20,7 +20,7 @@ async function uploadToCatbox(buffer) {
     });
 
     const response = await axios.post('https://catbox.moe/user/api.php', form, {
-        headers: { ...form.getHeaders(), 'User-Agent': 'Foxy Bot/1.0' },
+        headers: { ...form.getHeaders(), 'User-Agent': 'WISHBOT/1.0' },
         timeout: 30000,
         maxContentLength: 50 * 1024 * 1024,
     });

@@ -96,7 +96,7 @@ async function generateCopperLogo(text) {
   // Add hammered metal texture
   addHammeredTexture(ctx, width, height);
 
-  // Add Silent Wolf signature
+  // Add WISHBOT signature
   addSignature(ctx, width, height);
 
   addWatermark(ctx, width, height);
@@ -399,7 +399,7 @@ function addHammeredTexture(ctx, width, height) {
 }
 
 /**
- * Add Silent Wolf signature
+ * Add WISHBOT signature
  */
 function addSignature(ctx, width, height) {
   ctx.save();

@@ -95,7 +95,7 @@ export default {
         },
         timeout: 40000, // 40 seconds for complex problems
         headers: {
-          'User-Agent': 'Foxy Bot-Blackbox/1.0',
+          'User-Agent': 'WISHBOT-Blackbox/1.0',
           'Accept': 'application/json',
           'X-Requested-With': 'Othuoma Bot',
           'Referer': 'https://apiskeith.vercel.app/',

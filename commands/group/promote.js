@@ -77,13 +77,13 @@ export default {
     try {
       await sock.groupParticipantsUpdate(jid, [promoteId], 'promote');
       await sock.sendMessage(jid, {
-        text: `🆙 @${targetJid.split('@')[0]} has been promoted to *Alpha* rank! 🦊`,
+        text: `🆙 @${targetJid.split('@')[0]} has been promoted to *Alpha* rank! 🤖`,
         mentions: [targetJid]
       }, { quoted: msg });
 
       try {
         await sock.sendMessage(targetJid, {
-          text: `🎉 Congratulations! You've been promoted to admin in the group!\n\nLead with wisdom, Alpha! 🦊`
+          text: `🎉 Congratulations! You've been promoted to admin in the group!\n\nLead with wisdom, Alpha! 🤖`
         });
       } catch {}
 

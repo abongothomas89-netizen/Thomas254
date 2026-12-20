@@ -94,7 +94,7 @@ async function generateGlowLogo(text) {
   // Add holographic border
   drawHolographicBorder(ctx, width, height);
 
-  // Add Silent Wolf signature
+  // Add WISHBOT signature
   addSignature(ctx, width, height);
 
   addWatermark(ctx, width, height);
@@ -442,7 +442,7 @@ function addCornerGlowAccents(ctx, width, height) {
 }
 
 /**
- * Add Silent Wolf signature
+ * Add WISHBOT signature
  */
 function addSignature(ctx, width, height) {
   ctx.save();

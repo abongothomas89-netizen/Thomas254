@@ -1,7 +1,7 @@
 import { createRequire } from 'module';
 import { downloadMediaMessage, normalizeMessageContent, jidNormalizedUser } from 'wolfsocket';
 import { getBotName } from '../../lib/botname.js';
-import { WolfLogger } from '../../lib/wolfLogger.js';
+import { WishLogger } from '../../lib/wishLogger.js';
 import db from '../../lib/database.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
@@ -329,7 +329,7 @@ async function downloadAndSaveMedia(msgId, message, messageType, mimetype) {
             console.error('❌ Antidelete: DB media upload error:', err.message);
         });
 
-        WolfLogger.antidelete(`💾 Stored ${sizeMB}MB`, messageType, msgId);
+        WishLogger.antidelete(`💾 Stored ${sizeMB}MB`, messageType, msgId);
         antideleteState.stats.mediaCaptured++;
         return 'db';
 
@@ -692,7 +692,7 @@ async function sendToOwnerDM(messageData, deletedByNumber) {
         
         let detailsText;
         if (messageData.isStatus) {
-            detailsText = `\n\n✧ ${getBotName()} status antidelete🦊\n`;
+            detailsText = `\n\n✧ ${getBotName()} status antidelete🤖\n`;
             detailsText += `✧ 𝙿𝚘𝚜𝚝𝚎𝚍 𝙱𝚢 : ${senderNumber} (${messageData.pushName})\n`;
             if (deletedByNumber && deletedByNumber !== senderNumber) {
                 detailsText += `✧ 𝙳𝚎𝚕𝚎𝚝𝚎𝚍 𝙱𝚢 : ${deletedByNumber}\n`;
@@ -700,7 +700,7 @@ async function sendToOwnerDM(messageData, deletedByNumber) {
             detailsText += `✧ 𝚃𝚒𝚖𝚎 : ${time}\n`;
             detailsText += `✧ 𝚃𝚢𝚙𝚎 : ${messageData.type.toUpperCase()}\n`;
         } else {
-            detailsText = `\n\n✧ ${getBotName()} message antidelete🦊\n`;
+            detailsText = `\n\n✧ ${getBotName()} message antidelete🤖\n`;
             detailsText += `✧ 𝙵𝚛𝚘𝚖 : ${senderNumber} (${messageData.pushName})\n`;
             if (deletedByNumber && deletedByNumber !== senderNumber) {
                 detailsText += `✧ 𝙳𝚎𝚕𝚎𝚝𝚎𝚍 𝙱𝚢 : ${deletedByNumber}\n`;
@@ -722,7 +722,7 @@ async function sendToOwnerDM(messageData, deletedByNumber) {
                 const mimetype = mediaResult.mimetype;
                 try {
                     const sizeMB = (buffer.length / 1024 / 1024).toFixed(2);
-                    WolfLogger.antidelete(`📥 DM recovered ${sizeMB}MB`, messageData.type, messageData.id);
+                    WishLogger.antidelete(`📥 DM recovered ${sizeMB}MB`, messageData.type, messageData.id);
                     if (messageData.type === 'sticker') {
                         await retrySend(async () => {
                             const stickerMsg = await antideleteState.sock.sendMessage(ownerJid, {
@@ -770,7 +770,7 @@ async function sendToOwnerDM(messageData, deletedByNumber) {
                     }
                     
                     antideleteState.mediaCache.delete(messageData.id);
-                    WolfLogger.antidelete('🗑️ DM cleanup done', null, messageData.id);
+                    WishLogger.antidelete('🗑️ DM cleanup done', null, messageData.id);
                 } catch (mediaError) {
                     console.error('❌ Antidelete: Media send error:', mediaError.message);
                     try {
@@ -833,7 +833,7 @@ async function sendToChat(messageData, chatJid, deletedByNumber) {
         
         const senderNumber = messageData.realNumber || getRealWhatsAppNumber(messageData.senderJid);
         
-        let detailsText = `\n\n✧ ${getBotName()} antidelete🦊\n`;
+        let detailsText = `\n\n✧ ${getBotName()} antidelete🤖\n`;
         detailsText += `✧ 𝙳𝚎𝚕𝚎𝚝𝚎𝚍 𝙱𝚢 : ${deletedByNumber}\n`;
         detailsText += `✧ 𝚂𝚎𝚗𝚝 𝚋𝚢 : ${senderNumber} (${messageData.pushName})\n`;
         if (chatJid?.endsWith('@g.us')) {
@@ -864,7 +864,7 @@ async function sendToChat(messageData, chatJid, deletedByNumber) {
                 const mimetype = mediaResult.mimetype;
                 try {
                     const sizeMB = (buffer.length / 1024 / 1024).toFixed(2);
-                    WolfLogger.antidelete(`📥 Chat recovered ${sizeMB}MB`, messageData.type, messageData.id);
+                    WishLogger.antidelete(`📥 Chat recovered ${sizeMB}MB`, messageData.type, messageData.id);
                     
                     if (messageData.type === 'sticker') {
                         await retrySend(async () => {
@@ -916,7 +916,7 @@ async function sendToChat(messageData, chatJid, deletedByNumber) {
                     }
                     
                     antideleteState.mediaCache.delete(messageData.id);
-                    WolfLogger.antidelete('🗑️ Chat cleanup done', null, messageData.id);
+                    WishLogger.antidelete('🗑️ Chat cleanup done', null, messageData.id);
                 } catch (mediaError) {
                     console.error('❌ Antidelete: Media send error:', mediaError.message);
                     try {
@@ -926,7 +926,7 @@ async function sendToChat(messageData, chatJid, deletedByNumber) {
                     } catch {}
                 }
             } else {
-                WolfLogger.antidelete('⚠️ Not recoverable', null, messageData.id);
+                WishLogger.antidelete('⚠️ Not recoverable', null, messageData.id);
                 await retrySend(() => antideleteState.sock.sendMessage(chatJid, { text: detailsText }));
             }
         } else {

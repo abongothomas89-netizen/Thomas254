@@ -55,7 +55,7 @@ export default {
     try {
       const timestamp = Date.now();
       const rand = Math.random().toString(36).slice(2);
-      const videoPath = `/tmp/foxybot_tiktok_dl_${timestamp}_${rand}.mp4`;
+      const videoPath = `/tmp/wishbot_tiktok_dl_${timestamp}_${rand}.mp4`;
 
       await downloadFile(videoUrl, videoPath);
 

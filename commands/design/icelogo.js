@@ -91,7 +91,7 @@ async function generateIceLogo(text) {
   // Add frozen border
   drawFrozenBorder(ctx, width, height);
 
-  // Add Silent Wolf signature
+  // Add WISHBOT signature
   addSignature(ctx, width, height);
 
   addWatermark(ctx, width, height);
@@ -301,7 +301,7 @@ function drawIceCrystal(ctx, x, y, size) {
 }
 
 /**
- * Add Silent Wolf signature
+ * Add WISHBOT signature
  */
 function addSignature(ctx, width, height) {
   ctx.save();

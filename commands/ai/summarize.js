@@ -101,7 +101,7 @@ export default {
         },
         timeout: 30000, // 30 seconds
         headers: {
-          'User-Agent': 'Foxy Bot-Summarizer/1.0',
+          'User-Agent': 'WISHBOT-Summarizer/1.0',
           'Accept': 'application/json'
         },
         validateStatus: function (status) {

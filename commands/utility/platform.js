@@ -146,7 +146,7 @@ export default {
 │
 ╰━━━━━━━━━━━━━━━━━╯
 
-🦊 *POWERED BY ${getBotName()}* 🦊\n└─⧭⊷`.trim();
+🤖 *POWERED BY ${getBotName()}* 🤖\n└─⧭⊷`.trim();
 
       await sock.sendMessage(jid, { text: platformText }, { quoted: fkontak });
       

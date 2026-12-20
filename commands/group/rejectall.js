@@ -48,14 +48,14 @@ export default {
 
     try { await sock.sendMessage(jid, { react: { text: '✅', key: msg.key } }); } catch (e) {}
 
-    let resultText = `┌─⧭⊷ 🦊 *REJECT ALL RESULTS* 🦊\n\n└─⧭⊷`;
+    let resultText = `┌─⧭⊷ 🤖 *REJECT ALL RESULTS* 🤖\n\n└─⧭⊷`;
     resultText += `┃ 📋 *Total Requests:* ${participantJids.length}\n`;
     resultText += `┃ 🚫 *Rejected:* ${rejectedCount}\n`;
     if (failedCount > 0) {
       resultText += `┃ ❌ *Failed:* ${failedCount}\n`;
     }
     resultText += `└─⧭⊷\n`;
-    resultText += `_🦊 Othuoma Bot_`;
+    resultText += `_🤖 Othuoma Bot_`;
 
     await sock.sendMessage(jid, { text: resultText }, { quoted: msg });
   },

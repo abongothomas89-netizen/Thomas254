@@ -16,7 +16,7 @@
 // //     try {
 // //       if (args.length === 0) {
 // //         await sock.sendMessage(jid, { 
-// //           text: `🎵 *Intro Logo*\n\nUsage: intrologo <text>\n\n*Example:*\nintrologo WOLF\nintrologo INTRO\nintrologo EPIC` 
+// //           text: `🎵 *Intro Logo*\n\nUsage: intrologo <text>\n\n*Example:*\nintrologo WISH\nintrologo INTRO\nintrologo EPIC` 
 // //         }, { quoted: m });
 // //         return;
 // //       }
@@ -432,7 +432,7 @@
 //     try {
 //       if (args.length === 0) {
 //         await sock.sendMessage(jid, { 
-//           text: `🎵 *Video Intro Logo*\n\nUsage: intrologo <text>\n\n*Example:*\nintrologo WOLF\nintrologo EPIC\nintrologo INTRO` 
+//           text: `🎵 *Video Intro Logo*\n\nUsage: intrologo <text>\n\n*Example:*\nintrologo WISH\nintrologo EPIC\nintrologo INTRO` 
 //         }, { quoted: m });
 //         return;
 //       }

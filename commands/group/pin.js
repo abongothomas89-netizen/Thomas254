@@ -1,5 +1,5 @@
 import * as baileys from 'wolfsocket';
-import { isGroupAdmin, quotedContext } from '../../lib/wolfFeatures.js';
+import { isGroupAdmin, quotedContext } from '../../lib/wishFeatures.js';
 const { proto } = baileys;
 
 export default {

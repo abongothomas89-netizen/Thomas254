@@ -124,7 +124,7 @@ export default {
         },
         timeout: 30000, // 30 seconds for Google AI
         headers: {
-          'User-Agent': 'Foxy Bot-Bard/1.0 (Google-AI-Assistant)',
+          'User-Agent': 'WISHBOT-Bard/1.0 (Google-AI-Assistant)',
           'Accept': 'application/json',
           'X-Requested-With': 'Othuoma Bot',
           'Referer': 'https://apiskeith.vercel.app/',

@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { invalidateMenuImageCache } from "./menu.js";
 import { invalidateMenuHelperCache } from "../../lib/menuHelper.js";
+import { getWishbotLogoBuffer } from "../../lib/menuMedia.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,23 +22,25 @@ export default {
 
     // Custom images live in data/ (git-ignored) so they survive bot updates.
     const dataDir = path.join(process.cwd(), 'data');
-    const customImgPath = path.join(dataDir, "foxybot_menu_custom.jpg");
-    const customGifPath = path.join(dataDir, "foxybot_menu_custom.gif");
+    const customImgPath = path.join(dataDir, "wishbot_menu_custom.jpg");
+    const customGifPath = path.join(dataDir, "wishbot_menu_custom.gif");
+    // Legacy custom-image filenames from before the WISHBOT rebrand.
+    const legacyCustomImgPath = path.join(dataDir, "foxybot_menu_custom.jpg");
+    const legacyCustomGifPath = path.join(dataDir, "foxybot_menu_custom.gif");
     const backupDir = path.join(dataDir, "menu_backups");
 
-    // The git-tracked default image (always exists after a fresh update)
-    const defaultImgPath = path.join(__dirname, "media", "foxybot.jpg");
+    // The git-tracked default logo, rendered from wishbot.svg.
+    const defaultBuf = await getWishbotLogoBuffer();
 
     let statusMsg;
 
     try {
       // ── Restore to default (no args) ───────────────────────────────────
       if (args.length === 0) {
-        const hasCustom = fs.existsSync(customImgPath) || fs.existsSync(customGifPath);
+        const hasCustom = fs.existsSync(customImgPath) || fs.existsSync(customGifPath) || fs.existsSync(legacyCustomImgPath) || fs.existsSync(legacyCustomGifPath);
 
         if (!hasCustom) {
           // Already on the default — nothing to do
-          const defaultBuf = fs.existsSync(defaultImgPath) ? fs.readFileSync(defaultImgPath) : null;
           if (defaultBuf) {
             await sock.sendMessage(jid, {
               image: defaultBuf,
@@ -56,12 +59,20 @@ export default {
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
 
         if (fs.existsSync(customGifPath)) {
-          try { fs.copyFileSync(customGifPath, path.join(backupDir, `foxybot-backup-${timestamp}.gif`)); } catch {}
+          try { fs.copyFileSync(customGifPath, path.join(backupDir, `wishbot-backup-${timestamp}.gif`)); } catch {}
           try { fs.unlinkSync(customGifPath); } catch {}
         }
         if (fs.existsSync(customImgPath)) {
-          try { fs.copyFileSync(customImgPath, path.join(backupDir, `foxybot-backup-${timestamp}.jpg`)); } catch {}
+          try { fs.copyFileSync(customImgPath, path.join(backupDir, `wishbot-backup-${timestamp}.jpg`)); } catch {}
           try { fs.unlinkSync(customImgPath); } catch {}
+        }
+        if (fs.existsSync(legacyCustomGifPath)) {
+          try { fs.copyFileSync(legacyCustomGifPath, path.join(backupDir, `wishbot-backup-${timestamp}.gif`)); } catch {}
+          try { fs.unlinkSync(legacyCustomGifPath); } catch {}
+        }
+        if (fs.existsSync(legacyCustomImgPath)) {
+          try { fs.copyFileSync(legacyCustomImgPath, path.join(backupDir, `wishbot-backup-${timestamp}.jpg`)); } catch {}
+          try { fs.unlinkSync(legacyCustomImgPath); } catch {}
         }
 
         // Also clear the menuimage.json source record
@@ -75,7 +86,6 @@ export default {
 
         console.log(`✅ Custom menu image removed — falling back to default`);
 
-        const defaultBuf = fs.existsSync(defaultImgPath) ? fs.readFileSync(defaultImgPath) : null;
         if (defaultBuf) {
           await sock.sendMessage(jid, {
             image: defaultBuf,
@@ -99,7 +109,7 @@ export default {
         }
 
         const backupFiles = fs.readdirSync(backupDir)
-          .filter(file => file.startsWith('foxybot-backup-') && (file.endsWith('.jpg') || file.endsWith('.png') || file.endsWith('.webp') || file.endsWith('.gif')))
+          .filter(file => (file.startsWith('wishbot-backup-') || file.startsWith('foxybot-backup-')) && (file.endsWith('.jpg') || file.endsWith('.png') || file.endsWith('.webp') || file.endsWith('.gif')))
           .sort()
           .reverse()
           .slice(0, 10);
@@ -133,7 +143,7 @@ export default {
       }
 
       const backupFiles = fs.readdirSync(backupDir)
-        .filter(file => file.startsWith('foxybot-backup-') && (file.endsWith('.jpg') || file.endsWith('.png') || file.endsWith('.webp') || file.endsWith('.gif')))
+        .filter(file => (file.startsWith('wishbot-backup-') || file.startsWith('foxybot-backup-')) && (file.endsWith('.jpg') || file.endsWith('.png') || file.endsWith('.webp') || file.endsWith('.gif')))
         .sort()
         .reverse();
 
@@ -156,9 +166,13 @@ export default {
       // Remove whichever custom file isn't being restored, set the one that is
       if (isGifBackup) {
         try { if (fs.existsSync(customImgPath)) fs.unlinkSync(customImgPath); } catch {}
+        try { if (fs.existsSync(legacyCustomImgPath)) fs.unlinkSync(legacyCustomImgPath); } catch {}
+        try { if (fs.existsSync(legacyCustomGifPath)) fs.unlinkSync(legacyCustomGifPath); } catch {}
         fs.copyFileSync(backupPath, customGifPath);
       } else {
         try { if (fs.existsSync(customGifPath)) fs.unlinkSync(customGifPath); } catch {}
+        try { if (fs.existsSync(legacyCustomImgPath)) fs.unlinkSync(legacyCustomImgPath); } catch {}
+        try { if (fs.existsSync(legacyCustomGifPath)) fs.unlinkSync(legacyCustomGifPath); } catch {}
         fs.copyFileSync(backupPath, customImgPath);
       }
 

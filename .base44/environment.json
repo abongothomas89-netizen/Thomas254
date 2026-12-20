@@ -5,7 +5,7 @@
   "secrets": [
     {
       "name": "SESSION_ID",
-      "description": "Optional WhatsApp session ID. Canonical format is OthuomaBOT:- followed by Base64-encoded JSON credentials; legacy FOXY-BOT and WOLF-BOT formats remain supported. Without SESSION_ID, QR/pairing login can be used.",
+      "description": "Optional WhatsApp session ID. Canonical format is OthuomaBOT:- followed by Base64-encoded JSON credentials; legacy session formats remain supported. Without SESSION_ID, QR/pairing login can be used.",
       "requiredAtBoot": false
     },
     {

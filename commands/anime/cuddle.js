@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".cuddle @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "cuddle", ({ sender, target, tag }) => `🤗 *CUDDLES* 🤗\n${tag(target)} gets a warm cuddle 🦊❤️`);
+    return sendAnime(sock, m, "cuddle", ({ sender, target, tag }) => `🤗 *CUDDLES* 🤗\n${tag(target)} gets a warm cuddle 🤖❤️`);
   },
 };

@@ -55,7 +55,7 @@ export default {
                 try {
                     await giftedBtns.sendInteractiveMessage(sock, jid, {
                         text,
-                        footer: `🦊 ${BOT}`,
+                        footer: `🤖 ${BOT}`,
                         interactiveButtons: buttons
                     });
                     return;

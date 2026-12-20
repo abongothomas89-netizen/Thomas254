@@ -3,7 +3,7 @@ import yts from 'yt-search';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
-import { xwolfSearch } from '../../lib/xwolfApi.js';
+import { wishSearch } from '../../lib/wishDownloadApi.js';
 
 const _require = createRequire(import.meta.url);
 let giftedBtns;
@@ -30,10 +30,10 @@ async function searchVideos(q, limit = 15) {
     console.log(`[YTS] yt-search failed: ${e.message}`);
   }
 
-  // Secondary: xwolfSearch
+  // Secondary: wishSearch
   if (!out.length) {
     try {
-      const items = await xwolfSearch(q, limit);
+      const items = await wishSearch(q, limit);
       for (const v of items) {
         out.push({
           id: v.id,
@@ -44,7 +44,7 @@ async function searchVideos(q, limit = 15) {
         });
       }
     } catch (e) {
-      console.log(`[YTS] xwolfSearch failed: ${e.message}`);
+      console.log(`[YTS] wishSearch failed: ${e.message}`);
     }
   }
 
@@ -104,7 +104,7 @@ export default {
           await giftedBtns.sendInteractiveMessage(sock, jid, {
             title: `🔍 YouTube Search`,
             text: `*Query:* "${query}"\n*Results:* ${items.length} found\n\n▸ Tap the list to pick Audio or Video`,
-            footer: `🦊 ${getBotName()}`,
+            footer: `🤖 ${getBotName()}`,
             image: { url: thumbUrl },
             interactiveButtons: [
               {
@@ -146,7 +146,7 @@ export default {
       });
 
       text += `┌───────────────────\n`;
-      text += `│ 🦊 Othuoma Bot DOWNLOAD TIPS\n`;
+      text += `│ 🤖 Othuoma Bot DOWNLOAD TIPS\n`;
       text += `├───────────────────\n`;
       text += `│ • *${p}ytplay <url>* → Audio\n`;
       text += `│ • *${p}ytv <url>* → Video\n`;

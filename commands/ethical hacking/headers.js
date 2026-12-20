@@ -34,7 +34,7 @@ export default {
       const response = await axios.get(url, {
         timeout: 15000,
         maxRedirects: 5,
-        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Foxy Bot/1.0)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WISHBOT/1.0)' },
         validateStatus: () => true
       });
 

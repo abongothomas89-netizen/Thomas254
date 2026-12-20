@@ -118,7 +118,7 @@ export default {
             try {
                 await _gb.sendInteractiveMessage(sock, chatId, {
                     text:   msgText,
-                    footer: `🦊 ${getOwnerName().toUpperCase()} TECH`,
+                    footer: `🤖 ${getOwnerName().toUpperCase()} TECH`,
                     interactiveButtons: [{
                         name: 'cta_copy',
                         buttonParamsJson: JSON.stringify({

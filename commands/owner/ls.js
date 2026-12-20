@@ -140,7 +140,7 @@ export default {
     const cmdCount = countFiles(path.join(ROOT, 'commands'), '.js');
     const libCount = countFiles(path.join(ROOT, 'lib'), '.js');
 
-    let text = `┌─⧭⊷ 🦊 *BOT FOLDER STRUCTURE*\n│\n\n└─⧭⊷`;
+    let text = `┌─⧭⊷ 🤖 *BOT FOLDER STRUCTURE*\n│\n\n└─⧭⊷`;
     text += `├◆ *Root:* ${ROOT.replace('/home/runner/', '~/')}\n`;
     text += `├◆ *Commands:* ${cmdCount} files\n`;
     text += `├◆ *Libraries:* ${libCount} files\n│\n`;

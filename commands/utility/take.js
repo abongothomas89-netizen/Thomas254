@@ -53,7 +53,7 @@
 //       const emoji = args.length > 0 ? args[0] : '🤖';
       
 //       // Send processing message
-//       // await sendMessage(`📦 *Processing Sticker*\n\n✨ Pack: *Foxy Bot*\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n⏳ Please wait...`);
+//       // await sendMessage(`📦 *Processing Sticker*\n\n✨ Pack: *WISHBOT*\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n⏳ Please wait...`);
       
 //       try {
 //         // Get the message key for download
@@ -86,10 +86,10 @@
 //         const img = new webp.Image();
 //         await img.load(stickerBuffer);
         
-//         // Create metadata - Always use Foxy Bot as pack name
+//         // Create metadata - Always use WISHBOT as pack name
 //         const json = {
 //           'sticker-pack-id': crypto.randomBytes(32).toString('hex'),
-//           'sticker-pack-name': 'Foxy Bot', // Always use Foxy Bot
+//           'sticker-pack-name': 'WISHBOT', // Always use WISHBOT
 //           'sticker-pack-publisher': pushname, // Keep user as publisher
 //           'emojis': [emoji] // Use provided emoji or default
 //         };
@@ -114,7 +114,7 @@
 //         });
         
 //         // Send success message
-//         // await sendMessage(`✅ *Sticker Taken Successfully!*\n\n📦 Pack: Foxy Bot\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n\n💡 The sticker now shows under "Foxy Bot" pack`);
+//         // await sendMessage(`✅ *Sticker Taken Successfully!*\n\n📦 Pack: WISHBOT\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n\n💡 The sticker now shows under "WISHBOT" pack`);
         
 //       } catch (error) {
 //         console.error('Sticker processing error:', error);
@@ -215,7 +215,7 @@ export default {
       const emoji = args.length > 0 ? args[0] : '🤖';
       
       // Send processing message (optional)
-      // await sendMessage(`📦 *Processing Sticker*\n\n✨ Pack: *Foxy Bot*\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n⏳ Please wait...`);
+      // await sendMessage(`📦 *Processing Sticker*\n\n✨ Pack: *WISHBOT*\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n⏳ Please wait...`);
       
       try {
         // Get the message key for download
@@ -248,7 +248,7 @@ export default {
         const img = new webp.Image();
         await img.load(stickerBuffer);
         
-        // Create metadata - Always use Foxy Bot as pack name
+        // Create metadata - Always use WISHBOT as pack name
         const json = {
           'sticker-pack-id': crypto.randomBytes(32).toString('hex'),
           'sticker-pack-name': getBotName(),
@@ -272,7 +272,7 @@ export default {
         });
         
         // Send success message (optional)
-        // await sendMessage(`✅ *Sticker Taken Successfully!*\n\n📦 Pack: Foxy Bot\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n\n💡 The sticker now shows under "Foxy Bot" pack`);
+        // await sendMessage(`✅ *Sticker Taken Successfully!*\n\n📦 Pack: WISHBOT\n👤 By: ${pushname}\n🎭 Emoji: ${emoji}\n\n💡 The sticker now shows under "WISHBOT" pack`);
         
         // Log the action
         const senderJid = m.key.participant || chatId;

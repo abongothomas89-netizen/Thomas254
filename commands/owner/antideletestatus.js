@@ -1,7 +1,7 @@
 import { createRequire } from 'module';
 import { downloadMediaMessage, downloadContentFromMessage, normalizeMessageContent, jidNormalizedUser } from 'wolfsocket';
 import { getBotName } from '../../lib/botname.js';
-import { WolfLogger } from '../../lib/wolfLogger.js';
+import { WishLogger } from '../../lib/wishLogger.js';
 import db from '../../lib/database.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
 import { getPhoneFromLid } from '../../lib/sudo-store.js';
@@ -426,7 +426,7 @@ async function downloadAndSaveStatusMedia(msgId, message, messageType, mimetype,
             statusAntideleteState.mediaCache.delete(oldest);
         }
 
-        WolfLogger.statusAD(`💾 Stored ${sizeMB}MB`, messageType, msgId);
+        WishLogger.statusAD(`💾 Stored ${sizeMB}MB`, messageType, msgId);
         statusAntideleteState.stats.mediaCaptured++;
         return 'db';
 
@@ -720,7 +720,7 @@ async function sendStatusToOwnerDM(statusData, deletedByNumber) {
         const postedByNumber = statusData.senderNumber || getRealWhatsAppNumber(statusData.senderJid);
         const displayName = statusData.pushName || 'Unknown';
 
-        let detailsText = `\n\n✧ ${getBotName()} status antidelete🦊\n`;
+        let detailsText = `\n\n✧ ${getBotName()} status antidelete🤖\n`;
         detailsText += `✧ 𝙿𝚘𝚜𝚝𝚎𝚍 𝙱𝚢 : ${postedByNumber} (${displayName})\n`;
         if (deletedByNumber && deletedByNumber !== postedByNumber) {
             detailsText += `✧ 𝙳𝚎𝚕𝚎𝚝𝚎𝚍 𝙱𝚢 : ${deletedByNumber}\n`;
@@ -781,7 +781,7 @@ async function sendStatusToOwnerDM(statusData, deletedByNumber) {
             try {
                 const liveResult = await getStatusMediaBuffer(statusData);
                 if (liveResult?.buffer && liveResult.buffer.length > 0) {
-                    WolfLogger.statusAD(`📥 On-demand fallback ok`, statusData.type, null);
+                    WishLogger.statusAD(`📥 On-demand fallback ok`, statusData.type, null);
                     mediaCache = {
                         base64: liveResult.buffer.toString('base64'),
                         type: statusData.type,
@@ -801,7 +801,7 @@ async function sendStatusToOwnerDM(statusData, deletedByNumber) {
 
                 if (buffer && buffer.length > 0) {
                     const sizeMB = (buffer.length / 1024 / 1024).toFixed(2);
-                    WolfLogger.statusAD(`📥 DB recovered ${sizeMB}MB`, statusData.type, statusData.id);
+                    WishLogger.statusAD(`📥 DB recovered ${sizeMB}MB`, statusData.type, statusData.id);
                     if (statusData.type === 'image') {
                         await retrySend(() => statusAntideleteState.sock.sendMessage(ownerJid, {
                             image: buffer,
@@ -843,7 +843,7 @@ async function sendStatusToOwnerDM(statusData, deletedByNumber) {
 
             if (mediaSent) {
                 statusAntideleteState.mediaCache.delete(statusData.id);
-                WolfLogger.statusAD('🗑️ Cleanup done', null, statusData.id);
+                WishLogger.statusAD('🗑️ Cleanup done', null, statusData.id);
             }
         } else {
             await retrySend(() => statusAntideleteState.sock.sendMessage(ownerJid, { text: detailsText }));
@@ -875,8 +875,8 @@ export async function initStatusAntidelete(sock) {
         statusAntideleteState.settings.initialized = true;
         await saveStatusData();
 
-        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-        globalThis._wolfSysStats.statusAntidelete = `${statusAntideleteState.enabled ? 'ON' : 'OFF'} (${(statusAntideleteState.mode || 'private').toUpperCase()})`;
+        globalThis._wishSysStats = globalThis._wishSysStats || {};
+        globalThis._wishSysStats.statusAntidelete = `${statusAntideleteState.enabled ? 'ON' : 'OFF'} (${(statusAntideleteState.mode || 'private').toUpperCase()})`;
 
     } catch (error) {
         console.error('❌ Status Antidelete: Initialization error:', error.message);

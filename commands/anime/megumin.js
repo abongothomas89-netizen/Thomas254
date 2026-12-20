@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".megumin",
   async execute(sock, m) {
-    return sendAnime(sock, m, "megumin", ({ sender, target, tag }) => `💥 *EXPLOSION* 💥\nMegumin source is down — random waifu instead! 🔥🦊`);
+    return sendAnime(sock, m, "megumin", ({ sender, target, tag }) => `💥 *EXPLOSION* 💥\nMegumin source is down — random waifu instead! 🔥🤖`);
   },
 };

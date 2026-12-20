@@ -221,7 +221,7 @@ export async function sendWelcomeMessage(sock, groupId, memberJids, customMessag
                     }
                 }
                 
-                const message = customMessage || `╔══════════════════╗\n   🦊 *WELCOME TO {group}!*\n╚══════════════════╝\n\nHey {mention}, welcome to the pack! 🎉\n\n👥 *Total Members:* {members}\n\nEnjoy your stay and have fun! 🎊`;
+                const message = customMessage || `╔══════════════════╗\n   🤖 *WELCOME TO {group}!*\n╚══════════════════╝\n\nHey {mention}, welcome to the pack! 🎉\n\n👥 *Total Members:* {members}\n\nEnjoy your stay and have fun! 🎊`;
                 
                 const welcomeText = message
                     .replace(/{name}/g, userName)
@@ -247,7 +247,7 @@ export async function sendWelcomeMessage(sock, groupId, memberJids, customMessag
                         contextInfo: {
                             mentionedJid: allMentions,
                             externalAdReply: {
-                                title: `🦊 Welcome to ${groupName}`,
+                                title: `🤖 Welcome to ${groupName}`,
                                 body: `👥 Member #${memberCount}`,
                                 mediaType: 1,
                                 thumbnailUrl: groupPpUrl || '',

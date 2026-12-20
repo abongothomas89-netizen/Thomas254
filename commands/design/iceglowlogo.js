@@ -94,7 +94,7 @@ async function generateIceGlowLogo(text) {
   // Add radiant border
   drawRadiantBorder(ctx, width, height);
 
-  // Add Silent Wolf signature
+  // Add WISHBOT signature
   addSignature(ctx, width, height);
 
   addWatermark(ctx, width, height);
@@ -440,7 +440,7 @@ function addCornerGlow(ctx, width, height) {
 }
 
 /**
- * Add Silent Wolf signature
+ * Add WISHBOT signature
  */
 function addSignature(ctx, width, height) {
   ctx.save();

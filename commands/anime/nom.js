@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".nom @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "nom", ({ sender, target, tag }) => `🍪 *NOM* 🍪\n${tag(target)} got nommed by ${tag(sender)}! 🦊`);
+    return sendAnime(sock, m, "nom", ({ sender, target, tag }) => `🍪 *NOM* 🍪\n${tag(target)} got nommed by ${tag(sender)}! 🤖`);
   },
 };

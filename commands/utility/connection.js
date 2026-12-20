@@ -9,7 +9,7 @@
     
 //     // Send initial syncing message
 //     const loadingMessage = await sock.sendMessage(m.key.remoteJid, {
-//       text: `🦊 *Foxy Bot* is checking connection... █▒▒▒▒▒▒▒▒▒`
+//       text: `🤖 *WISHBOT* is checking connection... █▒▒▒▒▒▒▒▒▒`
 //     }, { quoted: m });
 
 //     const latency = Date.now() - start;
@@ -86,7 +86,7 @@
 // ┃  🎯 *Mood:* ${mood}
 // ┃  👑 *Owner:* ${isOwner ? '✅ Yes' : '❌ No'}
 // ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯
-// _🦊 The Moon Watches — ..._
+// _🤖 The Moon Watches — ..._
 // \n└─⧭⊷`,
 //       edit: loadingMessage.key
 //     }, { quoted: m });

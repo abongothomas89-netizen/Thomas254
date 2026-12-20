@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { getBotName } from '../../lib/botname.js';
+import { getWishbotLogoBuffer } from '../../lib/menuMedia.js';
 import moment from 'moment-timezone';
 import fs from 'fs';
 import path from 'path';
@@ -8,8 +9,6 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const CHRISTMAS_IMAGE_URL = 'https://i.ibb.co/sv6xcxHB/e36f8e2be520.jpg';
-const CHRISTMAS_IMAGE_LOCAL = path.join(__dirname, '../menus/media/file_000000009ff48208bb5b66c2a60bcd13.png');
 
 function getConfiguredRepository() {
   const raw = (process.env.GITHUB_REPOSITORY || process.env.UPDATE_REPO || '').trim();
@@ -27,18 +26,7 @@ function getConfiguredRepository() {
   return { owner, repo, url: `https://github.com/${owner}/${repo}` };
 }
 
-function isChristmasSeason() {
-  return new Date().getMonth() === 11;
-}
-
-function getRepoImage() {
-  if (isChristmasSeason()) {
-    if (fs.existsSync(CHRISTMAS_IMAGE_LOCAL)) {
-      try { return { type: 'buffer', data: fs.readFileSync(CHRISTMAS_IMAGE_LOCAL) }; } catch {}
-    }
-    return { type: 'url', url: CHRISTMAS_IMAGE_URL };
-  }
-
+async function getRepoImage() {
   const dirs = [
     path.join(__dirname, '../menus/media'),
     path.join(__dirname, '../media'),
@@ -51,7 +39,8 @@ function getRepoImage() {
       }
     }
   }
-  return null;
+  const logo = await getWishbotLogoBuffer();
+  return logo ? { type: 'buffer', data: logo } : null;
 }
 
 export default {
@@ -69,7 +58,7 @@ export default {
       }, { quoted: m });
     }
 
-    const img = getRepoImage();
+    const img = await getRepoImage();
     const imagePayload = img?.type === 'buffer'
       ? { image: img.data }
       : img?.type === 'url'
@@ -91,7 +80,7 @@ export default {
       const sizeKB = data.size;
       const sizeText = sizeKB > 1024 ? `${(sizeKB / 1024).toFixed(2)} MB` : `${sizeKB} KB`;
       const txt =
-        `🦊 *${getBotName()} Repository*\n\n` +
+        `🤖 *${getBotName()} Repository*\n\n` +
         `✧ *Name:* ${data.name || configured.repo}\n` +
         `✧ *Owner:* ${configured.owner}\n` +
         `✧ *Stars:* ${data.stargazers_count || 0} ⭐\n` +
@@ -106,7 +95,7 @@ export default {
       try { await sock.sendMessage(jid, { react: { text: '✅', key: m.key } }); } catch {}
     } catch {
       const txt =
-        `🦊 *${getBotName()} Repository*\n\n` +
+        `🤖 *${getBotName()} Repository*\n\n` +
         `✧ *Repo:* ${configured.url}\n` +
         `✧ *Owner:* ${configured.owner}\n\n` +
         `Repository details are unavailable; check the configured repository and GitHub access.`;

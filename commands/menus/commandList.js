@@ -433,7 +433,7 @@ export const getBoxStyleCommands = () => {
 │
 ╰─⊷
 
-🦊 *POWERED BY Othuoma Tech* 🦊`;
+🤖 *POWERED BY Othuoma Tech* 🤖`;
 };
 
 export const getTextOnlyCommands = (botMode) => {
@@ -781,7 +781,7 @@ export const getTextOnlyCommands = (botMode) => {
 📌 *Type "${global.prefix || "."}menu <style>" to change menu style*
 📌 *Available styles: 1-7*
 
-🦊 *POWERED BY Othuoma Tech* 🦊`;
+🤖 *POWERED BY Othuoma Tech* 🤖`;
 };
 
 export const getQuotedBoxCommands = () => {
@@ -1216,7 +1216,7 @@ export const getQuotedBoxCommands = () => {
 > │ • up
 > └────────────────
 
-> 🦊 *POWERED BY Othuoma Tech* 🦊`;
+> 🤖 *POWERED BY Othuoma Tech* 🤖`;
 };
 
 export const getPlainBoxCommands = () => {
@@ -1657,5 +1657,5 @@ export const getPlainBoxCommands = () => {
 └────────────────
 
 
-🦊POWERED BY Othuoma Tech🦊`;
+🤖POWERED BY Othuoma Tech🤖`;
 };

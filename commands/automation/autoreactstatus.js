@@ -9,8 +9,8 @@ const DEFAULT_REACT_CONFIG = {
     onlyOnOwnerReply: false,
     viewMode: 'view+react',
     mode: 'fixed',
-    fixedEmoji: '🦊',
-    reactions: ["🦊", "❤️", "👍", "🔥", "🎉", "😂", "😮", "👏", "🎯", "💯", "🌟", "✨", "⚡", "💥", "🫶"],
+    fixedEmoji: '🤖',
+    reactions: ["🤖", "❤️", "👍", "🔥", "🎉", "😂", "😮", "👏", "🎯", "💯", "🌟", "✨", "⚡", "💥", "🫶"],
     cycleIndex: 0,
     excludedContacts: [],
     logs: [],
@@ -188,7 +188,7 @@ class AutoReactManager {
     }
 
     resetReactions() {
-        this.config.reactions = ["🦊", "❤️", "👍", "🔥", "🎉", "😂", "😮", "👏", "🎯", "💯", "🌟", "✨", "⚡", "💥", "🫶"];
+        this.config.reactions = ["🤖", "❤️", "👍", "🔥", "🎉", "😂", "😮", "👏", "🎯", "💯", "🌟", "✨", "⚡", "💥", "🫶"];
         this.saveConfigImmediate();
     }
 
@@ -226,7 +226,7 @@ class AutoReactManager {
 
     getReaction() {
         if (this.config.mode === 'fixed') return this.config.fixedEmoji;
-        if (!this.config.reactions.length) return '🦊';
+        if (!this.config.reactions.length) return '🤖';
         if (this.config.mode === 'cycle') {
             const emoji = this.config.reactions[this.config.cycleIndex % this.config.reactions.length];
             this.config.cycleIndex = (this.config.cycleIndex + 1) % this.config.reactions.length;
@@ -348,7 +348,7 @@ export function wasAutoReacted(msgId) {
 export default {
     name: "autoreactstatus",
     alias: ["reactstatus", "statusreact", "sr", "reacts"],
-    desc: "Automatically react to WhatsApp statuses 🦊",
+    desc: "Automatically react to WhatsApp statuses 🤖",
     category: "Status",
     ownerOnly: false,
 
@@ -359,7 +359,7 @@ export default {
 
             if (args.length === 0) {
                 const s = autoReactManager.getStats();
-                let text = `┌─⧭⊷ 🦊 *AUTOREACTSTATUS*\n│\n\n└─⧭⊷`;
+                let text = `┌─⧭⊷ 🤖 *AUTOREACTSTATUS*\n│\n\n└─⧭⊷`;
                 text += `├◆ *${prefix}sr on / off*\n│  └⊷ Enable or disable\n`;
                 text += `├◆ *${prefix}sr exclude <number>*\n│  └⊷ Skip a contact\n`;
                 text += `├◆ *${prefix}sr include <number>*\n│  └⊷ Remove from skip list\n`;
@@ -383,7 +383,7 @@ export default {
                 case 'on': case 'enable': case 'start': {
                     if (!isOwner) { await reply("❌ Owner only!"); return; }
                     autoReactManager.toggle(false);
-                    await reply(`✅ *AUTOREACTSTATUS ENABLED*\n\n🦊 Will now ${autoReactManager.viewMode === 'view+react' ? 'view then react to' : 'react to'} ALL statuses!\n\nView Mode: ${autoReactManager.viewMode}\nEmoji: ${autoReactManager.fixedEmoji}\nMode: ${autoReactManager.mode}`);
+                    await reply(`✅ *AUTOREACTSTATUS ENABLED*\n\n🤖 Will now ${autoReactManager.viewMode === 'view+react' ? 'view then react to' : 'react to'} ALL statuses!\n\nView Mode: ${autoReactManager.viewMode}\nEmoji: ${autoReactManager.fixedEmoji}\nMode: ${autoReactManager.mode}`);
                     break;
                 }
 
@@ -413,7 +413,7 @@ export default {
                     if (!num) { await reply(`Usage: *${prefix}sr include <number>*`); return; }
                     if (autoReactManager.includeContact(num)) {
                         const clean = num.replace(/[^0-9]/g, '');
-                        await reply(`✅ *Removed from skip list*\n\n🦊 ${clean} will now be auto-reacted again.`);
+                        await reply(`✅ *Removed from skip list*\n\n🤖 ${clean} will now be auto-reacted again.`);
                     } else {
                         await reply(`⚠️ ${num.replace(/[^0-9]/g, '')} was not on the skip list.`);
                     }
@@ -436,14 +436,14 @@ export default {
                 case 'view+react': case 'viewreact': {
                     if (!isOwner) { await reply("❌ Owner only!"); return; }
                     autoReactManager.setViewMode('view+react');
-                    await reply(`👁️ + 🦊 *VIEW+REACT MODE*\n\nWill view the status first, then react.\nSender sees you in their viewers list.`);
+                    await reply(`👁️ + 🤖 *VIEW+REACT MODE*\n\nWill view the status first, then react.\nSender sees you in their viewers list.`);
                     break;
                 }
 
                 case 'react-only': case 'reactonly': {
                     if (!isOwner) { await reply("❌ Owner only!"); return; }
                     autoReactManager.setViewMode('react-only');
-                    await reply(`🦊 *REACT-ONLY MODE*\n\nWill react without marking as viewed.\nSender will NOT see you in their viewers list.`);
+                    await reply(`🤖 *REACT-ONLY MODE*\n\nWill react without marking as viewed.\nSender will NOT see you in their viewers list.`);
                     break;
                 }
 
@@ -454,7 +454,7 @@ export default {
                         await reply(
                             `┌─⧭⊷ 🎲 *SETRANDOM*\n│\n\n└─⧭⊷` +
                             `├◆ Sets the full random emoji pool\n│\n` +
-                            `├◆ *Usage:*\n│  └⊷ ${prefix}sr setrandom 🦊,❤️,🔥,💯,🎉\n│\n` +
+                            `├◆ *Usage:*\n│  └⊷ ${prefix}sr setrandom 🤖,❤️,🔥,💯,🎉\n│\n` +
                             `├◆ *Current pool (${autoReactManager.reactions.length}):*\n` +
                             `│  └⊷ ${autoReactManager.reactions.join(' ')}\n│\n` +
                             `└─⧭⊷ Separate each emoji with a comma`
@@ -472,7 +472,7 @@ export default {
                         }
                     }
                     if (!valid.length) {
-                        await reply(`❌ No valid emojis found.\n\nUsage: *${prefix}sr setrandom 🦊,❤️,🔥,💯*\nSeparate each emoji with a comma.`);
+                        await reply(`❌ No valid emojis found.\n\nUsage: *${prefix}sr setrandom 🤖,❤️,🔥,💯*\nSeparate each emoji with a comma.`);
                         return;
                     }
                     autoReactManager.config.reactions = valid;
@@ -511,7 +511,7 @@ export default {
                 }
 
                 case 'emoji': {
-                    if (!args[1]) { await reply(`Current emoji: ${autoReactManager.fixedEmoji}\n\nUsage: *${prefix}sr emoji 🦊*`); return; }
+                    if (!args[1]) { await reply(`Current emoji: ${autoReactManager.fixedEmoji}\n\nUsage: *${prefix}sr emoji 🤖*`); return; }
                     const emoji = args[1];
                     if (autoReactManager.setFixedEmoji(emoji)) {
                         autoReactManager.setMode('fixed');
@@ -537,14 +537,14 @@ export default {
 
                 case 'stats': case 'statistics': case 'info': {
                     const s = autoReactManager.getStats();
-                    const vmLabel = s.viewMode === 'view+react' ? '👁️ + 🦊 View then React' : '🦊 React only';
+                    const vmLabel = s.viewMode === 'view+react' ? '👁️ + 🤖 View then React' : '🤖 React only';
                     let text = `📊 *AUTOREACTSTATUS STATS*\n\n`;
                     text += `🟢 Status      : ${s.enabled ? 'ACTIVE ✅' : 'INACTIVE ❌'}\n`;
                     text += `💬 Trigger     : ${s.onlyOnOwnerReply ? 'Owner-reply only 📩' : 'Auto-react all 🔄'}\n`;
                     text += `👁️ View Mode   : ${vmLabel}\n`;
                     const modeLabel = s.mode === 'fixed' ? `FIXED (${s.fixedEmoji})` : s.mode === 'cycle' ? `CYCLE (pos ${autoReactManager.config.cycleIndex + 1}/${autoReactManager.reactions.length})` : 'RANDOM';
                     text += `🎭 Emoji Mode  : ${modeLabel}\n`;
-                    text += `🦊 Total       : *${s.totalReacted}*\n`;
+                    text += `🤖 Total       : *${s.totalReacted}*\n`;
                     text += `📝 Tracked     : ${s.reactedStatusesCount}\n`;
                     text += `🔄 Consecutive : ${s.consecutiveReactions}\n`;
                     text += `🚫 Excluded    : ${s.excludedCount}\n`;

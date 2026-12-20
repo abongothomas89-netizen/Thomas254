@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".waifu",
   async execute(sock, m) {
-    return sendAnime(sock, m, "waifu", ({ sender, target, tag }) => `🦊 *WAIFU* 🦊\nRandom anime waifu for you ✨`);
+    return sendAnime(sock, m, "waifu", ({ sender, target, tag }) => `🤖 *WAIFU* 🤖\nRandom anime waifu for you ✨`);
   },
 };

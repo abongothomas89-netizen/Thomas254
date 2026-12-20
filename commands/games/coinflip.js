@@ -884,9 +884,9 @@ async function loadData() {
         for (const [id, bet] of parsed.activeBets) {
             activeBets.set(id, bet);
         }
-        globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-        globalThis._wolfSysStats.coinflipUsers = userBalances.size;
-        globalThis._wolfSysStats.coinflipBets  = activeBets.size;
+        globalThis._wishSysStats = globalThis._wishSysStats || {};
+        globalThis._wishSysStats.coinflipUsers = userBalances.size;
+        globalThis._wishSysStats.coinflipBets  = activeBets.size;
     } catch (error) {
         console.log("No coinflip data found, starting fresh");
     }

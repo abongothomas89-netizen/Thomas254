@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".bully @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "bully", ({ sender, target, tag }) => `😈 *BULLY MODE* 😈\n${tag(target)} is being teased! 🦊`);
+    return sendAnime(sock, m, "bully", ({ sender, target, tag }) => `😈 *BULLY MODE* 😈\n${tag(target)} is being teased! 🤖`);
   },
 };

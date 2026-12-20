@@ -11,7 +11,7 @@
 // export default {
 //   name: "menustyle",
 //   alias: ["setmenustyle", "changemenustyle"],
-//   description: "Switch between Wolf menu styles (1–7)",
+//   description: "Switch between Wish menu styles (1–7)",
 //   category: "owner",
 
 //   async execute(sock, m, args) {
@@ -33,8 +33,8 @@
 //     // Save chosen style
 //     try {
 //       fs.writeFileSync(stylePath, JSON.stringify({ current: styleNum }, null, 2));
-//       await sock.sendMessage(jid, { text: `✅ Wolf Menu Style updated to *Style ${styleNum}*.` }, { quoted: m });
-//       console.log(`🦊 Menu style changed to Style ${styleNum} by ${jid}`);
+//       await sock.sendMessage(jid, { text: `✅ Wish Menu Style updated to *Style ${styleNum}*.` }, { quoted: m });
+//       console.log(`🤖 Menu style changed to Style ${styleNum} by ${jid}`);
 //     } catch (err) {
 //       console.error("❌ Failed to save menu style:", err);
 //       await sock.sendMessage(jid, { text: "⚠️ Failed to update menu style." }, { quoted: m });

@@ -7,13 +7,13 @@ export default {
 
     if (!groupId.endsWith('@g.us')) {
       return await sock.sendMessage(groupId, {
-        text: '🦊 This command can only be used in groups.'
+        text: '🤖 This command can only be used in groups.'
       }, { quoted: msg });
     }
 
     if (!args.length) {
       return await sock.sendMessage(groupId, {
-        text: '🦊 Provide numbers like: `.howlinvite 254712345678 254798765432`'
+        text: '🤖 Provide numbers like: `.howlinvite 254712345678 254798765432`'
       }, { quoted: msg });
     }
 

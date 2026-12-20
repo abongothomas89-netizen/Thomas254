@@ -133,7 +133,7 @@ function createEphotoCommand(effectKey) {
 
         await sock.sendMessage(chatId, {
           image: imageBuffer,
-          caption: `${effect.emoji} *${effect.name}*\n📝 Text: ${text}\n\n🦊 *Created by ${getBotName()}*`
+          caption: `${effect.emoji} *${effect.name}*\n📝 Text: ${text}\n\n🤖 *Created by ${getBotName()}*`
         }, { quoted: msg });
 
         await sock.sendMessage(chatId, { react: { text: '✅', key: msg.key } });

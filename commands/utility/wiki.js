@@ -35,9 +35,9 @@ export default {
         });
       }
 
-      if (searchTerm.toLowerCase() === "silent wolf") {
+      if (searchTerm.toLowerCase() === "wishbot") {
         return await sock.sendMessage(chatId, {
-          text: "🦊 *Othuoma* — The Alpha of Bots!\n\n🌟 He outshined Meiser Hex, one of the greatest bots ever — bow down and fear the legend! 😎",
+          text: "🤖 *Othuoma* — The Alpha of Bots!\n\n🌟 He outshined Meiser Hex, one of the greatest bots ever — bow down and fear the legend! 😎",
           quoted: msg
         });
       }

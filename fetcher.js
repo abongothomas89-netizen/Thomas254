@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-//  WOLF FETCHER v2.0
+//  WISH FETCHER v2.0
 //  Reads repo URL from kip.json → downloads zip → installs → runs bot
 //  Config endpoint: https://courageous-alpaca-0e1682.netlify.app/kip.json
 // ═══════════════════════════════════════════════════════════════════════════
@@ -15,7 +15,7 @@ const __dirname  = path.dirname(fileURLToPath(import.meta.url));
 
 const CONFIG_URL  = 'https://courageous-alpaca-0e1682.netlify.app/kip.json';
 const HOME_DIR    = process.env.HOME || process.env.USERPROFILE || '/root';
-const TEMP_DIR    = path.join(HOME_DIR, '.wolf_dl');
+const TEMP_DIR    = path.join(HOME_DIR, '.wish_dl');
 const EXTRACT_DIR = path.join(TEMP_DIR, 'core');
 
 // ── Terminal colours ─────────────────────────────────────────────────────────
@@ -34,7 +34,7 @@ function rawRequest(url, opts = {}, redirects = 0) {
         if (redirects > 12) return reject(new Error('Too many redirects'));
         const mod = url.startsWith('https') ? https : http;
         const req = mod.get(url, {
-            headers: { 'User-Agent': 'wolf-fetcher/2.0', ...opts.headers },
+            headers: { 'User-Agent': 'wish-fetcher/2.0', ...opts.headers },
         }, resp => {
             if ([301, 302, 303, 307, 308].includes(resp.statusCode) && resp.headers.location) {
                 return rawRequest(resp.headers.location, opts, redirects + 1)
@@ -123,7 +123,7 @@ function patchPackageJson(dir) {
 // ── npm install with retry and visible error reporting ───────────────────────
 function installDeps(dir) {
     // Wipe any leftover /tmp junk to free space
-    for (const stale of ['/tmp/npm_cache', '/tmp/wolf_dl']) {
+    for (const stale of ['/tmp/npm_cache', '/tmp/wish_dl']) {
         try {
             if (fs.existsSync(stale)) {
                 fs.rmSync(stale, { recursive: true, force: true });

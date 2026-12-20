@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".cringe @user or .cringe",
   async execute(sock, m) {
-    return sendAnime(sock, m, "cringe", ({ sender, target, tag }) => `😬 *CRINGE* 😬\n${tag(sender)} is cringing! 🦊`);
+    return sendAnime(sock, m, "cringe", ({ sender, target, tag }) => `😬 *CRINGE* 😬\n${tag(sender)} is cringing! 🤖`);
   },
 };

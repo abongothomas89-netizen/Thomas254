@@ -26,7 +26,7 @@ export default {
 
       if (!word) {
         await sock.sendMessage(m.key.remoteJid, {
-          text: `┌─⧭⊷ 🦊💚 *DICTIONARY*\n│\n├◆ *define <word>*\n│  └⊷ Get the definition of a word\n│\n├◆ *Reply*\n│  └⊷ Reply to a word with .define\n│\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
+          text: `┌─⧭⊷ 🤖💚 *DICTIONARY*\n│\n├◆ *define <word>*\n│  └⊷ Get the definition of a word\n│\n├◆ *Reply*\n│  └⊷ Reply to a word with .define\n│\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
         }, { quoted: m });
         return;
       }
@@ -39,7 +39,7 @@ export default {
       const definition = data[0]?.meanings[0]?.definitions[0]?.definition || "No definition found.";
       const example = data[0]?.meanings[0]?.definitions[0]?.example || '';
 
-      const outText = `🌿🦊 *Othuoma Dictionary* 🦊🌿\n\n🔎 *Word:* ${word}${partOfSpeech ? ` _(${partOfSpeech})_` : ''}\n📖 *Definition:* ${definition}${example ? `\n📝 *Example:* ${example}` : ''}`;
+      const outText = `🌿🤖 *Othuoma Dictionary* 🤖🌿\n\n🔎 *Word:* ${word}${partOfSpeech ? ` _(${partOfSpeech})_` : ''}\n📖 *Definition:* ${definition}${example ? `\n📝 *Example:* ${example}` : ''}`;
       const copyText = `${word}${partOfSpeech ? ` (${partOfSpeech})` : ''}\n\nDefinition: ${definition}${example ? `\nExample: ${example}` : ''}`;
 
       if (isButtonModeEnabled() && typeof sendInteractiveMessage === 'function') {

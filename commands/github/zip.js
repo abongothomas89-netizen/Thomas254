@@ -5,8 +5,8 @@ import { createWriteStream } from 'fs';
 import { pipeline } from 'stream/promises';
 import { getBotName } from '../../lib/botname.js';
 
-const REPO_FULL = 'WOLFTECH-254/FOXY';
-const REPO_NAME = 'FOXY';
+const REPO_FULL = 'abongothomas89-netizen/Thomas254';
+const REPO_NAME = 'WISHBOT';
 
 export default {
     name: 'zip',
@@ -59,7 +59,7 @@ export default {
                 fileName: `${REPO_NAME}.zip`,
                 mimetype: 'application/zip',
                 caption:
-                    `🦊 *${getBotName()} — Bot Source Code*\n\n` +
+                    `🤖 *${getBotName()} — Bot Source Code*\n\n` +
                     `✧ *Repo:* github.com/${REPO_FULL}\n` +
                     `✧ *Size:* ${sizeMB} MB\n` +
                     `✧ *Stars:* ${stars} ⭐  *Forks:* ${forks} 🍴`

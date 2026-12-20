@@ -3,7 +3,7 @@ import { createYtHandler } from '../../lib/ytDownloader.js';
 
 export default {
   name: 'mp3',
-  aliases: ['wolfaudio', 'waudio'],
+  aliases: ['wishaudio', 'waudio'],
   description: 'Download MP3 audio (Othuoma API)',
   category: 'Downloader',
   usage: 'mp3 <url or song name>',

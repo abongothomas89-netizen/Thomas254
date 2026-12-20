@@ -40,7 +40,7 @@ export default {
         responseType: 'arraybuffer',
         timeout: 60000, // 60 second timeout
         headers: {
-          'User-Agent': 'Foxy Bot/1.0',
+          'User-Agent': 'WISHBOT/1.0',
           'Accept': 'image/jpeg,image/png'
         }
       });

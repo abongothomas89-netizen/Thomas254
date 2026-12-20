@@ -1072,7 +1072,7 @@
 //   // Footer
 //   report += `\n` + `━`.repeat(30) + `\n`;
 //   report += `✍️ Humanized at: ${new Date().toLocaleTimeString()}\n`;
-//   report += `⚡ Foxy Bot Humanizer v2.0`;
+//   report += `⚡ WISHBOT Humanizer v2.0`;
   
 //   return report;
 // }
@@ -1111,7 +1111,7 @@
 //   report += `💡 *Tip:* Use for emails, social posts, or any content that needs a human touch!\n`;
   
 //   report += `\n` + `━`.repeat(30) + `\n`;
-//   report += `⚡ Foxy Bot Humanizer`;
+//   report += `⚡ WISHBOT Humanizer`;
   
 //   return report;
 // }

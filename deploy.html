@@ -23,7 +23,7 @@
             --render-blue: #46E3B7;
             --replit-blue: #808bed;
             --replit-dark: #0E1525;
-            --wolfhost-green: #00ff00;
+            --wishhost-green: #00ff00;
         }
         
         * {
@@ -88,7 +88,7 @@
             border: 1px solid rgba(0, 255, 0, 0.1);
         }
 
-        .wolf-icon {
+        .wish-icon {
             font-size: 28px;
             color: var(--primary-green);
             margin-bottom: 5px;
@@ -222,10 +222,10 @@
             box-shadow: 0 5px 12px rgba(103, 98, 166, 0.4);
         }
         
-        .wolfhost-btn {
+        .wishhost-btn {
             background: linear-gradient(135deg, #00aa00, #00ff00);
         }
-        .wolfhost-btn:hover {
+        .wishhost-btn:hover {
             background: linear-gradient(135deg, #00ff00, #88ff88);
             transform: translateY(-2px);
             box-shadow: 0 5px 12px rgba(0, 255, 0, 0.4);
@@ -295,7 +295,7 @@
             .container { max-width: 100%; }
             .header { padding: 10px 8px; margin-bottom: 12px; }
             .header h1 { font-size: 1.8rem; }
-            .wolf-icon { font-size: 24px; }
+            .wish-icon { font-size: 24px; }
             .deploy-card { padding: 15px 12px; }
             .card-header h2 { font-size: 1.4rem; }
             .card-header p { font-size: 0.8rem; }
@@ -320,7 +320,7 @@
     
     <div class="container">
         <div class="header">
-            <div class="wolf-icon">
+            <div class="wish-icon">
                 <i class="fas fa-paw"></i>
             </div>
             <h1>Othuoma Bot</h1>
@@ -359,9 +359,9 @@
                         <span>Heroku</span>
                     </button>
                     
-                    <button type="submit" class="platform-button wolfhost-btn" id="deployWolfHostBtn" data-platform="wolfhost">
+                    <button type="submit" class="platform-button wishhost-btn" id="deployWishHostBtn" data-platform="wishhost">
                         <i class="fas fa-cloud-upload-alt"></i>
-                        <span>WolfHost</span>
+                        <span>Cloud Host</span>
                     </button>
                     
                     <button type="submit" class="platform-button railway-btn" id="deployRailwayBtn" data-platform="railway">
@@ -413,25 +413,25 @@
         const form = document.getElementById('deployForm');
         const usernameInput = document.getElementById('githubUsername');
         const herokuBtn = document.getElementById('deployHerokuBtn');
-        const wolfhostBtn = document.getElementById('deployWolfHostBtn');
+        const wishhostBtn = document.getElementById('deployWishHostBtn');
         const railwayBtn = document.getElementById('deployRailwayBtn');
         const renderBtn = document.getElementById('deployRenderBtn');
         const replitBtn = document.getElementById('deployReplitBtn');
-        const allButtons = [herokuBtn, wolfhostBtn, railwayBtn, renderBtn, replitBtn];
+        const allButtons = [herokuBtn, wishhostBtn, railwayBtn, renderBtn, replitBtn];
 
-        const savedUsername = localStorage.getItem('foxybot_github_username');
+        const savedUsername = localStorage.getItem('wishbot_github_username') || localStorage.getItem('foxybot_github_username');
         if (savedUsername) usernameInput.value = savedUsername;
 
         usernameInput.addEventListener('input', function() {
-            localStorage.setItem('foxybot_github_username', this.value.trim());
+            localStorage.setItem('wishbot_github_username', this.value.trim());
         });
 
         const platformUrls = {
-            heroku:   'https://heroku.com/deploy?template=https://github.com/sil3nt-wolf/silentwolf',
-            wolfhost: 'https://host.xwolf.space',
-            railway:  'https://railway.app/new/template?template=https://github.com/sil3nt-wolf/silentwolf',
-            render:   'https://render.com/deploy?repo=https://github.com/sil3nt-wolf/silentwolf',
-            replit:   'https://replit.com/github/sil3nt-wolf/silentwolf'
+            heroku:   'https://heroku.com/deploy?template=https://github.com/abongothomas89-netizen/Thomas254',
+            wishhost: 'https://host.xwolf.space',
+            railway:  'https://railway.app/new/template?template=https://github.com/abongothomas89-netizen/Thomas254',
+            render:   'https://render.com/deploy?repo=https://github.com/abongothomas89-netizen/Thomas254',
+            replit:   'https://replit.com/github/abongothomas89-netizen/Thomas254'
         };
 
         function handleDeploy(platform, event) {
@@ -445,7 +445,7 @@
         }
 
         herokuBtn.addEventListener('click',   (e) => handleDeploy('heroku', e));
-        wolfhostBtn.addEventListener('click', (e) => handleDeploy('wolfhost', e));
+        wishhostBtn.addEventListener('click', (e) => handleDeploy('wishhost', e));
         railwayBtn.addEventListener('click',  (e) => handleDeploy('railway', e));
         renderBtn.addEventListener('click',   (e) => handleDeploy('render', e));
         replitBtn.addEventListener('click',   (e) => handleDeploy('replit', e));

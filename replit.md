@@ -26,7 +26,7 @@ The bot runs on Node.js 20 (upgraded from 18 during import), using ESM modules. 
 
 **Notable subsystems** (full detail in `docs/FEATURES.md`): Antidelete/Antiedit, Othuoma AI assistant + 34+ AI model commands, Anti-ViewOnce, Bot Mode + Interactive Button Mode, Welcome/Goodbye, Anti-Spam/Anti-Bug/Anti-Link, Anti-Demote/Promote, Auto-Join/Follow, JARVIS Voice AI, Shazam, Sudo System, Dynamic Bot Name, Ephoto/PhotoFunia effects, Sports commands, Ethical Hacking suite, Disk Space Manager, cPanel (Pterodactyl) suite, custom console logging, and various performance/stability optimizations (memory caps, prepared-statement caching, startup flood protection).
 
-**Downloaders**: `song`/`play`/`ytmp3`/`mp3` (audio) and `video`/`ytmp4`/`mp4`/`ytv` (video) use Raven (`lib/ravenApi.js`) as the primary source, falling back to existing Keith/XWolf/XCasper/yt-dlp/Cobalt chains. `tiktok` uses Raven's `tiktokdl3` endpoint first, then tikwm/tikmate/yt-dlp.
+**Downloaders**: `song`/`play`/`ytmp3`/`mp3` (audio) and `video`/`ytmp4`/`mp4`/`ytv` (video) use Raven (`lib/ravenApi.js`) as the primary source, falling back to existing Keith/Wish/XCasper/yt-dlp/Cobalt chains. `tiktok` uses Raven's `tiktokdl3` endpoint first, then tikwm/tikmate/yt-dlp.
 
 ## External Dependencies
 *   `@whiskeysockets/baileys`: WhatsApp Web API.

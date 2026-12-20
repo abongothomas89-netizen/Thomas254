@@ -132,7 +132,7 @@ export default {
 
     const text    = buildSlideText(slideIndex, botName, prefix);
     const buttons = buildButtons(slideIndex, prefix);
-    const footer  = `🦊 ${botName} • ${TOTAL} categories`;
+    const footer  = `🤖 ${botName} • ${TOTAL} categories`;
 
     if (giftedBtns) {
       try {

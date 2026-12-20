@@ -13,7 +13,7 @@ The bot can use a QR/pairing login or restore credentials from `SESSION_ID`. For
 
 ## Session format and security
 
-The canonical session identifier is `OthuomaBOT:-` followed by a Base64-encoded JSON credentials object. The prefix is a format label, **not encryption**. The session JSON contains WhatsApp credentials and must be treated as a secret. The parser supports the new prefix (case-insensitively), older `FOXY-BOT:` and `WOLF-BOT:` prefixes, the older `FOXY-BOT;`/`WOLF-BOT;` delimiter, the earlier spaced Othuoma form, and raw JSON/Base64 for compatibility.
+The canonical session identifier is `OthuomaBOT:-` followed by a Base64-encoded JSON credentials object. The prefix is a format label, **not encryption**. The session JSON contains WhatsApp credentials and must be treated as a secret. The parser supports the canonical prefix (case-insensitively), legacy session prefixes and delimiters from earlier deployments, the earlier spaced Othuoma form, and raw JSON/Base64 for compatibility.
 
 The WhatsApp auth state is persisted by `lib/authState.js` using the existing SQLite/file-store behavior and Baileys `BufferJSON` serialization. Session files, environment files, SQLite databases, and the `.session_id_hash` fingerprint are ignored by Git. The fingerprint is SHA-256; old first-64-character fingerprint files are upgraded in place without invalidating an unchanged session.
 

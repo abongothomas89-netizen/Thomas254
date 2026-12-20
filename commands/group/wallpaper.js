@@ -1,5 +1,5 @@
 import { downloadContentFromMessage } from 'wolfsocket';
-import { isGroupAdmin, isOwner, quotedContext } from '../../lib/wolfFeatures.js';
+import { isGroupAdmin, isOwner, quotedContext } from '../../lib/wishFeatures.js';
 import { setChatWallpaper, resetChatWallpaper } from '../../lib/chatTheme.js';
 
 export default {

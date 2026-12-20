@@ -222,7 +222,7 @@ export default {
 
             const infoText =
                 '┏━━━━━━━━━━━━━━━━━━━━\n' +
-                '┃ 🦊 *GROUP INFORMATION*\n' +
+                '┃ 🤖 *GROUP INFORMATION*\n' +
                 '┣━━━━━━━━━━━━━━━━━━━━\n' +
                 `┃ 📛 *Name:* ${groupName}\n` +
                 `┃ 🆔 *ID:* ${sender}\n` +

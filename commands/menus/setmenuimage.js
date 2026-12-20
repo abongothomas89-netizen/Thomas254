@@ -250,10 +250,10 @@ export default {
       console.log(`✅ Media downloaded: ${fileSizeMB}MB, type: ${contentType}`);
 
       // Custom images are stored in data/ (git-ignored) so they survive bot updates.
-      // The git-tracked commands/menus/media/foxybot.jpg remains as the default fallback.
+      // The git-tracked commands/menus/media/wishbot.svg logo is the default fallback.
       const dataDir = path.join(process.cwd(), 'data');
-      const foxybotImgPath = path.join(dataDir, "foxybot_menu_custom.jpg");
-      const foxybotGifPath = path.join(dataDir, "foxybot_menu_custom.gif");
+      const wishbotImgPath = path.join(dataDir, "wishbot_menu_custom.jpg");
+      const wishbotGifPath = path.join(dataDir, "wishbot_menu_custom.gif");
       const backupDir = path.join(dataDir, "menu_backups");
 
       if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
@@ -262,42 +262,42 @@ export default {
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
 
       if (isGifSource) {
-        if (fs.existsSync(foxybotGifPath)) {
+        if (fs.existsSync(wishbotGifPath)) {
           try {
-            fs.copyFileSync(foxybotGifPath, path.join(backupDir, `foxybot-backup-${timestamp}.gif`));
+            fs.copyFileSync(wishbotGifPath, path.join(backupDir, `wishbot-backup-${timestamp}.gif`));
           } catch {}
         }
-        if (fs.existsSync(foxybotImgPath)) {
-          try { fs.unlinkSync(foxybotImgPath); } catch {}
+        if (fs.existsSync(wishbotImgPath)) {
+          try { fs.unlinkSync(wishbotImgPath); } catch {}
         }
         const tmpDir = path.join(process.cwd(), 'tmp');
         if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
         const tmpMp4 = path.join(tmpDir, `menuimg_${Date.now()}.mp4`);
         fs.writeFileSync(tmpMp4, imageBuffer);
         try {
-          execSync(`ffmpeg -y -i "${tmpMp4}" -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=15" -loop 0 "${foxybotGifPath}" 2>/dev/null`, { timeout: 30000 });
-          console.log(`✅ Menu GIF converted and saved: ${foxybotGifPath}`);
+          execSync(`ffmpeg -y -i "${tmpMp4}" -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=15" -loop 0 "${wishbotGifPath}" 2>/dev/null`, { timeout: 30000 });
+          console.log(`✅ Menu GIF converted and saved: ${wishbotGifPath}`);
         } catch (e) {
-          fs.writeFileSync(foxybotGifPath, imageBuffer);
-          console.log(`⚠️ ffmpeg conversion failed, saved raw data: ${foxybotGifPath}`);
+          fs.writeFileSync(wishbotGifPath, imageBuffer);
+          console.log(`⚠️ ffmpeg conversion failed, saved raw data: ${wishbotGifPath}`);
         }
         try { fs.unlinkSync(tmpMp4); } catch {}
       } else {
-        if (fs.existsSync(foxybotImgPath)) {
+        if (fs.existsSync(wishbotImgPath)) {
           try {
-            fs.copyFileSync(foxybotImgPath, path.join(backupDir, `foxybot-backup-${timestamp}.jpg`));
+            fs.copyFileSync(wishbotImgPath, path.join(backupDir, `wishbot-backup-${timestamp}.jpg`));
           } catch {}
         }
-        if (fs.existsSync(foxybotGifPath)) {
-          try { fs.unlinkSync(foxybotGifPath); } catch {}
+        if (fs.existsSync(wishbotGifPath)) {
+          try { fs.unlinkSync(wishbotGifPath); } catch {}
         }
-        fs.writeFileSync(foxybotImgPath, imageBuffer);
-        console.log(`✅ Menu image saved: ${foxybotImgPath}`);
+        fs.writeFileSync(wishbotImgPath, imageBuffer);
+        console.log(`✅ Menu image saved: ${wishbotImgPath}`);
       }
 
-      const foxybotPath = isGifSource ? foxybotGifPath : foxybotImgPath;
+      const wishbotPath = isGifSource ? wishbotGifPath : wishbotImgPath;
 
-      const stats = fs.statSync(foxybotPath);
+      const stats = fs.statSync(wishbotPath);
       if (stats.size === 0) throw new Error("Saved file is empty");
 
       try { invalidateMenuImageCache(); } catch {}

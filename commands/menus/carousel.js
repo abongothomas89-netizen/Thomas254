@@ -3,7 +3,7 @@
 // templateButtonReply extraction + button-click recovery dispatches them.
 //
 // Card images: one DISTINCT image per category, generated at runtime as
-// SVG (dark neon foxy style: gradient, glow, big title, hand-drawn icon
+// SVG (dark neon WISHBOT style: gradient, glow, big title, hand-drawn icon
 // shapes — no emoji-font reliance), rasterised with sharp to JPEG, then
 // each uploaded ONCE through wolfsocket and cached as a ready
 // imageMessage for the life of the socket.
@@ -12,10 +12,7 @@
 // prepareWAMessageMedia -> getStream(item) only accepts a bare Buffer,
 // {stream} or {url}; {buffer,mimetype} crashes on item.url.toString().
 // CAROUSEL_IMAGE_URL env overrides all cards with a single URL if set.
-// If per-card rendering fails, falls back to the old single foxybot.png.
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
+// If per-card rendering fails, falls back to the single WISHBOT logo.
 
 const CATEGORIES = [
   { title: '🤖 AI', label: 'AI', cmd: 'gpt', body: 'Chat, image gen, AI tools', icon: 'chip', c1: '#8b5cf6', c2: '#22d3ee', dark: '#1c0f38' },
@@ -31,12 +28,12 @@ const CATEGORIES = [
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const FONT = "'DejaVu Sans','Liberation Sans','Noto Sans',sans-serif";
 
-// Fox-head mark in a 100x100 box: two ears, face, muzzle, eyes, nose.
-function foxMark(id) {
+// Star mark in a 100x100 box: two ears, face, muzzle, eyes, nose.
+function starMark(id) {
   return `<g>
-    <polygon points="8,6 38,34 14,52" fill="url(#fox${id})"/>
-    <polygon points="92,6 62,34 86,52" fill="url(#fox${id})"/>
-    <polygon points="14,44 86,44 50,96" fill="url(#fox${id})"/>
+    <polygon points="8,6 38,34 14,52" fill="url(#star${id})"/>
+    <polygon points="92,6 62,34 86,52" fill="url(#star${id})"/>
+    <polygon points="14,44 86,44 50,96" fill="url(#star${id})"/>
     <polygon points="34,62 66,62 50,96" fill="#fff7ed" opacity="0.92"/>
     <circle cx="36" cy="56" r="4.5" fill="#1a0f05"/>
     <circle cx="64" cy="56" r="4.5" fill="#1a0f05"/>
@@ -150,7 +147,7 @@ function cardSvg(cat, index) {
       <stop offset="0" stop-color="${cat.c1}"/>
       <stop offset="1" stop-color="${cat.c2}"/>
     </linearGradient>
-    <linearGradient id="fox${index}" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="star${index}" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fb923c"/>
       <stop offset="1" stop-color="#ea580c"/>
     </linearGradient>
@@ -174,9 +171,9 @@ function cardSvg(cat, index) {
   <circle cx="660" cy="110" r="400" fill="url(#glowA)"/>
   <circle cx="110" cy="700" r="360" fill="url(#glowB)"/>
   ${sparks}
-  <g transform="translate(612 556) scale(1.9)" opacity="0.07">${foxMark(index)}</g>
+  <g transform="translate(612 556) scale(1.9)" opacity="0.07">${starMark(index)}</g>
   <rect x="24" y="24" width="752" height="752" rx="36" fill="none" stroke="url(#grad)" stroke-width="2.5" opacity="0.75"/>
-  <g transform="translate(56 48) scale(0.72)">${foxMark(index)}</g>
+  <g transform="translate(56 48) scale(0.72)">${starMark(index)}</g>
   <text x="140" y="98" font-family="${FONT}" font-size="31" font-weight="bold" letter-spacing="7" fill="#ffffff">Othuoma Bot</text>
   <text x="744" y="98" text-anchor="end" font-family="${FONT}" font-size="27" font-weight="bold" letter-spacing="3" fill="${cat.c2}">${String(index + 1).padStart(2, '0')} / ${String(CATEGORIES.length).padStart(2, '0')}</text>
   <circle cx="400" cy="336" r="168" fill="${cat.c1}" opacity="0.30" filter="url(#soft)"/>
@@ -238,8 +235,9 @@ function cardMedia(sock) {
 
 // Old single-image path, only if per-card rendering/upload fails.
 async function singleImageMedia(sock) {
-  const here = path.dirname(fileURLToPath(import.meta.url));
-  const raw = await readFile(path.join(here, 'media', 'foxybot.png'));
+  const { getWishbotLogoBuffer } = await import('../../lib/menuMedia.js');
+  const raw = await getWishbotLogoBuffer();
+  if (!raw) throw new Error('WISHBOT logo unavailable');
   let jpeg = raw;
   try {
     const sharp = (await import('sharp')).default;
@@ -267,7 +265,7 @@ export default {
   async execute(sock, msg, args = [], PREFIX = '.') {
     const jid = msg.key.remoteJid;
     const fallback = () => sock.sendMessage(jid, {
-      text: '🦊 *Othuoma MENU*\n' + CATEGORIES.map((c) => `• ${c.title} — ${PREFIX}${c.cmd}`).join('\n'),
+      text: '🤖 *Othuoma MENU*\n' + CATEGORIES.map((c) => `• ${c.title} — ${PREFIX}${c.cmd}`).join('\n'),
     }, { quoted: msg });
     if (String(process.env.CAROUSEL || '').toLowerCase() === 'false' || ['0','false','off','no'].includes(String(process.env.WOLFCAROUSEL || '').toLowerCase())) return fallback();
     try {

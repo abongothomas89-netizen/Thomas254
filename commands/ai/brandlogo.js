@@ -33,7 +33,7 @@ export default {
         {
           headers: {
             "Authorization": `Bearer ${apiKey}`,
-            "User-Agent": "Foxy Bot/1.0"
+            "User-Agent": "WISHBOT/1.0"
           }
         }
       );

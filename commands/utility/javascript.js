@@ -28,7 +28,7 @@ export default {
         await sock.sendMessage(chatId, { react: { text: '⏳', key: msg.key } });
 
         const code = args.join(' ');
-        const tmpFile = join('/tmp', `foxybot_js_${randomBytes(4).toString('hex')}.mjs`);
+        const tmpFile = join('/tmp', `wishbot_js_${randomBytes(4).toString('hex')}.mjs`);
 
         try {
             const wrappedCode = `

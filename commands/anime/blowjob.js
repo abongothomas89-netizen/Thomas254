@@ -9,6 +9,6 @@ export default {
   nsfw: true,
   async execute(sock, m) {
     return sendNsfw(sock, m, 'bj', ({ target, tag }) =>
-      `💋 *NSFW Bj* 💋\n${tag(target)} is getting some oral action! 🦊🔥`);
+      `💋 *NSFW Bj* 💋\n${tag(target)} is getting some oral action! 🤖🔥`);
   },
 };

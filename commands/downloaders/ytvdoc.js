@@ -3,7 +3,7 @@ import { createYtHandler } from '../../lib/ytDownloader.js';
 
 export default {
   name: 'ytvdoc',
-  aliases: ['ytvid','wolfvdoc','videodoc'],
+  aliases: ['ytvid','wishvdoc','videodoc'],
   description: 'Download YouTube video as document (Othuoma API)',
   category: 'Downloader',
   execute: createYtHandler({ mode: 'video', document: true, label: 'YTVDOC' }),

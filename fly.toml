@@ -1,9 +1,9 @@
 # ════════════════════════════════════════════════════════
-#   🦊  WISHBOT — Fly.io Configuration
+#   🤖  WISHBOT — Fly.io Configuration
 #   Deploy: fly launch --no-deploy  (then fly deploy)
 # ════════════════════════════════════════════════════════
 
-app = "foxy-bot"
+app = "wishbot-bot"
 primary_region = "jnb"   # Johannesburg — change to your nearest region
                           # Other options: lhr (London), fra (Frankfurt),
                           #   sin (Singapore), ord (Chicago), lax (Los Angeles)

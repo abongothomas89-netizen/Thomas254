@@ -73,7 +73,7 @@ export default {
                 const res = await fetch(testUrl, {
                     method: 'GET',
                     signal: controller.signal,
-                    headers: { 'User-Agent': 'Foxy Bot/1.0', Accept: 'application/json' }
+                    headers: { 'User-Agent': 'WISHBOT/1.0', Accept: 'application/json' }
                 });
                 status      = res.status;
                 contentType = res.headers.get('content-type') || '';

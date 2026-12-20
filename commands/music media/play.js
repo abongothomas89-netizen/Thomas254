@@ -6,7 +6,7 @@ import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
 import { isButtonModeEnabled } from '../../lib/buttonMode.js';
 import { setMusicSession } from '../../lib/musicSession.js';
-import { xwolfSearch } from '../../lib/xwolfApi.js';
+import { wishSearch } from '../../lib/wishDownloadApi.js';
 import { downloadAudioWithFallback } from '../../lib/audioDownloader.js';
 import { ravenAudio } from '../../lib/ravenApi.js';
 import { wolvarexYtmp3Search, wolvarexYtmp3Download } from '../../lib/wolvarexApi.js';
@@ -79,7 +79,7 @@ export default {
       if (flags.list) {
         const listQuery = searchQuery || args.join(' ');
         let items = await wolvarexYtmp3Search(listQuery, 10);
-        if (!items.length) items = await xwolfSearch(listQuery, 10);
+        if (!items.length) items = await wishSearch(listQuery, 10);
         if (!items.length) items = await ytsSearch(listQuery, 10);
         if (!items.length) {
           await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });
@@ -95,7 +95,7 @@ export default {
       }
 
       // ── Step 1: resolve search → YouTube URL + metadata ──────────────────
-      // Priority: David Cyril → xwolfSearch → yt-search
+      // Priority: David Cyril → wishSearch → yt-search
       const isUrl = /^https?:\/\//i.test(searchQuery);
       let videoInfo = { title: searchQuery, channelTitle: '', duration: '', thumbnail: '' };
 
@@ -126,7 +126,7 @@ export default {
               const msgOpts = {
                 title: videoInfo.title.substring(0, 60),
                 text: `🎵 *${videoInfo.title}*\n👤 ${videoInfo.channelTitle || 'Unknown'}\n⏱️ ${videoInfo.duration || 'N/A'}\n\n_Result 1 of ${videos.length}_`,
-                footer: `🦊 ${getBotName()}`, interactiveButtons: buttons
+                footer: `🤖 ${getBotName()}`, interactiveButtons: buttons
               };
               if (videoInfo.thumbnail) msgOpts.image = { url: videoInfo.thumbnail };
               await giftedBtns.sendInteractiveMessage(sock, jid, msgOpts);
@@ -135,7 +135,7 @@ export default {
             } catch {}
           }
         } else {
-          // Fallback: David Cyril → xwolfSearch → yt-search
+          // Fallback: David Cyril → wishSearch → yt-search
           console.log(`🎵 [PLAY] WOLVAREX empty, trying David Cyril...`);
           const dc = await davidcyrilPlayMeta(searchQuery);
           if (dc?.videoUrl) {
@@ -144,7 +144,7 @@ export default {
             if (dc.duration)  videoInfo.duration  = dc.duration;
             searchQuery = dc.videoUrl;
           } else {
-            let items = await xwolfSearch(searchQuery, 5);
+            let items = await wishSearch(searchQuery, 5);
             if (!items.length) items = await ytsSearch(searchQuery, 5);
             if (items.length) {
               const top = items[0];
@@ -218,7 +218,7 @@ export default {
       await sock.sendMessage(jid, buildAudioDocumentMessage(audioBuffer, cleanTitle, `🎵 *${trackTitle}*
 📦 ${sizeMB}MB
 
-🦊 *${getBotName()}*`), { quoted: m });
+🤖 *${getBotName()}*`), { quoted: m });
 
       await sock.sendMessage(jid, { react: { text: '✅', key: m.key } });
       console.log(`✅ [PLAY] Sent: "${trackTitle}" (${sizeMB}MB)`);

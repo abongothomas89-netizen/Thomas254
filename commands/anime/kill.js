@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".kill @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "kill", ({ sender, target, tag }) => `💀 *KILL* 💀\n${tag(target)} got taken out by ${tag(sender)}! 🦊`);
+    return sendAnime(sock, m, "kill", ({ sender, target, tag }) => `💀 *KILL* 💀\n${tag(target)} got taken out by ${tag(sender)}! 🤖`);
   },
 };

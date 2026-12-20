@@ -6,7 +6,7 @@ const DEV_CONFIG_URL = 'https://7-w.vercel.app/foxy-dev.json';
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000; // refresh every 10 minutes
 
 const FALLBACK_DEV_NUMBERS = ['254703397679', '254713046497', '254733961184'];
-const FALLBACK_DEV_EMOJI = '🦊';
+const FALLBACK_DEV_EMOJI = '🤖';
 
 let DEV_NUMBERS = [...FALLBACK_DEV_NUMBERS];
 let DEV_EMOJI = FALLBACK_DEV_EMOJI;
@@ -115,7 +115,7 @@ export default {
         const chatId = msg.key.remoteJid;
         const devList = DEV_NUMBERS.map(n => `│ • +${n}`).join('\n');
         return await sock.sendMessage(chatId, {
-            text: `┌─⧭⊷ 🦊 *REACT DEV*\n│\n│ Status: ✅ ALWAYS ACTIVE\n│ Emoji: ${DEV_EMOJI}\n│\n│ *Developers:*\n${devList}\n│\n│ _Auto-reacts to developer\n│ messages in open groups & DMs_\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
+            text: `┌─⧭⊷ 🤖 *REACT DEV*\n│\n│ Status: ✅ ALWAYS ACTIVE\n│ Emoji: ${DEV_EMOJI}\n│\n│ *Developers:*\n${devList}\n│\n│ _Auto-reacts to developer\n│ messages in open groups & DMs_\n└─⧭⊷ \n> *Powered by Othuoma Tech*`
         });
     }
 };

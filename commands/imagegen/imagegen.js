@@ -46,7 +46,7 @@ export default {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        prompt: prompt || "anime wolf",
+                        prompt: prompt || "anime robot",
                         n: 1,
                         size: "1024x1024"
                     })

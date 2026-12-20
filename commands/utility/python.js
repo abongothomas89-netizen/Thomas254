@@ -58,14 +58,14 @@ export default {
         await sock.sendMessage(chatId, { react: { text: '⏳', key: msg.key } });
 
         const code = args.join(' ');
-        const tmpFile = join('/tmp', `foxybot_py_${randomBytes(4).toString('hex')}.py`);
+        const tmpFile = join('/tmp', `wishbot_py_${randomBytes(4).toString('hex')}.py`);
 
         try {
             const wrappedCode = `import sys, time, json
 _start = time.time()
 _code = ${JSON.stringify(code)}
 try:
-    _compiled = compile(_code, '<foxybot>', 'eval')
+    _compiled = compile(_code, '<wishbot>', 'eval')
     _result = eval(_compiled)
     if _result is not None:
         if isinstance(_result, (dict, list, tuple, set)):

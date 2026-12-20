@@ -86,11 +86,11 @@ export default {
 │
 ╰─⊷
 
-╭─⊷ *🦊 Othuoma AI ASSISTANT*
+╭─⊷ *🤖 Othuoma AI ASSISTANT*
 │
-│  • foxyai on/off — Toggle Othuoma AI
-│  • foxyai status — Show Othuoma AI stats
-│  • foxyai clear — Reset conversations
+│  • wishai on/off — Toggle Othuoma AI
+│  • wishai status — Show Othuoma AI stats
+│  • wishai clear — Reset conversations
 │  ───────────────
 │  When active, use the existing trigger
 │  followed by anything to chat!

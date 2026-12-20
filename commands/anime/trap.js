@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".trap",
   async execute(sock, m) {
-    return sendAnime(sock, m, "trap", ({ sender, target, tag }) => `✨ *TRAP* ✨\nRandom anime character for you! 🦊`);
+    return sendAnime(sock, m, "trap", ({ sender, target, tag }) => `✨ *TRAP* ✨\nRandom anime character for you! 🤖`);
   },
 };

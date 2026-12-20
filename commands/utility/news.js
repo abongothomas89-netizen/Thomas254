@@ -37,9 +37,9 @@ export default {
       }
       if (!articles) articles = await fetchNewsRss(query);
       if (!articles.length) {
-        return sock.sendMessage(chatId, { text: `🦊❌ No news found for *${query}*.` }, { quoted: m });
+        return sock.sendMessage(chatId, { text: `🤖❌ No news found for *${query}*.` }, { quoted: m });
       }
-      let newsList = `\n🌙🦊 *Othuoma News* 🦊🌙\n│\n🔎 Topic: *${query.toUpperCase()}*\n\n`;
+      let newsList = `\n🌙🤖 *Othuoma News* 🤖🌙\n│\n🔎 Topic: *${query.toUpperCase()}*\n\n`;
       articles.slice(0, 5).forEach((article, i) => {
         newsList += `🐾 *${i + 1}. ${article.title}*\n🌐 ${article.url}\n\n`;
       });
@@ -47,7 +47,7 @@ export default {
       await sock.sendMessage(chatId, { text: newsList }, { quoted: m });
     } catch (err) {
       console.error("❌ Error in news command:", err.message);
-      await sock.sendMessage(chatId, { text: "🦊⚠️ Othuoma couldn't fetch the news... try again later." }, { quoted: m });
+      await sock.sendMessage(chatId, { text: "🤖⚠️ Othuoma couldn't fetch the news... try again later." }, { quoted: m });
     }
   }
 };

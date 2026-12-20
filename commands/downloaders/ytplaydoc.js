@@ -3,7 +3,7 @@ import { createYtHandler } from '../../lib/ytDownloader.js';
 
 export default {
   name: 'ytplaydoc',
-  aliases: ['wolfdoc', 'ytpdoc'],
+  aliases: ['wishdoc', 'ytpdoc'],
   description: 'Download audio as document (Othuoma API)',
   category: 'Downloader',
   execute: createYtHandler({ mode: 'audio', document: true, label: 'YTPLAYDOC' }),

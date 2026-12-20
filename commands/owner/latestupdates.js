@@ -17,7 +17,7 @@ export default {
                     '🔵 44 NEW Ethical Hacking commands — Recon, Network, Web Security, Vulnerability, Hash Tools, Forensics',
                     '✅ Fixed reaction-based view-once detection — reactions now trigger auto-download to owner DM',
                     '✅ Fixed prefix command — works with ANY prefix or no prefix (for users who forgot their prefix)',
-                    '✅ Updated ytmp4 — switched to XWolf API as primary download source with Keith fallback',
+                    '✅ Updated ytmp4 — switched to Wish API as primary download source with Keith fallback',
                     '✅ Fixed screenshot command — updated to working screenshot APIs',
                     '✅ Prefix command redesigned with border style matching AI commands',
                 ]
@@ -48,14 +48,14 @@ export default {
                 changes: [
                     '🔵 Supabase database integration — dual-write JSON + PostgreSQL for cross-platform portability',
                     '🔵 13 database tables for all bot systems',
-                    '🔵 W.O.L.F Chatbot whitelist system — per-group and per-DM control',
+                    '🔵 WISHBOT Chatbot whitelist system — per-group and per-DM control',
                     '✅ Fixed sudo system — sudos bypass silent mode with full owner access',
                     '✅ Fixed console logs — real phone numbers instead of LIDs',
                 ]
             }
         ];
 
-        let text = `┌─⧭⊷ 🦊 *${getBotName()} — LATEST UPDATES*\n│\n\n└─⧭⊷`;
+        let text = `┌─⧭⊷ 🤖 *${getBotName()} — LATEST UPDATES*\n│\n\n└─⧭⊷`;
 
         for (const update of updates) {
             text += `├─⌈ 📅 *${update.date}* ⌋\n`;

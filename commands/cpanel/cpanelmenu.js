@@ -49,7 +49,7 @@ export default {
       try {
         await giftedBtns.sendInteractiveMessage(sock, jid, {
           text: bodyText,
-          footer: `🦊 ${BOT}`,
+          footer: `🤖 ${BOT}`,
           interactiveButtons: buttons
         });
         return;
@@ -57,7 +57,7 @@ export default {
     }
 
     await sock.sendMessage(jid, {
-      text: `${bodyText}\n\n📘 *Cpanel Guide* → ${PREFIX}cpanelguide\n\n🦊 *POWERED BY ${owner} TECH* 🦊`
+      text: `${bodyText}\n\n📘 *Cpanel Guide* → ${PREFIX}cpanelguide\n\n🤖 *POWERED BY ${owner} TECH* 🤖`
     }, { quoted: m });
   },
 };

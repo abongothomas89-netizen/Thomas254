@@ -7,5 +7,5 @@ export default{name:'igdlget',aliases:[],description:'Download Instagram media f
   if(!session?.url)return sock.sendMessage(jid,{text:`❌ No session. Send ${PREFIX}ig <url> again`},{quoted:m});
   deleteActionSession(key);const r=await downloadInstagram(session.url);
   if(!r.success)return sock.sendMessage(jid,{text:`❌ Download failed: ${r.error}`},{quoted:m});
-  for(const it of r.items)await sock.sendMessage(jid,it.isVideo?{video:it.buffer,mimetype:'video/mp4',caption:`📷 Instagram | 🦊 ${getBotName()}`}:{image:it.buffer,caption:`📷 Instagram | 🦊 ${getBotName()}`},{quoted:m});
+  for(const it of r.items)await sock.sendMessage(jid,it.isVideo?{video:it.buffer,mimetype:'video/mp4',caption:`📷 Instagram | 🤖 ${getBotName()}`}:{image:it.buffer,caption:`📷 Instagram | 🤖 ${getBotName()}`},{quoted:m});
  }};

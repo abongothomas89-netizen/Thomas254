@@ -97,7 +97,7 @@ export default {
                 hasMediaAttachment: true
               },
               body: { text: caption },
-              footer: { text: `🦊 ${getBotName()}` },
+              footer: { text: `🤖 ${getBotName()}` },
               nativeFlowMessage: {
                 buttons: buttons
               }
@@ -106,7 +106,7 @@ export default {
         } else {
           await sendInteractiveMessage(sock, jid, {
             text: caption,
-            footer: `🦊 ${getBotName()}`,
+            footer: `🤖 ${getBotName()}`,
             interactiveButtons: buttons
           });
         }

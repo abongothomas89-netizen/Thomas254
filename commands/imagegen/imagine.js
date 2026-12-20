@@ -37,8 +37,8 @@
 //         cost: "premium",
 //         quality: "professional"
 //     },
-//     WOLFTECH: {
-//         name: "WolfTech AI",
+//     WISHBOT: {
+//         name: "Wishbot AI",
 //         endpoint: "INTERNAL",
 //         requiresKey: false,
 //         cost: "free",
@@ -126,10 +126,10 @@
 //                 contextInfo: {
 //                     forwardingScore: 1,
 //                     externalAdReply: {
-//                         title: "🦊 WOLFTECH AI IMAGINE",
+//                         title: "🤖 WISHBOT AI IMAGINE",
 //                         body: "AI Image Generation Command",
 //                         thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
-//                         sourceUrl: "https://github.com/777Wolf-dot",
+//                         sourceUrl: "https://github.com/abongothomas89-netizen",
 //                         mediaType: 1
 //                     }
 //                 }
@@ -140,7 +140,7 @@
 //         let prompt = fullArgs;
 //         let style = "REALISTIC";
 //         let ratio = "1:1";
-//         let model = "WOLFTECH";
+//         let model = "WISHBOT";
 //         let negativePrompt = "";
         
 //         // Check for parameters
@@ -190,10 +190,10 @@
 //             contextInfo: {
 //                 forwardingScore: 1,
 //                 externalAdReply: {
-//                     title: "🦊 WOLFTECH AI IMAGINE",
+//                     title: "🤖 WISHBOT AI IMAGINE",
 //                     body: "Processing your request...",
 //                     thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
-//                     sourceUrl: "https://github.com/777Wolf-dot",
+//                     sourceUrl: "https://github.com/abongothomas89-netizen",
 //                     mediaType: 1
 //                 }
 //             }
@@ -215,7 +215,7 @@
 // 🎨 *Style:* ${IMAGE_STYLES[style].name}
 // 📐 *Aspect Ratio:* ${ratio}
 // 🤖 *AI Model:* ${AI_PROVIDERS[model].name}
-// ⚡ *Powered by:* WolfTech AI Studio
+// ⚡ *Powered by:* Wishbot AI Studio
 
 // 💡 *Tip:* Use \`.imagine list\` to see all available styles!
 // 🔧 *Upgrade:* Get premium models with \`.hosting\`
@@ -229,10 +229,10 @@
 //                 contextInfo: {
 //                     forwardingScore: 1,
 //                     externalAdReply: {
-//                         title: "🦊 WOLFTECH AI IMAGINE",
+//                         title: "🤖 WISHBOT AI IMAGINE",
 //                         body: "AI Image Generation Complete",
 //                         thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
-//                         sourceUrl: "https://github.com/777Wolf-dot",
+//                         sourceUrl: "https://github.com/abongothomas89-netizen",
 //                         mediaType: 1
 //                     }
 //                 }
@@ -249,10 +249,10 @@
 //                 contextInfo: {
 //                     forwardingScore: 1,
 //                     externalAdReply: {
-//                         title: "🦊 WOLFTECH AI IMAGINE",
+//                         title: "🤖 WISHBOT AI IMAGINE",
 //                         body: "Generation Failed - Try Again",
 //                         thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
-//                         sourceUrl: "https://github.com/777Wolf-dot",
+//                         sourceUrl: "https://github.com/abongothomas89-netizen",
 //                         mediaType: 1
 //                     }
 //                 }
@@ -288,7 +288,7 @@
 // \`.imagine model:stable_diffusion prompt:portrait of a warrior\`
 
 // 🔧 *Upgrade to premium for:* DALL-E 3, Stable Diffusion, Leonardo AI, Midjourney
-// 💻 *Get WolfTech panel:* \`.hosting\`
+// 💻 *Get Wishbot panel:* \`.hosting\`
 // `.trim();
     
 //     await sock.sendMessage(jid, { 
@@ -296,10 +296,10 @@
 //         contextInfo: {
 //             forwardingScore: 1,
 //             externalAdReply: {
-//                 title: "🦊 WOLFTECH AI IMAGINE",
+//                 title: "🤖 WISHBOT AI IMAGINE",
 //                 body: "All Available Styles & Models",
 //                 thumbnailUrl: "https://i.ibb.co/BKBXjGbt/f418318e7c6e.jpg",
-//                 sourceUrl: "https://github.com/777Wolf-dot",
+//                 sourceUrl: "https://github.com/abongothomas89-netizen",
 //                 mediaType: 1
 //             }
 //         }
@@ -313,7 +313,7 @@
 //         // In production, you'd integrate with actual AI APIs
         
 //         // Check if we have a default image
-//         const defaultImagePath = path.join(__dirname, '../../media/foxybot.jpg');
+//         const defaultImagePath = path.join(__dirname, '../../media/wishbot.jpg');
 //         if (fs.existsSync(defaultImagePath)) {
 //             return fs.readFileSync(defaultImagePath);
 //         }
@@ -362,11 +362,11 @@
 //     ctx.fillStyle = gradient;
 //     ctx.fillRect(0, 0, dimensions.width, dimensions.height);
     
-//     // Add WolfTech logo/text
+//     // Add Wishbot logo/text
 //     ctx.fillStyle = '#ffffff';
 //     ctx.font = 'bold 40px Arial';
 //     ctx.textAlign = 'center';
-//     ctx.fillText('🦊 WOLFTECH AI', dimensions.width / 2, dimensions.height / 2 - 50);
+//     ctx.fillText('🤖 WISHBOT AI', dimensions.width / 2, dimensions.height / 2 - 50);
     
 //     ctx.font = '20px Arial';
 //     ctx.fillText('IMAGE GENERATOR', dimensions.width / 2, dimensions.height / 2);
@@ -564,7 +564,7 @@ export default {
 async function generateImageWithStyle(prompt, style) {
   const timestamp = Date.now();
   const rand = Math.random().toString(36).slice(2);
-  const imagePath = `/tmp/foxybot_imagine_${timestamp}_${rand}.png`;
+  const imagePath = `/tmp/wishbot_imagine_${timestamp}_${rand}.png`;
 
   try {
     // Enhance prompt based on style
@@ -697,7 +697,7 @@ async function tryVeidaGeneration(prompt, style, imagePath) {
   const startTime = Date.now();
   try {
     console.log('[imagine] trying host=veida.ai model=veida-image-v1');
-    const anonId = `foxybot-${Math.random().toString(16).slice(2, 14)}`;
+    const anonId = `wishbot-${Math.random().toString(16).slice(2, 14)}`;
     const submit = await axios.post('https://veida.ai/api/ai/generate', {
       provider: 'kie',
       mediaType: 'image',
@@ -774,9 +774,9 @@ async function tryPollinationsGeneration(prompt, style, imagePath) {
   // placeholder JPEG body, so never accept non-2xx image bytes.
   // Panel IPs also hit free-tier 402/429/503, so retry sana once smaller.
   const attempts = [
-    { model: 'sana', host: 'image.pollinations.ai', url: `https://image.pollinations.ai/prompt/${encodedPrompt}?width=768&height=768&model=sana&seed=${seed}&nologo=true&referrer=foxybot` },
-    { model: 'sana-512', host: 'image.pollinations.ai', url: `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&model=sana&seed=${seed + 1}&nologo=true&referrer=foxybot` },
-    { model: 'flux', host: 'image.pollinations.ai', url: `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&model=flux&seed=${seed + 2}&nologo=true&referrer=foxybot` },
+    { model: 'sana', host: 'image.pollinations.ai', url: `https://image.pollinations.ai/prompt/${encodedPrompt}?width=768&height=768&model=sana&seed=${seed}&nologo=true&referrer=wishbot` },
+    { model: 'sana-512', host: 'image.pollinations.ai', url: `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&model=sana&seed=${seed + 1}&nologo=true&referrer=wishbot` },
+    { model: 'flux', host: 'image.pollinations.ai', url: `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&model=flux&seed=${seed + 2}&nologo=true&referrer=wishbot` },
   ];
   if (process.env.POLLINATIONS_API_KEY) {
     attempts.push({ model: 'flux-gen', host: 'gen.pollinations.ai', auth: true,

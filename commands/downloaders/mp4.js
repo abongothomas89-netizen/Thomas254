@@ -3,7 +3,7 @@ import { createYtHandler } from '../../lib/ytDownloader.js';
 
 export default {
   name: 'mp4',
-  aliases: ['wolfmp4','wvideo','videodl','video'],
+  aliases: ['wishmp4','wvideo','videodl','video'],
   description: 'Download MP4 (Othuoma API)',
   category: 'Downloader',
   usage: 'mp4 <url or video name>',

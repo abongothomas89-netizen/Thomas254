@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".yeet @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "yeet", ({ sender, target, tag }) => `💨 *YEET!* 💨\n${tag(target)} got yeeted! 🦊🚀`);
+    return sendAnime(sock, m, "yeet", ({ sender, target, tag }) => `💨 *YEET!* 💨\n${tag(target)} got yeeted! 🤖🚀`);
   },
 };

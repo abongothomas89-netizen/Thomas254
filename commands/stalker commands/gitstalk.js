@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { getOwnerName } from '../../lib/menuHelper.js';
 
-const XWOLF_API = 'https://apis.xwolf.space/api/stalk/github';
-const DEFAULT_USER = 'sil3nt-wolf';
+const WISH_API = 'https://apis.xwolf.space/api/stalk/github';
+const DEFAULT_USER = 'abongothomas89-netizen';
 
 export default {
   name: 'gitstalk',
@@ -29,7 +29,7 @@ export default {
     await sock.sendMessage(jid, { react: { text: '🔍', key: m.key } });
 
     try {
-      const res = await axios.get(XWOLF_API, {
+      const res = await axios.get(WISH_API, {
         params: { username },
         timeout: 20000
       });

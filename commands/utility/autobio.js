@@ -169,7 +169,7 @@ export default {
             'default': () => {
                 const time = getRealTime();
                 const date = getRealDate();
-                return `🦊 ${BOT_NAME} is online | ⌚ ${time} | 📅 ${date}`;
+                return `🤖 ${BOT_NAME} is online | ⌚ ${time} | 📅 ${date}`;
             },
             
             'detailed': async () => {
@@ -208,10 +208,10 @@ export default {
             
             'minimal': () => {
                 const time = getRealTime();
-                return `🦊 Online | ${time}`;
+                return `🤖 Online | ${time}`;
             },
             
-            'wolf-style': async () => {
+            'wish-style': async () => {
                 const time = getRealTime();
                 const date = getRealDate();
                 const hours = new Date().getHours();
@@ -229,7 +229,7 @@ export default {
                     }
                 }
                 
-                return `🦊 ${BOT_NAME} | ${timeOfDay} ${time} | 📅 ${date}${weatherEmoji} | ⚡ v${VERSION}`;
+                return `🤖 ${BOT_NAME} | ${timeOfDay} ${time} | 📅 ${date}${weatherEmoji} | ⚡ v${VERSION}`;
             },
             
             'professional': async () => {

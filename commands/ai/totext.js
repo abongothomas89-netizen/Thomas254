@@ -94,7 +94,7 @@ export default {
                             `📊 *Words:* ${wordCount}  •  *Segments:* ${segmentCount}\n` +
                             `│\n\n` +
                             `${trimmed}\n\n` +
-                            `🦊 _${getOwnerName().toUpperCase()} TECH_`
+                            `🤖 _${getOwnerName().toUpperCase()} TECH_`
                     }, { quoted: m });
                 } catch {
                     await reply(
@@ -105,7 +105,7 @@ export default {
                         `📊 *Words:* ${wordCount}  •  *Segments:* ${segmentCount}\n` +
                         `│\n\n` +
                         `${trimmed}\n\n` +
-                        `🦊 _${getOwnerName().toUpperCase()} TECH_`
+                        `🤖 _${getOwnerName().toUpperCase()} TECH_`
                     );
                 }
             } else {
@@ -117,7 +117,7 @@ export default {
                     `📊 *Words:* ${wordCount}  •  *Segments:* ${segmentCount}\n` +
                     `│\n\n` +
                     `${trimmed}\n\n` +
-                    `🦊 _${getOwnerName().toUpperCase()} TECH_`
+                    `🤖 _${getOwnerName().toUpperCase()} TECH_`
                 );
             }
 

@@ -84,7 +84,7 @@ export default {
                     try {
                         await giftedBtns.sendInteractiveMessage(sock, chatId, {
                             text: `🎤 *${text.substring(0, 80)}${text.length > 80 ? '…' : ''}*\n🌐 Language: *${language.toUpperCase()}*`,
-                            footer: `🦊 ${getBotName()}`,
+                            footer: `🤖 ${getBotName()}`,
                             interactiveButtons: [
                                 { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: '🔊 Speak Again', id: speakAgainId }) },
                                 { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: '🌐 Translate',   id: translateId  }) }

@@ -54,27 +54,27 @@ export default {
         
         ownerInfo.jid = ownerDataJson.OWNER_JID || ownerDataJson.OWNER_CLEAN_JID || "";
         ownerInfo.number = ownerDataJson.OWNER_NUMBER || ownerDataJson.OWNER_CLEAN_NUMBER || "";
-        ownerInfo.name = ownerDataJson.OWNER_NAME || "Silent Wolf";
+        ownerInfo.name = ownerDataJson.OWNER_NAME || "WISHBOT";
         
       } catch (ownerError) {
         console.error("❌ [PING] Failed to read owner.json:", ownerError.message);
-        ownerInfo.name = "Silent Wolf";
+        ownerInfo.name = "WISHBOT";
         ownerInfo.number = "254703397679";
         ownerInfo.jid = "254703397679@s.whatsapp.net";
       }
 
-      const githubOwner = "sil3nt-wolf";
+      const githubOwner = "abongothomas89-netizen";
       let githubData = _cachedGithubData || {
         avatar_url: "https://avatars.githubusercontent.com/u/10639145",
         html_url: `https://github.com/${githubOwner}`,
-        name: "Silent Wolf"
+        name: "WISHBOT"
       };
 
       if (!_cachedGithubData || Date.now() - _lastGithubFetch > GITHUB_CACHE_TTL) {
         try {
           const githubResponse = await axios.get(`https://api.github.com/users/${githubOwner}`, {
             timeout: 5000,
-            headers: { "User-Agent": "Silent-Wolf-Bot", "Accept": "application/vnd.github.v3+json" }
+            headers: { "User-Agent": "WISHBOT-Bot", "Accept": "application/vnd.github.v3+json" }
           });
           _cachedGithubData = githubResponse.data;
           _lastGithubFetch = Date.now();
@@ -95,7 +95,7 @@ export default {
       else if (pingTime < 3000) responseQuality = "🐢 Moderate";
       else responseQuality = "🐌 Slow";
 
-      const text = `🦊 *${getBotName()}* — Pong!\n⚡ *Latency:* ${pingTime}ms  •  *Uptime:* ${hours}h ${minutes}m ${seconds}s\n📶 *Quality:* ${responseQuality}`;
+      const text = `🤖 *${getBotName()}* — Pong!\n⚡ *Latency:* ${pingTime}ms  •  *Uptime:* ${hours}h ${minutes}m ${seconds}s\n📶 *Quality:* ${responseQuality}`;
 
       await sock.sendMessage(
         jid,
@@ -104,12 +104,12 @@ export default {
           contextInfo: {
             mentionedJid: ownerInfo.jid ? [ownerInfo.jid] : [],
             externalAdReply: {
-              title: `🦊 ${getBotName()} Status`,
+              title: `🤖 ${getBotName()} Status`,
               body: `Ping: ${pingTime}ms • Uptime: ${hours}h ${minutes}m`,
               mediaType: 1,
               thumbnailUrl: githubData.avatar_url,
               sourceUrl: githubData.html_url,
-              mediaUrl: `https://github.com/sil3nt-wolf/silentwolf`,
+              mediaUrl: `https://github.com/abongothomas89-netizen/Thomas254`,
               renderLargerThumbnail: true
             },
           },
@@ -125,8 +125,8 @@ export default {
 │
 │  📡 *Response Time:* Calculating...
 │  💻 *Status:* Operational
-│  🦊 *Developer:* sil3nt-wolf
-│  🔗 *GitHub:* sil3nt-wolf/silentwolf
+│  🤖 *Developer:* abongothomas89-netizen
+│  🔗 *GitHub:* abongothomas89-netizen/Thomas254
 │
 ╰━━━━━━━━━━━━━━━━━━━━╯
 \n└─⧭⊷`.trim();
@@ -142,7 +142,7 @@ export default {
                 body: "Bot is online • Basic metrics",
                 mediaType: 1,
                 thumbnailUrl: "https://avatars.githubusercontent.com/u/10639145",
-                sourceUrl: "https://github.com/sil3nt-wolf/silentwolf"
+                sourceUrl: "https://github.com/abongothomas89-netizen/Thomas254"
               }
             }
           },

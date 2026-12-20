@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".neko",
   async execute(sock, m) {
-    return sendAnime(sock, m, "neko", ({ sender, target, tag }) => `🦊 *NEKO* 🦊\nHere's a cute neko for you 😺✨`);
+    return sendAnime(sock, m, "neko", ({ sender, target, tag }) => `🤖 *NEKO* 🤖\nHere's a cute neko for you 😺✨`);
   },
 };

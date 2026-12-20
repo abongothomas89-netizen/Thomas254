@@ -43,7 +43,7 @@ export default {
 
         await sock.sendMessage(chatId, { react: { text: '⏳', key: m.key } });
 
-        const tmpPath = join(tmpdir(), `foxybot_pdf_${Date.now()}.pdf`);
+        const tmpPath = join(tmpdir(), `wishbot_pdf_${Date.now()}.pdf`);
 
         try {
             const fakeMsg = {

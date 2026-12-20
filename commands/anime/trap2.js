@@ -8,8 +8,8 @@ export default {
   usage: ".trap2 [sfw/nsfw]",
   async execute(sock, m, args = []) {
     if ((args[0] || '').toLowerCase() === 'nsfw') {
-      return sendNsfw(sock, m, 'trap', () => `🔞 *NSFW Trap* 🔞\nHere's a trap character for you! 🦊`);
+      return sendNsfw(sock, m, 'trap', () => `🔞 *NSFW Trap* 🔞\nHere's a trap character for you! 🤖`);
     }
-    return sendAnime(sock, m, 'trap', () => `✨ *TRAP* ✨\nRandom anime character for you! 🦊`);
+    return sendAnime(sock, m, 'trap', () => `✨ *TRAP* ✨\nRandom anime character for you! 🤖`);
   },
 };

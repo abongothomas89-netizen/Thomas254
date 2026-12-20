@@ -3,7 +3,7 @@ import { createYtHandler } from '../../lib/ytDownloader.js';
 
 export default {
   name: 'ytplay',
-  aliases: ['wolfplay', 'ytp'],
+  aliases: ['wishplay', 'ytp'],
   description: 'Search and play audio (Othuoma API)',
   category: 'Downloader',
   execute: createYtHandler({ mode: 'audio', document: false, label: 'YTPLAY' }),

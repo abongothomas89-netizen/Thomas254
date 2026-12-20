@@ -22,6 +22,6 @@ export default {
     const type = TYPES.includes(arg) ? arg : null;
     stats.set(sender, (stats.get(sender) || 0) + 1);
     return sendAnime(sock, m, 'hug', ({ sender: s, target, tag }) =>
-      `🤗 *${type ? type.toUpperCase() + ' ' : ''}HUG* 🤗\n${tag(target)} got a hug from ${tag(s)}! 🦊❤️`);
+      `🤗 *${type ? type.toUpperCase() + ' ' : ''}HUG* 🤗\n${tag(target)} got a hug from ${tag(s)}! 🤖❤️`);
   },
 };

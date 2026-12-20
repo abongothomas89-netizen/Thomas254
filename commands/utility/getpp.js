@@ -5,8 +5,8 @@ import { isSudoNumber } from '../../lib/sudo-store.js';
 
 export default {
   name: "getpp",
-  alias: ["getprofilepic", "wolfgetpp"],
-  desc: "Fetch someone's profile picture 🦊",
+  alias: ["getprofilepic", "wishgetpp"],
+  desc: "Fetch someone's profile picture 🤖",
   category: "utility",
   usage: ".getpp [@user | reply to message]",
 
@@ -47,14 +47,14 @@ export default {
       } catch {
         // No profile picture available — send text notice instead of broken image
         await sock.sendMessage(chatId, {
-          text: `🦊 *@${target.split("@")[0]}* doesn't have a profile picture or it's hidden. 🐾`,
+          text: `🤖 *@${target.split("@")[0]}* doesn't have a profile picture or it's hidden. 🐾`,
           mentions: [target],
         }, { quoted: m });
         return;
       }
 
       // Download image temporarily
-      const filePath = path.join('/tmp', `foxybot_getpp_${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`);
+      const filePath = path.join('/tmp', `wishbot_getpp_${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`);
 
       try {
         const response = await axios.get(ppUrl, { responseType: "arraybuffer" });
@@ -63,7 +63,7 @@ export default {
         // Send profile picture as a reply using standard Baileys quoting
         await sock.sendMessage(chatId, {
           image: { url: filePath },
-          caption: `🦊 *Target:* @${target.split("@")[0]}\n📸 Profile picture retrieved successfully!`,
+          caption: `🤖 *Target:* @${target.split("@")[0]}\n📸 Profile picture retrieved successfully!`,
           mentions: [target],
         }, { quoted: m });
       } finally {
@@ -71,7 +71,7 @@ export default {
       }
 
     } catch (error) {
-      console.error("🦊 Error in getpp command:", error);
+      console.error("🤖 Error in getpp command:", error);
       await sock.sendMessage(m.key.remoteJid, {
         text: `❌ Failed to retrieve profile picture!\n\n⚙️ Error: ${error.message}`,
       }, { quoted: m });

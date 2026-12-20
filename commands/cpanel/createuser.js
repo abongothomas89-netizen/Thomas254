@@ -66,7 +66,7 @@ export default {
             try {
                 await btns.sendInteractiveMessage(sock, chatId, {
                     text:   credText,
-                    footer: `🦊 ${BOT}`,
+                    footer: `🤖 ${BOT}`,
                     interactiveButtons: [
                         {
                             name: 'cta_copy',

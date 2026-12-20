@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".pat @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "pat", ({ sender, target, tag }) => `😊 *HEADPAT* 😊\n${tag(target)} got a cute pat 🦊💛`);
+    return sendAnime(sock, m, "pat", ({ sender, target, tag }) => `😊 *HEADPAT* 😊\n${tag(target)} got a cute pat 🤖💛`);
   },
 };

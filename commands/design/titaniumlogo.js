@@ -96,7 +96,7 @@ async function generateTitaniumLogo(text) {
   // Add brushed metal texture
   addBrushedTexture(ctx, width, height);
 
-  // Add Silent Wolf signature
+  // Add WISHBOT signature
   addSignature(ctx, width, height);
 
   addWatermark(ctx, width, height);
@@ -459,7 +459,7 @@ function drawPrecisionCorners(ctx, width, height) {
 }
 
 /**
- * Add Silent Wolf signature
+ * Add WISHBOT signature
  */
 function addSignature(ctx, width, height) {
   ctx.save();

@@ -8,7 +8,7 @@ const handler = createYtHandler({ mode: 'audio', label: 'DLMP3' });
 
 export default {
   name: 'dlmp3',
-  aliases: ['wolfmp3', 'wdl'],
+  aliases: ['wishmp3', 'wdl'],
   description: 'Download MP3 audio (Othuoma API)',
   category: 'Downloader',
   async execute(sock, m, args, prefix) {

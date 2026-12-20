@@ -38,7 +38,7 @@ export default {
 
         await sock.sendMessage(chatId, { react: { text: '⏳', key: m.key } });
 
-        const outPath = join(tmpdir(), `foxybot_pdf_${Date.now()}.pdf`);
+        const outPath = join(tmpdir(), `wishbot_pdf_${Date.now()}.pdf`);
 
         try {
             const PDFDocument = require('pdfkit');

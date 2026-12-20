@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070f"/>
+      <stop offset="0.55" stop-color="#1c0f38"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f97316"/>
+      <stop offset="0.55" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1254" height="1254" fill="url(#bg)"/>
+  <circle cx="627" cy="520" r="520" fill="url(#glow)"/>
+  <rect x="42" y="42" width="1170" height="1170" rx="56" fill="none" stroke="url(#grad)" stroke-width="5"/>
+  <circle cx="627" cy="500" r="285" fill="#0b1020" fill-opacity="0.72" stroke="url(#grad)" stroke-width="7"/>
+  <path d="M627 300 L705 500 L627 700 L549 500 Z" fill="url(#grad)"/>
+  <circle cx="627" cy="500" r="62" fill="#ffffff"/>
+  <circle cx="627" cy="500" r="30" fill="#0b1020"/>
+  <text x="627" y="965" text-anchor="middle" font-family="'DejaVu Sans','Liberation Sans','Noto Sans',sans-serif" font-size="150" font-weight="bold" letter-spacing="14" fill="#ffffff">WISHBOT</text>
+  <rect x="447" y="1010" width="360" height="12" rx="6" fill="url(#grad)"/>
+  <text x="627" y="1095" text-anchor="middle" font-family="'DejaVu Sans','Liberation Sans','Noto Sans',sans-serif" font-size="44" letter-spacing="8" fill="#cbd5e1">WHATSAPP BOT</text>
+</svg>

@@ -16,7 +16,7 @@ export default {
       const jid = m.key.remoteJid;
       const sender = m.key.participant || jid;
 
-      // 🦊 Image path
+      // 🤖 Image path
       const img1 = path.join(__dirname, "media", "goodmorning.jpg");
       const img2 = path.join(__dirname, "../media", "goodmorning.jpg");
       const imagePath = fs.existsSync(img1) ? img1 : fs.existsSync(img2) ? img2 : null;
@@ -51,11 +51,11 @@ export default {
         captionMention = `@${sender.split("@")[0]}`;
       }
 
-      // 🦊 Caption with border style
+      // 🤖 Caption with border style
       const caption = `
-🌕🦊════════════🌕🦊
-🦊 GOOD MORNING, ${captionMention} 🦊
-🌕🦊════════════🌕🦊
+🌕🤖════════════🌕🤖
+🤖 GOOD MORNING, ${captionMention} 🤖
+🌕🤖════════════🌕🤖
 
 Rise and shine, mortal. 
 Othuoma sees your
@@ -65,10 +65,10 @@ stay in the shadows.
 
 _"The hunt begins at dawn, 
 and I lead."_ 🐾
-🌕🦊════════════🌕🦊
+🌕🤖════════════🌕🤖
 `;
 
-      // 🦊 Send image + caption or fallback to text
+      // 🤖 Send image + caption or fallback to text
       if (imagePath) {
         await sock.sendMessage(
           jid,

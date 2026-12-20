@@ -418,7 +418,7 @@ export const createFakeContact = (message) => {
     key: {
       remoteJid: "status@broadcast",
       fromMe: false,
-      id: "FOXY-X"
+      id: "WISH-X"
     },
     message: {
       contactMessage: {

@@ -8,11 +8,11 @@ let getMenuMedia;
 try {
     const menuMedia = await import('../../lib/menuMedia.js');
     getMenuMedia = menuMedia.getMenuMedia;
-    globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-    globalThis._wolfSysStats.menuMedia = true;
+    globalThis._wishSysStats = globalThis._wishSysStats || {};
+    globalThis._wishSysStats.menuMedia = true;
 } catch (error) {
-    globalThis._wolfSysStats = globalThis._wolfSysStats || {};
-    globalThis._wolfSysStats.menuMedia = false;
+    globalThis._wishSysStats = globalThis._wishSysStats || {};
+    globalThis._wishSysStats.menuMedia = false;
     getMenuMedia = () => null;
 }
 
@@ -43,7 +43,7 @@ export default {
 
             const categoryMap = {
                 'downloaders': ['play', 'song', 'video', 'tiktok', 'instagram', 'facebook', 'twitter', 'tgsticker', 'apk', 'mediafire', 'gdrive', 'spotify', 'soundcloud', 'pinterest', 'reddit', 'snack', 'likee', 'capcut'],
-                'ai': ['chatgpt', 'gpt', 'gemini', 'bard', 'claude', 'claudeai', 'copilot', 'bing', 'blackbox', 'cohere', 'llama', 'mistral', 'perplexity', 'venice', 'wormgpt', 'analyze', 'flux', 'imagine', 'vision', 'art', 'real', 'imagegen', 'remini', 'logo', 'brandlogo', 'companylogo', 'textlogo', 'wolf'],
+                'ai': ['chatgpt', 'gpt', 'gemini', 'bard', 'claude', 'claudeai', 'copilot', 'bing', 'blackbox', 'cohere', 'llama', 'mistral', 'perplexity', 'venice', 'wormgpt', 'analyze', 'flux', 'imagine', 'vision', 'art', 'real', 'imagegen', 'remini', 'logo', 'brandlogo', 'companylogo', 'textlogo', 'wish'],
                 'group': ['kick', 'remove', 'promote', 'demote', 'mute', 'unmute', 'ban', 'unban', 'warn', 'antilink', 'antispam', 'antibug', 'welcome', 'goodbye', 'setdesc', 'setname', 'invite', 'revoke', 'tagall', 'tagadmin', 'groupinfo', 'creategroup', 'approveall'],
                 'utility': ['ping', 'translate', 'weather', 'screenshot', 'shorturl', 'qrencode', 'define', 'wiki', 'news', 'covid', 'time', 'alive', 'uptime', 'prefix', 'fetch', 'npm', 'take', 'quoted', 'save', 'vcf'],
                 'media': ['8d', 'bassboost', 'bass', 'boost', 'deepbass', 'superboost', 'treble', 'trebleboost', 'vocalboost', 'nightcore', 'reverb', 'echo', 'slow', 'fast', 'speed', 'reverse', 'baby', 'demon', 'robot', 'jarvis', 'monster', 'radio', 'telephone', 'underwater', 'karaoke', 'tts', 'toaudio', 'tovideo', 'togif', 'toimage', 'tosticker', 'tovoice'],
@@ -126,7 +126,7 @@ export default {
             text += `│\n`;
             text += `│ Toggle: *${prefix}mode buttons* / *${prefix}mode default*\n`;
             text += `└────────────────\n`;
-            text += `🦊 *POWERED BY Othuoma Tech* 🦊`;
+            text += `🤖 *POWERED BY Othuoma Tech* 🤖`;
 
             // ========== SEND WITH MENU IMAGE (WITH FALLBACK) ==========
             try {

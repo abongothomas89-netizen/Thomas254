@@ -14,7 +14,7 @@
   },
   "env": {
     "SESSION_ID": {
-      "description": "Optional WhatsApp session ID: OthuomaBOT:- followed by Base64-encoded JSON credentials. Legacy FOXY-BOT and WOLF-BOT formats remain supported.",
+      "description": "Optional WhatsApp session ID: OthuomaBOT:- followed by Base64-encoded JSON credentials. Legacy session formats remain supported.",
       "value": "",
       "required": false
     },

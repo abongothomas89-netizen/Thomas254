@@ -2,7 +2,7 @@
 //   name: "calc",
 //   alias: ["calculate", "math", "c"],
 //   category: "tools",
-//   desc: "Perform calculations with a wolf-themed flair.",
+//   desc: "Perform calculations with a wish-themed flair.",
 //   async execute({ sock, m, args = [] }) {
 //     if (!sock || !m) return; // Ensure sock and message exist
 
@@ -24,12 +24,12 @@
 
 //       if (!expression) {
 //         return await sock.sendMessage(m.chat, {
-//           text: "🟢 *Wolf Calculator*\n\nUsage:\n.calc <expression>\nExample: .calc 12 + 34 * 2\nOr reply to a message with .calc",
+//           text: "🟢 *Wish Calculator*\n\nUsage:\n.calc <expression>\nExample: .calc 12 + 34 * 2\nOr reply to a message with .calc",
 //         }, { quoted: m });
 //       }
 
-//       // Wolf-themed loading
-//       const loading = ["🦊 Sensing numbers...", "🐾 Hunting for the answer...", "🌲 Crunching the digits..."];
+//       // Wish-themed loading
+//       const loading = ["🤖 Sensing numbers...", "🐾 Hunting for the answer...", "🌲 Crunching the digits..."];
 //       for (const msg of loading) {
 //         await sock.sendMessage(m.chat, { text: msg }, { quoted: m });
 //         await new Promise(r => setTimeout(r, 500));
@@ -48,14 +48,14 @@
 //       }
 
 //       await sock.sendMessage(m.chat, {
-//         text: `🟢 *Wolf Calculator*\n\n🦊 Expression: ${expression}\n🌲 Result: ${result}\n\n⚡ The Wolf hunted the answer for you!`,
+//         text: `🟢 *Wish Calculator*\n\n🤖 Expression: ${expression}\n🌲 Result: ${result}\n\n⚡ The Wish hunted the answer for you!`,
 //       }, { quoted: m });
 
 //     } catch (err) {
 //       console.error("❌ Error in calc command:", err);
 //       if (m?.chat && sock) {
 //         await sock.sendMessage(m.chat, {
-//           text: "❌ Something went wrong while calculating. The wolf is confused... Try again.",
+//           text: "❌ Something went wrong while calculating. The wish is confused... Try again.",
 //         }, { quoted: m });
 //       }
 //     }

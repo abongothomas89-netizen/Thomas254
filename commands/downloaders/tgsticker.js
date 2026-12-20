@@ -68,7 +68,7 @@ async function sendPackStickers(sock, jid, pack, m) {
     const imgUrl  = sticker.imageUrl;
     if (!imgUrl) continue;
 
-    const filePath = `/tmp/foxybot_tg_sticker_${ts}_${i}.webp`;
+    const filePath = `/tmp/wishbot_tg_sticker_${ts}_${i}.webp`;
     try {
       await downloadWebp(imgUrl, filePath);
       tmpFiles.push(filePath);

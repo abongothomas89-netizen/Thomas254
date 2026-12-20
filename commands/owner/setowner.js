@@ -30,7 +30,7 @@
 //             const originalOwner = this.getOriginalOwner();
             
 //             return sock.sendMessage(chatId, {
-//                 text: `┌─⧭⊷ 👑 *SET OWNER*\n└─⧭⊷ \n> *Powered by FOXY TECH*`
+//                 text: `┌─⧭⊷ 👑 *SET OWNER*\n└─⧭⊷ \n> *Powered by WISHBOT TECH*`
 //             }, { quoted: msg });
 //         }
         

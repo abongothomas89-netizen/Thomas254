@@ -7,7 +7,7 @@
 //      UPDATE_BRANCH    — branch name (default "main"). If UPDATE_TOKEN or
 //                         GITHUB_TOKEN is set, the private-repo zipball API is
 //                         used; otherwise the public archive zip is used.
-//   No default remote: automatic startup downloads and the former FOXY gateway
+//   No default remote: automatic startup downloads and the former WISHBOT gateway
 //   fallback are disabled. Configure UPDATE_REPO or UPDATE_ZIP_URL to opt in.
 //
 // Safety: the zip is validated before anything is touched, user data
@@ -157,7 +157,7 @@ async function downloadZip(source) {
   if (buf.length === 0) throw new Error('Downloaded file is empty');
   if (buf.length > MAX_ZIP_BYTES) throw new Error('Update zip is too large');
   if (buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error('Downloaded file is not a zip');
-  return { buf, sha256: res.headers.get('x-foxy-sha256') || null };
+  return { buf, sha256: res.headers.get('x-wishbot-sha256') || res.headers.get('x-foxy-sha256') || null };
 }
 
 // Validate entries and return [{ rel, entry }] with the single top-level
@@ -275,9 +275,9 @@ function diffDeps(oldDeps = {}, newDeps = {}) {
 }
 
 function isLoaderDeployment(env = process.env, cwd = ROOT) {
-  if (['1', 'true', 'yes'].includes(String(env.FOXY_LOADER || '').toLowerCase())) return true;
+  if (['1', 'true', 'yes'].includes(String(env.WISHBOT_LOADER || env.FOXY_LOADER || '').toLowerCase())) return true;
   const parts = String(cwd).split(/[\\/]/);
-  return parts.includes('.foxy');
+  return parts.includes('.wishbot') || parts.includes('.foxy');
 }
 
 function buildInstallPlan(oldDeps = {}, newDeps = {}, { retry = false } = {}) {

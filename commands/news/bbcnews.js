@@ -1,6 +1,6 @@
 import axios from "axios";
 import { getOwnerName } from '../../lib/menuHelper.js';
-import { sendArticleCardSafe } from '../../lib/wolfFeatures.js';
+import { sendArticleCardSafe } from '../../lib/wishFeatures.js';
 
 export default {
     name: "bbcnews",

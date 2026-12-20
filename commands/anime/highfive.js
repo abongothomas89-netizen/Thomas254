@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".highfive @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "highfive", ({ sender, target, tag }) => `🙌 *HIGHFIVE* 🙌\n${tag(sender)} high-fived ${tag(target)}! 🦊`);
+    return sendAnime(sock, m, "highfive", ({ sender, target, tag }) => `🙌 *HIGHFIVE* 🙌\n${tag(sender)} high-fived ${tag(target)}! 🤖`);
   },
 };

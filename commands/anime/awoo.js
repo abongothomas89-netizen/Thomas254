@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".awoo",
   async execute(sock, m) {
-    return sendAnime(sock, m, "awoo", ({ sender, target, tag }) => `🦊 *AWOO!* 🦊\nOthuoma answers the moon 🌙✨`);
+    return sendAnime(sock, m, "awoo", ({ sender, target, tag }) => `🤖 *AWOO!* 🤖\nOthuoma answers the moon 🌙✨`);
   },
 };

@@ -68,7 +68,7 @@ export default {
 
                 await sock.sendMessage(jid, {
                     video: videoBuffer, mimetype: 'video/mp4',
-                    caption: `🎬 *Facebook Video*\n📦 *${fileSizeMB}MB*\n\n🦊 *Downloaded by ${getBotName()}*\n\n${getCaption(userId)}`,
+                    caption: `🎬 *Facebook Video*\n📦 *${fileSizeMB}MB*\n\n🤖 *Downloaded by ${getBotName()}*\n\n${getCaption(userId)}`,
                     fileName: 'facebook_video.mp4',
                     gifPlayback: false
                 }, { quoted: m });
@@ -123,7 +123,7 @@ export default {
                     const msgOpts = {
                         title: v.title.substring(0, 60),
                         text: `🎬 *${v.title}*\n👤 ${v.author?.name || 'Unknown'}\n⏱️ ${v.timestamp || 'N/A'}\n\n_Result 1 of ${videos.length}_`,
-                        footer: `🦊 ${getBotName()}`,
+                        footer: `🤖 ${getBotName()}`,
                         interactiveButtons: buttons
                     };
                     if (thumbUrl) msgOpts.image = { url: thumbUrl };
@@ -166,7 +166,7 @@ export default {
 
             await sock.sendMessage(jid, {
                 video: videoBuffer, mimetype: 'video/mp4',
-                caption: `🎬 *${metaTitle || 'Video'}*\n${metaAuthor ? `👤 *${metaAuthor}*\n` : ''}${metaDuration ? `⏱️ *${metaDuration}*\n` : ''}📦 *Size:* ${fileSizeMB}MB\n\n🦊 *Downloaded by ${getBotName()}*\n\n${getCaption(userId)}`,
+                caption: `🎬 *${metaTitle || 'Video'}*\n${metaAuthor ? `👤 *${metaAuthor}*\n` : ''}${metaDuration ? `⏱️ *${metaDuration}*\n` : ''}📦 *Size:* ${fileSizeMB}MB\n\n🤖 *Downloaded by ${getBotName()}*\n\n${getCaption(userId)}`,
                 fileName: `${cleanTitle}.mp4`, thumbnail: thumbnailBuffer, gifPlayback: false
             }, { quoted: m });
 

@@ -55,7 +55,7 @@ export default {
       await sock.sendMessage(jid, {
         video: videoBuffer,
         mimetype: 'video/mp4',
-        caption: `🎬 *${trackTitle}*\n📦 *Size:* ${fileSizeMB}MB\n\n🦊 *Downloaded by ${getBotName()}*`,
+        caption: `🎬 *${trackTitle}*\n📦 *Size:* ${fileSizeMB}MB\n\n🤖 *Downloaded by ${getBotName()}*`,
         fileName: `${cleanTitle}.mp4`,
         thumbnail: thumbnailBuffer,
         gifPlayback: false

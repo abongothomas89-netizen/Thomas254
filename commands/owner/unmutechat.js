@@ -1,4 +1,4 @@
-import { isOwner } from '../../lib/wolfFeatures.js';
+import { isOwner } from '../../lib/wishFeatures.js';
 import { safeModify } from '../../lib/safe-modify.js';
 import { setMuted } from '../../lib/chat-state.js';
 

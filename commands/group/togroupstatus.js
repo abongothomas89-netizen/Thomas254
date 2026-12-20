@@ -4,7 +4,7 @@ import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { detectAudioFormat } from '../../lib/audioMessage.js';
-import { isGroupAdmin } from '../../lib/wolfFeatures.js';
+import { isGroupAdmin } from '../../lib/wishFeatures.js';
 
 // WhatsApp (group) status audio is a voice note: OGG/Opus, ptt:true.
 // Posting MP3/M4A bytes (or mislabelling them audio/ogg; codecs=opus)

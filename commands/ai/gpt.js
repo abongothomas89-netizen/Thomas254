@@ -5,7 +5,7 @@ export default {
   name: 'gpt',
   description: 'OpenAI GPT via Othuoma API',
   category: 'ai',
-  aliases: ["gpt5","ai5","askgpt","wolfai"],
+  aliases: ["gpt5","ai5","askgpt","askai"],
   usage: 'gpt [question]',
 
   async execute(sock, m, args, PREFIX) {

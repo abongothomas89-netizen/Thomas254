@@ -12,13 +12,11 @@ import { getPlatformInfo } from '../../lib/platformDetect.js';
 import { getOwnerName as _menuGetOwnerName } from '../../lib/menuHelper.js';
 import { getTimezoneFromPhone } from '../../lib/phoneTimezone.js';
 import { generateWAMessageFromContent } from 'wolfsocket';
+import { getWishbotLogoBuffer } from '../../lib/menuMedia.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DEFAULT_MENU_IMAGE_URL = "https://i.ibb.co/sv6xcxHB/e36f8e2be520.jpg";
-const CHRISTMAS_IMAGE_URL     = "https://i.ibb.co/sv6xcxHB/e36f8e2be520.jpg";
-const CHRISTMAS_IMAGE_LOCAL   = path.join(__dirname, "media", "file_000000009ff48208bb5b66c2a60bcd13.png");
 
 let _cachedMenuImage = null;
 let _cachedMenuImageTime = 0;
@@ -27,25 +25,22 @@ let _cachedMenuGifMp4 = null;
 let _menuGifConversionInProgress = false;
 const CACHE_TTL = 10 * 60 * 1000;
 
-function isChristmasSeason() {
-  const now = new Date();
-  const m = now.getMonth();
-  const d = now.getDate();
-  return (m === 11 && d >= 1) || (m === 0 && d <= 2);
-}
-
 async function getMenuMedia() {
   const now = Date.now();
-  const customGif = path.join(process.cwd(), 'data', 'foxybot_menu_custom.gif');
-  const customImg = path.join(process.cwd(), 'data', 'foxybot_menu_custom.jpg');
-  const gifPath1  = path.join(__dirname, "media", "foxybot.gif");
-  const gifPath2  = path.join(__dirname, "../media/foxybot.gif");
-  const imgPath3  = path.join(__dirname, "media", "foxybot.png");
-  const imgPath4  = path.join(__dirname, "../media/foxybot.png");
-  const imgPath5  = path.join(__dirname, "media", "foxybot.jpg");
-  const imgPath6  = path.join(__dirname, "../media/foxybot.jpg");
+  const customGif = path.join(process.cwd(), 'data', 'wishbot_menu_custom.gif');
+  const customImg = path.join(process.cwd(), 'data', 'wishbot_menu_custom.jpg');
+  // Legacy custom-image filenames from before the WISHBOT rebrand.
+  const legacyCustomGif = path.join(process.cwd(), 'data', 'foxybot_menu_custom.gif');
+  const legacyCustomImg = path.join(process.cwd(), 'data', 'foxybot_menu_custom.jpg');
+  const gifPath1  = path.join(__dirname, "media", "wishbot.gif");
+  const gifPath2  = path.join(__dirname, "../media/wishbot.gif");
+  const imgPath3  = path.join(__dirname, "media", "wishbot.png");
+  const imgPath4  = path.join(__dirname, "../media/wishbot.png");
+  const imgPath5  = path.join(__dirname, "media", "wishbot.jpg");
+  const imgPath6  = path.join(__dirname, "../media/wishbot.jpg");
 
   const gifPath = fs.existsSync(customGif) ? customGif
+    : fs.existsSync(legacyCustomGif) ? legacyCustomGif
     : fs.existsSync(gifPath1) ? gifPath1
     : fs.existsSync(gifPath2) ? gifPath2
     : null;
@@ -59,6 +54,9 @@ async function getMenuMedia() {
 
   if (fs.existsSync(customImg)) {
     return loadImage(customImg, 'image/jpeg');
+  }
+  if (fs.existsSync(legacyCustomImg)) {
+    return loadImage(legacyCustomImg, 'image/jpeg');
   }
 
   if (gifPath) {
@@ -85,13 +83,6 @@ async function getMenuMedia() {
     return { type: 'gif', buffer: _cachedMenuGif, mp4Buffer: _cachedMenuGifMp4 };
   }
 
-  if (isChristmasSeason()) {
-    if (fs.existsSync(CHRISTMAS_IMAGE_LOCAL)) {
-      return loadImage(CHRISTMAS_IMAGE_LOCAL, 'image/png');
-    }
-    return { type: 'url', url: CHRISTMAS_IMAGE_URL };
-  }
-
   const imgPath = fs.existsSync(imgPath3) ? imgPath3
     : fs.existsSync(imgPath4) ? imgPath4
     : fs.existsSync(imgPath5) ? imgPath5
@@ -103,7 +94,9 @@ async function getMenuMedia() {
     return loadImage(imgPath, isPng ? 'image/png' : 'image/jpeg');
   }
 
-  return { type: 'url', url: DEFAULT_MENU_IMAGE_URL };
+  const logo = await getWishbotLogoBuffer();
+  if (logo) return { type: 'image', buffer: logo, mimetype: 'image/jpeg' };
+  return null;
 }
 
 export function invalidateMenuImageCache() {
@@ -130,7 +123,7 @@ export default {
           const createFakeContact = (message) => {
             const jid = message.key.participant?.split('@')[0] || message.key.remoteJid.split('@')[0];
             return {
-              key: { remoteJid: "status@broadcast", fromMe: false, id: "FOXY-X" },
+              key: { remoteJid: "status@broadcast", fromMe: false, id: "WISH-X" },
               message: {
                 contactMessage: {
                   displayName: currentBotName,
@@ -346,7 +339,7 @@ export default {
 
           const footerLine = isXmas
             ? `❄️ *POWERED BY Othuoma Tech* ❄️\n🎄 *Merry Christmas* 🎄`
-            : `🦊 *POWERED BY Othuoma Tech* 🦊`;
+            : `🤖 *POWERED BY Othuoma Tech* 🤖`;
 
           // ── commandsText: ${snow} ONLY on openers, sub-headers, closers ──
           const commandsText = `${snow}┌─⧭⊷ *🏠 GROUP MANAGEMENT*
@@ -954,7 +947,7 @@ ${footerLine}`;
 
           const media = await getMenuMedia();
           if (!media) {
-            await sock.sendMessage(jid, { text: `┌─⧭⊷ ⚠️ *MENU ERROR*\n│\n├◆ Menu image not found\n│  └⊷ Use *.smi* to set a custom image\n└─⧭⊷ *Othuoma Bot*` }, { quoted: fkontak });
+            await sock.sendMessage(jid, { text: finalCaption }, { quoted: fkontak });
             return;
           }
           if (media.type === 'gif' && media.mp4Buffer) {

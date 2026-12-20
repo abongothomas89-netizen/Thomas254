@@ -38,14 +38,14 @@ export default {
       const seconds = Math.floor(uptime % 60);
 
       let githubAvatar = "https://avatars.githubusercontent.com/u/10639145";
-      let githubUrl = "https://github.com/sil3nt-wolf/silentwolf";
+      let githubUrl = "https://github.com/abongothomas89-netizen/Thomas254";
 
       try {
         const { data: githubData } = await axios.get(
-          "https://api.github.com/users/sil3nt-wolf",
+          "https://api.github.com/users/abongothomas89-netizen",
           {
             headers: {
-              "User-Agent": "Silent-Wolf-Bot",
+              "User-Agent": "WISHBOT-Bot",
               "Accept": "application/vnd.github.v3+json"
             },
             timeout: 5000
@@ -66,7 +66,7 @@ export default {
           contextInfo: {
             mentionedJid: sender ? [sender] : [],
             externalAdReply: {
-              title: `🦊 ${getBotName()} Uptime`,
+              title: `🤖 ${getBotName()} Uptime`,
               body: `${days}d ${hours}h ${minutes}m ${seconds}s • Ping: ${pingTime}ms`,
               mediaType: 1,
               thumbnailUrl: githubAvatar,
@@ -92,7 +92,7 @@ export default {
                 body: "Bot is online",
                 mediaType: 1,
                 thumbnailUrl: "https://avatars.githubusercontent.com/u/10639145",
-                sourceUrl: "https://github.com/sil3nt-wolf/silentwolf"
+                sourceUrl: "https://github.com/abongothomas89-netizen/Thomas254"
               }
             }
           },

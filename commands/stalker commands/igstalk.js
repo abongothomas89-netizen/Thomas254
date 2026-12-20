@@ -42,7 +42,7 @@ export default {
         } catch {}
       }
 
-      const caption = `┌─⧭⊷ 📸 *INSTAGRAM PROFILE*\n│\n├◆ *👤 Full Name:* ${d.full_name || 'N/A'}\n├◆ *🏷️ Username:* @${d.username || username}\n├◆ *📝 Bio:* ${d.description || 'N/A'}\n├◆ *📸 Posts:* ${d.posts || '0'}\n├◆ *👥 Followers:* ${d.followers || '0'}\n├◆ *👤 Following:* ${d.following || '0'}\n├◆ *🔒 Private:* ${d.is_private ? 'Yes' : 'No'}\n│\n└─⧭⊷\n> 🦊 *${getBotName()} STALKER*`;
+      const caption = `┌─⧭⊷ 📸 *INSTAGRAM PROFILE*\n│\n├◆ *👤 Full Name:* ${d.full_name || 'N/A'}\n├◆ *🏷️ Username:* @${d.username || username}\n├◆ *📝 Bio:* ${d.description || 'N/A'}\n├◆ *📸 Posts:* ${d.posts || '0'}\n├◆ *👥 Followers:* ${d.followers || '0'}\n├◆ *👤 Following:* ${d.following || '0'}\n├◆ *🔒 Private:* ${d.is_private ? 'Yes' : 'No'}\n│\n└─⧭⊷\n> 🤖 *${getBotName()} STALKER*`;
 
       if (avatarBuffer) {
         await sock.sendMessage(jid, { image: avatarBuffer, caption }, { quoted: m });

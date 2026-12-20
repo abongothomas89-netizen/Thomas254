@@ -249,7 +249,7 @@ async function sendGroupLinkButton(sock, targetJid, quotedMsg, groupName, invite
         const require = createRequire(import.meta.url);
         const { sendInteractiveMessage } = require('gifted-btns');
         await sendInteractiveMessage(sock, targetJid, {
-            text: caption, footer: `🦊 ${getBotName()}`, interactiveButtons: buttons
+            text: caption, footer: `🤖 ${getBotName()}`, interactiveButtons: buttons
         });
     } catch {
         await sock.sendMessage(targetJid, { text: caption }, { quoted: quotedMsg });
@@ -412,7 +412,7 @@ export default {
             `│ ✧ *Link:* ${inviteLink || 'Promote bot to admin for link'}\n│\n` +
             `├◆ Check progress: *${PREFIX}creategroup queuestatus*\n` +
             `├◆ Cancel: *${PREFIX}creategroup cancelqueue*\n` +
-            `└─⧭⊷ You'll get a message when done 🦊`
+            `└─⧭⊷ You'll get a message when done 🤖`
         );
       } else {
         if (inviteLink) {

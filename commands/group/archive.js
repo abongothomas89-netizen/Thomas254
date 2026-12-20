@@ -1,6 +1,6 @@
 import { isArchived, setArchived } from '../../lib/chat-state.js';
 import { safeModify } from '../../lib/safe-modify.js';
-import { isOwner } from '../../lib/wolfFeatures.js';
+import { isOwner } from '../../lib/wishFeatures.js';
 
 export default {
   name: 'archive',

@@ -2,7 +2,7 @@
 
 // // export default ()=> {
 // //   return `
-// // ╔═════◇🦊◇═════╗
+// // ╔═════◇🤖◇═════╗
 // //   *𝕊𝕀𝕃𝔼ℕ𝕋 𝕎𝕆𝕃𝔽 𝔅𝔒𝕋*
 // // ╚═════◇🌕◇═════╝
 
@@ -111,8 +111,8 @@
 // // ══ 👁️ truthdetector ══
 // // ══ ❌ xxqc ══
 
-// // 🦊 ━━◈ *𝔊ℝ𝕆𝕌ℙ 𝔓𝔄ℂ𝔎* ◈━━
-// // ══ 🦊 add ══
+// // 🤖 ━━◈ *𝔊ℝ𝕆𝕌ℙ 𝔓𝔄ℂ𝔎* ◈━━
+// // ══ 🤖 add ══
 // // ══ 📉 demote ══
 // // ══ 🛡️ promote ══
 // // ══ 👢 kick ══
@@ -136,7 +136,7 @@
 // // = gctime =
 
 
-// // ══ 🦊🔍 fangtrace ══
+// // ══ 🤖🔍 fangtrace ══
 
 // // 📷 ━━◈ *𝔉𝕀𝕃𝕋𝔼ℝ𝕊 & 𝕀𝕄𝔸𝔾𝔼* ◈━━
 // // ══ 🧽 remini ══
@@ -161,7 +161,7 @@
 
 
 // // 🧰 ━━◈ *𝕆𝕎ℕ𝔼ℝ 𝕄𝔼ℕ𝕌* ◈━━
-// // ══ 🚫 wolfsnare ══
+// // ══ 🚫 wishsnare ══
 // // ══ 🗑️ delete ══
 // // ══ 🧹 deljunk ══
 // // ══ 💽 disk ══
@@ -189,7 +189,7 @@
 // // ══ ❌ delstickercmd ══
 // // ══ 🎭 tostatus ══
 // // ══ 🕵️‍♂️ toviewonce ══
-// // ══ 🚪 wolfrelease ══
+// // ══ 🚪 wishrelease ══
 // // ══ 💥 unblockall ══
 // // ══ ⚠️ warn ══
 
@@ -229,7 +229,7 @@
 // // 🌒 _“In the silence of the night, wolves speak loudest.”_
 // // ⚔️ Type to unleash the beast.
 
-// // *Powered by Silent Wolf Intelligence 🐾*
+// // *Powered by WISHBOT Intelligence 🐾*
 
 // // `;
 // // };
@@ -252,7 +252,7 @@
 
 
 // // // commands/menus/settingMenu.js
-// // // Premium Wolf Bot Command Menu - Borderless Right Side
+// // // Premium WISHBOT Command Menu - Borderless Right Side
 
 
 
@@ -260,7 +260,7 @@
 
 // export default () => {
 //     return `
-// 🦊🌕 *WOLF BOT COMMAND CENTER* 🌕🦊
+// 🤖🌕 *WISHBOT COMMAND CENTER* 🌕🤖
 
 // ┌────────────────
 // │ 🏠 *GROUP MANAGEMENT* 🏠 
@@ -420,7 +420,7 @@
 // │ • security-tips       
 // └────────────────
 
-// 🦊🌕*POWERED BY WOLF TECH*🌕🦊
+// 🤖🌕*POWERED BY WISH TECH*🌕🤖
 // `;
 // };
 
@@ -567,7 +567,7 @@
       
 //     } catch (error) {}
     
-//     return 'FOXY BOT';
+//     return 'WISHBOT';
 //   };
   
 //   const getOwnerName = () => {
@@ -823,7 +823,7 @@
 //   const deploymentPlatform = getDeploymentPlatform();
   
 //   // Add bot name header before the info section
-//   let infoSection = `> *🦊 ${botName} 🦊*\n`;
+//   let infoSection = `> *🤖 ${botName} 🤖*\n`;
   
 //   // Add info section only if any field is enabled
 //   const fieldsStatus = getAllFieldsStatus(style);
@@ -1175,7 +1175,7 @@
 // > │ • ʸᵉᵉᵗ
 // > └────────────────
 // > ˢⁱˡᵉⁿᵗ ᵂᵒˡᶠ
-// > 🦊*ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴡᴏʟꜰ ᴛᴇᴄʜ*🦊
+// > 🤖*ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴡᴏʟꜰ ᴛᴇᴄʜ*🤖
 // `;
 
 //   // ========== APPLY "READ MORE" EFFECT ==========

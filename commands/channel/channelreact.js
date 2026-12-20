@@ -21,9 +21,9 @@
 
 // // Random emoji pool - much wider variety
 // const EMOJI_POOL = [
-//     '🦊', '🦊', '🐕', '🐩', '🐈', '🐆', '🦁', '🐯', '🐅', '🐃',
+//     '🤖', '🤖', '🐕', '🐩', '🐈', '🐆', '🦁', '🐯', '🐅', '🐃',
 //     '🐂', '🐄', '🐪', '🐫', '🦒', '🦘', '🦬', '🐖', '🐗', '🐏',
-//     '🐑', '🐐', '🦌', '🐕‍🦺', '🦮', '🐕', '🦊', '🦊', '🐱', '🐈',
+//     '🐑', '🐐', '🦌', '🐕‍🦺', '🦮', '🐕', '🤖', '🤖', '🐱', '🐈',
 //     '🦁', '🐯', '🐅', '🐆', '🐴', '🫎', '🫏', '🦄', '🦓', '🦌',
 //     '🦬', '🐃', '🐂', '🐄', '🐎', '🐖', '🐗', '🐏', '🐑', '🐐',
 //     '🦙', '🦒', '🦏', '🦛', '🐁', '🐭', '🐹', '🐰', '🐇', '🦫',
@@ -39,7 +39,7 @@
 //     if (!fs.existsSync(CONFIG_FILE)) {
 //         const defaultConfig = {
 //             enabled: true,
-//             emoji: '🦊', // default, but will be overridden randomly
+//             emoji: '🤖', // default, but will be overridden randomly
 //             totalReacted: 0,
 //             lastReacted: null,
 //             lastReactionTime: 0,
@@ -81,7 +81,7 @@
 //         } catch {
 //             return {
 //                 enabled: true,
-//                 emoji: '🦊',
+//                 emoji: '🤖',
 //                 totalReacted: 0,
 //                 lastReacted: null,
 //                 lastReactionTime: 0,
@@ -99,7 +99,7 @@
 //     }
 
 //     get enabled() { return this.config.enabled; }
-//     get emoji() { return this.config.emoji || '🦊'; }
+//     get emoji() { return this.config.emoji || '🤖'; }
 //     get minDelay() { return this.config.settings?.minDelay || 300000; } // 5 min default
 //     get maxDelay() { return this.config.settings?.maxDelay || 360000; } // 6 min default
 
@@ -317,7 +317,7 @@
 //                 text += `├◆ *${prefix}channelreact delay <min> <max>*\n│  └⊷ Set delay in seconds (min 300s/5min)\n`;
 //                 text += `├◆ *${prefix}channelreact channels*\n│  └⊷ List known channels\n`;
 //                 text += `├◆ *${prefix}channelreact stats*\n│  └⊷ View statistics\n`;
-//                 text += `> *Powered by FOXY TECH*`;
+//                 text += `> *Powered by WISHBOT TECH*`;
 
 //                 await sock.sendMessage(chatId, { text }, { quoted: m });
 //                 return;
@@ -405,7 +405,7 @@
 //                     text += `│\n`;
 //                     text += `├◆ *${prefix}channelreact add <jid>*\n│  └⊷ Add a channel JID manually\n`;
 //                     text += `├◆ *${prefix}channelreact remove <jid>*\n│  └⊷ Remove a channel JID\n`;
-//                     text += `> *Powered by FOXY TECH*`;
+//                     text += `> *Powered by WISHBOT TECH*`;
 
 //                     await sock.sendMessage(chatId, { text }, { quoted: m });
 //                     break;

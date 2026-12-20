@@ -26,7 +26,7 @@ import { getOwnerName } from '../../lib/menuHelper.js';
 //       const inviteLink = `https://chat.whatsapp.com/${code}`;
 
 //       await sock.sendMessage(sender, {
-//         text: `🦊 *Silent Wolf Group Invite Link*\n\n🔗 ${inviteLink}`,
+//         text: `🤖 *WISHBOT Group Invite Link*\n\n🔗 ${inviteLink}`,
 //       }, { quoted: msg });
 //     } catch (err) {
 //       console.error('Group Link Error:', err);
@@ -145,7 +145,7 @@ export default {
             const code = await sock.groupInviteCode(sender);
             const link = `https://chat.whatsapp.com/${code}`;
             
-            message = `🦊 *Group Invite Link*\n\n`;
+            message = `🤖 *Group Invite Link*\n\n`;
             message += `🔗 *Link:* ${link}\n\n`;
             message += `\n┌─⧭⊷ 📋 *USAGE*\n│\n├◆ *link reset*\n│  └⊷ Generate new link\n├◆ *link revoke*\n│  └⊷ Delete current link\n└─⧭⊷ \n> *Powered by Othuoma Tech*`;
           } catch (error) {

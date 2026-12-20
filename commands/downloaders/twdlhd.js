@@ -65,7 +65,7 @@ export default {
     await sock.sendMessage(jid, { react: { text: '⏳', key: m.key } });
 
     const ts       = Date.now();
-    const filePath = `/tmp/foxybot_tw_${ts}.mp4`;
+    const filePath = `/tmp/wishbot_tw_${ts}.mp4`;
 
     try {
       await downloadFile(videoUrl, filePath);
@@ -81,7 +81,7 @@ export default {
       }
 
       const shortDesc = session.desc?.slice(0, 100) || '';
-      const caption   = `🐦 *Twitter ${quality} Video*\n${shortDesc ? `📝 ${shortDesc}\n` : ''}📦 ${sizeMB}MB | 🦊 ${getBotName()}\n\n${getCaption(userId)}`;
+      const caption   = `🐦 *Twitter ${quality} Video*\n${shortDesc ? `📝 ${shortDesc}\n` : ''}📦 ${sizeMB}MB | 🤖 ${getBotName()}\n\n${getCaption(userId)}`;
 
       await sock.sendMessage(jid, { video: buf, mimetype: 'video/mp4', caption }, { quoted: m });
       await sock.sendMessage(jid, { react: { text: '✅', key: m.key } });

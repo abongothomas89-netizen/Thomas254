@@ -59,7 +59,7 @@ export default {
       const hasReversedSeq = seqPatterns.some(p => password.toLowerCase().includes(p.split('').reverse().join('')));
       const allSameChar = /^(.)\1+$/.test(password);
       const onlyDigits = /^\d+$/.test(password);
-      const dictionaryWords = ['hello', 'world', 'test', 'pass', 'user', 'love', 'god', 'sex', 'war', 'angel', 'devil', 'wolf', 'king', 'queen', 'star'];
+      const dictionaryWords = ['hello', 'world', 'test', 'pass', 'user', 'love', 'god', 'sex', 'war', 'angel', 'devil', 'wish', 'king', 'queen', 'star'];
       const hasDictWord = dictionaryWords.some(w => password.toLowerCase().includes(w));
 
       let score = 0;

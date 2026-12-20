@@ -7,7 +7,7 @@ import { getOwnerName } from '../../lib/menuHelper.js';
 export default {
   name: "setpp",
   alias: ["setprofilepic", "botpp"],
-  desc: "Change bot profile picture 🦊",
+  desc: "Change bot profile picture 🤖",
   category: "owner",
   usage: ".setpp [reply to an image or use URL]",
 
@@ -18,7 +18,7 @@ export default {
       // ✅ Only owner can use this
       if (!m.key.fromMe) {
         await sock.sendMessage(chatId, {
-          text: "❌ Only Othuoma (Owner) can change the banner! 🦊",
+          text: "❌ Only Othuoma (Owner) can change the banner! 🤖",
         });
         return;
       }
@@ -29,14 +29,14 @@ export default {
         const tmpDir = path.join(process.cwd(), "tmp");
         if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
 
-        const imagePath = path.join(tmpDir, `wolfpp_${Date.now()}.jpg`);
+        const imagePath = path.join(tmpDir, `wishpp_${Date.now()}.jpg`);
         const response = await axios.get(imageUrl, { responseType: "arraybuffer" });
         fs.writeFileSync(imagePath, Buffer.from(response.data));
 
         await sock.updateProfilePicture(sock.user.id, { url: imagePath });
         fs.unlinkSync(imagePath);
 
-        await sock.sendMessage(chatId, { text: "🦊 ✅ Profile picture updated successfully!" });
+        await sock.sendMessage(chatId, { text: "🤖 ✅ Profile picture updated successfully!" });
         return;
       }
 
@@ -61,7 +61,7 @@ export default {
       let buffer = Buffer.alloc(0);
       for await (const chunk of stream) buffer = Buffer.concat([buffer, chunk]);
 
-      const imagePath = path.join(tmpDir, `wolfpp_${Date.now()}.jpg`);
+      const imagePath = path.join(tmpDir, `wishpp_${Date.now()}.jpg`);
       fs.writeFileSync(imagePath, buffer);
 
       // ✅ Update bot’s profile picture
@@ -69,11 +69,11 @@ export default {
       fs.unlinkSync(imagePath);
 
       await sock.sendMessage(chatId, {
-        text: "🦊 ✅ Profile picture updated!",
+        text: "🤖 ✅ Profile picture updated!",
       });
 
     } catch (error) {
-      console.error("🦊 Error in setpp command:", error);
+      console.error("🤖 Error in setpp command:", error);
       await sock.sendMessage(m.key.remoteJid, {
         text: `❌ Failed to update profile picture!\n\n⚙️ Error: ${error.message}`,
       });

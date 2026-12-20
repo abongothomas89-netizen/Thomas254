@@ -56,7 +56,7 @@ export default {
         return;
       }
 
-      // Format results in FOXY BOT style
+      // Format results in WISHBOT style
       let resultText = `${getBotName()} TIKTOK SEARCH: "${query}"\n\n`;
       
       // Add header information

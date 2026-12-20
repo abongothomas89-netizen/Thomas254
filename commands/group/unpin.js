@@ -1,4 +1,4 @@
-import { isOwner, quotedContext } from '../../lib/wolfFeatures.js';
+import { isOwner, quotedContext } from '../../lib/wishFeatures.js';
 
 export default {
   name: 'unpin',

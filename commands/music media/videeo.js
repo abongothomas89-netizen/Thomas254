@@ -66,8 +66,8 @@ async function resolveAudioUrl(query) {
       };
       videoId = [...videos].sort((a, b) => vscore(b) - vscore(a))[0].videoId;
     }
-    const { wolfResolveMp3 } = await import('../../lib/wolfApi.js');
-    const w = await wolfResolveMp3(videoId, 128);
+    const { wishResolveMp3 } = await import('../../lib/wishApi.js');
+    const w = await wishResolveMp3(videoId, 128);
     const url = w.proxyURL || w.downloadURL || null;
     return url ? { url, title: w.title || '' } : null;
   } catch (e) {
@@ -295,7 +295,7 @@ export default {
 
       await sock.sendMessage(jid, {
         video, mimetype: 'video/mp4',
-        caption: `💻🎵 *${plan.title}*${plan.artist ? ` — ${plan.artist}` : ''}\n🦊 *Othuoma Bot*`,
+        caption: `💻🎵 *${plan.title}*${plan.artist ? ` — ${plan.artist}` : ''}\n🤖 *Othuoma Bot*`,
       }, { quoted: msg });
       await editProgress(`${head}\n✅ Done — video below\n${bar(total)}`);
       await sock.sendMessage(jid, { react: { text: '✅', key: msg.key } }).catch(() => {});

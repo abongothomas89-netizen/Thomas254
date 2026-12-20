@@ -185,7 +185,7 @@ import { getOwnerName } from '../../lib/menuHelper.js';
 //             // Send notification to group
 //             let notificationText;
 //             if (addBackSuccess) {
-//               notificationText = `🚫 *ANTI-LEAVE VIOLATION*\n\n@${userNum} tried to leave but was added back!\n\n📊 Attempt ${strikeCount}/3\n\n_No one escapes the pack. 🦊_`;
+//               notificationText = `🚫 *ANTI-LEAVE VIOLATION*\n\n@${userNum} tried to leave but was added back!\n\n📊 Attempt ${strikeCount}/3\n\n_No one escapes the pack. 🤖_`;
 //             } else {
 //               notificationText = `🚫 *LEAVE ATTEMPT DETECTED*\n\n@${userNum} left the group!\n\n📊 Leave attempt ${strikeCount}/3\n\n⚠️ I could not add them back automatically.\nAn admin may need to take manual action.`;
 //             }

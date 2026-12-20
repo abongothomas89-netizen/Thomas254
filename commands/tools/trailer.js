@@ -187,7 +187,7 @@ export default {
       // Download trailer
       console.log(`⬇️ Downloading trailer from: ${trailerUrl}`);
       
-      const tempFile = `/tmp/foxybot_trailer_${Date.now()}_${Math.random().toString(36).slice(2)}.mp4`;
+      const tempFile = `/tmp/wishbot_trailer_${Date.now()}_${Math.random().toString(36).slice(2)}.mp4`;
       
       try {
         // Download video using yt-dlp or similar API

@@ -48,7 +48,7 @@ export default {
           title: v.title.substring(0, 60),
           image: { url: thumbUrl },
           text: `🎵 *${v.title}*\n👤 ${v.author || 'Unknown'}\n⏱️ ${v.duration || 'N/A'}\n\n_Result ${newIndex + 1} of ${session.videos.length}_`,
-          footer: `🦊 ${getBotName()}`,
+          footer: `🤖 ${getBotName()}`,
           interactiveButtons: buttons
         });
         return;

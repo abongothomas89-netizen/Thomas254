@@ -258,7 +258,7 @@ function formatStyleName(styleKey) {
 async function generateArtisticImage(prompt, styleInfo) {
   const timestamp = Date.now();
   const rand = Math.random().toString(36).slice(2);
-  const imagePath = `/tmp/foxybot_art_${timestamp}_${rand}.png`;
+  const imagePath = `/tmp/wishbot_art_${timestamp}_${rand}.png`;
 
   try {
     // Try Prodia API first (best for artistic styles)

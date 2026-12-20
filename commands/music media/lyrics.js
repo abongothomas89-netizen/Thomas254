@@ -1,6 +1,6 @@
 import axios from "axios";
 import { getOwnerName } from '../../lib/menuHelper.js';
-import { xwolfLyrics } from '../../lib/xwolfApi.js';
+import { wishLyrics } from '../../lib/wishDownloadApi.js';
 
 export default {
     name: "lyrics",
@@ -67,7 +67,7 @@ export default {
 async function fetchLyrics(query) {
     const sources = [
         () => fromLrclib(query),
-        () => xwolfLyrics(query),
+        () => wishLyrics(query),
         () => fromPopCat(query),
         () => fromLyricsOvh(query),
         () => fromLyrist(query),

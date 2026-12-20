@@ -42,7 +42,7 @@ export default {
         } catch {}
       }
 
-      const caption = `┌─⧭⊷ 📢 *WHATSAPP CHANNEL INFO*\n│\n├◆ *👥 Followers:* ${followers || 'N/A'}\n├◆ *📝 Description:*\n│  └⊷ ${description || 'N/A'}\n├◆ *🔗 URL:* ${url}\n│\n└─⧭⊷\n> 🦊 *${getBotName()} STALKER*`;
+      const caption = `┌─⧭⊷ 📢 *WHATSAPP CHANNEL INFO*\n│\n├◆ *👥 Followers:* ${followers || 'N/A'}\n├◆ *📝 Description:*\n│  └⊷ ${description || 'N/A'}\n├◆ *🔗 URL:* ${url}\n│\n└─⧭⊷\n> 🤖 *${getBotName()} STALKER*`;
 
       if (profileBuffer) {
         await sock.sendMessage(jid, { image: profileBuffer, caption }, { quoted: m });

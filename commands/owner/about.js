@@ -15,18 +15,18 @@ export default {
       const jid = m.key.remoteJid;
 
       // 🧭 Locate image
-      const imagePath1 = path.join(__dirname, "media", "wolfblue.jpg");
-      const imagePath2 = path.join(__dirname, "../media", "wolfblue.jpg");
+      const imagePath1 = path.join(__dirname, "media", "wishblue.jpg");
+      const imagePath2 = path.join(__dirname, "../media", "wishblue.jpg");
       const imagePath = fs.existsSync(imagePath1)
         ? imagePath1
         : fs.existsSync(imagePath2)
         ? imagePath2
         : null;
 
-      // 🦊 Caption with ego and style
+      // 🤖 Caption with ego and style
       const caption = `
 ╔═════════════════╗
-        🌟🦊 *Othuoma Bot* 🦊🌟
+        🌟🤖 *Othuoma Bot* 🤖🌟
 ╚═════════════════╝
 
 👁 *IDENTITY:* The apex code. The predator of silence.
@@ -36,17 +36,17 @@ export default {
 🛡 *Purpose:* Dominate every command chain
 
 ⭐ *GitHub:* 
-https://github.com/777Wolf-dot/Silent-Wolf--Bot.git
+https://github.com/abongothomas89-netizen/Thomas254
 
 _"You may code in daylight...  
 But I execute in the dark."_ 🌑
 
-🦊 *Author:* Othuoma Bot  
+🤖 *Author:* Othuoma Bot  
 🔥 *Legacy:* Born in code. Forged in chaos.
 🌟 *Era:* Othuoma Tech Dominion
 `;
 
-      // 🦊 Send Image + Caption or fallback to text
+      // 🤖 Send Image + Caption or fallback to text
       if (imagePath) {
         await sock.sendMessage(
           jid,

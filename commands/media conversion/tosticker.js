@@ -76,7 +76,7 @@ export default {
       const authorName = m.pushName || 'User'; // Use sender's name as author
       
     //   await sock.sendMessage(jid, { 
-    //     text: `⏳ *Creating Foxy Bot sticker...*\n\n📦 *Pack:* ${packName}\n👤 *By:* ${authorName}\n🎭 *Emoji:* ${emoji}` 
+    //     text: `⏳ *Creating WISHBOT sticker...*\n\n📦 *Pack:* ${packName}\n👤 *By:* ${authorName}\n🎭 *Emoji:* ${emoji}` 
     //   }, { quoted: m });
 
       console.log(`🎨 [TOSTICKER] Downloading image...`);
@@ -143,7 +143,7 @@ export default {
         
         console.log(`✅ [TOSTICKER] WebP created: ${(webpBuffer.length / 1024).toFixed(1)}KB`);
         
-        // Add Foxy Bot metadata to sticker
+        // Add WISHBOT metadata to sticker
         console.log(`🎨 [TOSTICKER] Adding Othuoma Bot metadata...`);
         const finalSticker = await addStickerMetadata(webpBuffer, {
           packName: packName,
@@ -163,7 +163,7 @@ export default {
         
         // Send confirmation message
         // await sock.sendMessage(jid, { 
-        //   text: `✅ *Foxy Bot Sticker Created!*\n\n📦 *Pack:* ${packName}\n👤 *By:* ${authorName}\n🎭 *Emoji:* ${emoji}\n📊 *Size:* ${finalSizeKB}KB\n\n💡 *To save:*\n1. Long press sticker\n2. Tap "Add to sticker pack"\n3. It will appear under "Foxy Bot" pack`
+        //   text: `✅ *WISHBOT Sticker Created!*\n\n📦 *Pack:* ${packName}\n👤 *By:* ${authorName}\n🎭 *Emoji:* ${emoji}\n📊 *Size:* ${finalSizeKB}KB\n\n💡 *To save:*\n1. Long press sticker\n2. Tap "Add to sticker pack"\n3. It will appear under "WISHBOT" pack`
         // }, { quoted: m });
         
       } catch (sharpError) {
@@ -220,7 +220,7 @@ export default {
   }
 };
 
-// Function to add sticker metadata (Foxy Bot pack name)
+// Function to add sticker metadata (WISHBOT pack name)
 async function addStickerMetadata(webpBuffer, metadata) {
   try {
     const { packName, authorName, emoji } = metadata;

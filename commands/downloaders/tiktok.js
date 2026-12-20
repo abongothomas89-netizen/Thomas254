@@ -140,7 +140,7 @@ async function downloadTikTok(url) {
   try {
     const timestamp = Date.now();
     const rand = Math.random().toString(36).slice(2);
-    const videoPath = `/tmp/foxybot_tiktok_${timestamp}_${rand}.mp4`;
+    const videoPath = `/tmp/wishbot_tiktok_${timestamp}_${rand}.mp4`;
 
     // ── PRIMARY: Raven (tiktokdl3, no watermark) ──
     try {

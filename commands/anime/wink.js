@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".wink @user or .wink",
   async execute(sock, m) {
-    return sendAnime(sock, m, "wink", ({ sender, target, tag }) => `😉 *WINK* 😉\n${tag(sender)} winked at ${tag(target)}! 🦊`);
+    return sendAnime(sock, m, "wink", ({ sender, target, tag }) => `😉 *WINK* 😉\n${tag(sender)} winked at ${tag(target)}! 🤖`);
   },
 };

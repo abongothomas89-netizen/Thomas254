@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".glomp @user",
   async execute(sock, m) {
-    return sendAnime(sock, m, "glomp", ({ sender, target, tag }) => `💥 *GLOMP* 💥\n${tag(target)} got glomped by ${tag(sender)}! 🦊`);
+    return sendAnime(sock, m, "glomp", ({ sender, target, tag }) => `💥 *GLOMP* 💥\n${tag(target)} got glomped by ${tag(sender)}! 🤖`);
   },
 };

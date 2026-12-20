@@ -34,7 +34,7 @@ export default {
 
       const d = res.data.result;
 
-      const caption = `┌─⧭⊷ 🌐 *IP ADDRESS INFO*\n│\n├◆ *🔢 IP:* ${address}\n├◆ *🌍 Country:* ${d.country || 'N/A'}\n├◆ *🗺️ Continent:* ${d.continent || 'N/A'}\n├◆ *📌 Country Code:* ${d.countryCode || 'N/A'}\n├◆ *📡 ASN:* ${d.asn || 'N/A'}\n├◆ *🏢 ISP/AS Name:* ${d.asName || 'N/A'}\n├◆ *🌐 AS Domain:* ${d.asDomain || 'N/A'}${d.continentCode ? `\n├─⊷ *🗺️ Continent Code:* ${d.continentCode}` : ''}\n│\n└─⧭⊷\n> 🦊 *${getBotName()} STALKER*`;
+      const caption = `┌─⧭⊷ 🌐 *IP ADDRESS INFO*\n│\n├◆ *🔢 IP:* ${address}\n├◆ *🌍 Country:* ${d.country || 'N/A'}\n├◆ *🗺️ Continent:* ${d.continent || 'N/A'}\n├◆ *📌 Country Code:* ${d.countryCode || 'N/A'}\n├◆ *📡 ASN:* ${d.asn || 'N/A'}\n├◆ *🏢 ISP/AS Name:* ${d.asName || 'N/A'}\n├◆ *🌐 AS Domain:* ${d.asDomain || 'N/A'}${d.continentCode ? `\n├─⊷ *🗺️ Continent Code:* ${d.continentCode}` : ''}\n│\n└─⧭⊷\n> 🤖 *${getBotName()} STALKER*`;
 
       await sock.sendMessage(jid, { text: caption }, { quoted: m });
       await sock.sendMessage(jid, { react: { text: '✅', key: m.key } });

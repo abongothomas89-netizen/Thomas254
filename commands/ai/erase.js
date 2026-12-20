@@ -125,8 +125,8 @@ export default {
 
         try {
             const caption = prompt
-                ? `✅ *Object Erased*\n🗑️ _Removed: ${prompt}_\n🦊 _${getOwnerName().toUpperCase()} TECH_`
-                : `✅ *Object Erased*\n🦊 _${getOwnerName().toUpperCase()} TECH_`;
+                ? `✅ *Object Erased*\n🗑️ _Removed: ${prompt}_\n🤖 _${getOwnerName().toUpperCase()} TECH_`
+                : `✅ *Object Erased*\n🤖 _${getOwnerName().toUpperCase()} TECH_`;
 
             await sock.sendMessage(chatId, {
                 image:   resultBuffer,

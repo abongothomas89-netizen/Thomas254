@@ -7,6 +7,6 @@ export default {
   category: "Anime",
   usage: ".dance @user or .dance",
   async execute(sock, m) {
-    return sendAnime(sock, m, "dance", ({ sender, target, tag }) => `💃 *DANCE* 🕺\n${tag(sender)} is dancing! 🦊🎶`);
+    return sendAnime(sock, m, "dance", ({ sender, target, tag }) => `💃 *DANCE* 🕺\n${tag(sender)} is dancing! 🤖🎶`);
   },
 };

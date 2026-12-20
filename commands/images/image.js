@@ -5,7 +5,7 @@ import { assertPublicHttpUrl, fetchJson, fetchWithTimeout, reply } from '../../l
 async function downloadImage(rawUrl) {
   const url = await assertPublicHttpUrl(rawUrl);
   const res = await fetchWithTimeout(url.toString(), {
-    headers: { accept: 'image/*', 'user-agent': 'Mozilla/5.0 FOXY-BOT' },
+    headers: { accept: 'image/*', 'user-agent': 'Mozilla/5.0 WISHBOT' },
   }, 15000);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const ct = res.headers.get('content-type') || '';
@@ -29,7 +29,7 @@ export default {
     let limit = 3;
     const limitMatch = query.match(/-limit\s+(\d+)/i);
     if (limitMatch) { limit = Math.min(Math.max(parseInt(limitMatch[1], 10), 1), 5); query = query.replace(limitMatch[0], '').trim(); }
-    if (!query) return reply(sock, m, from, '📸 *IMAGE SEARCH*\n\nUsage: gimage <query>\nExample: gimage red fox');
+    if (!query) return reply(sock, m, from, '📸 *IMAGE SEARCH*\n\nUsage: gimage <query>\nExample: gimage red panda');
     try {
       const data = await fetchJson(
         `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=${limit + 5}&filter_dead=false`, {}, 15000);

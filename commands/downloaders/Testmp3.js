@@ -5,7 +5,7 @@ import { join } from 'path';
 import axios from 'axios';
 import { getBotName } from '../../lib/botname.js';
 import { getOwnerName } from '../../lib/menuHelper.js';
-import { wolfResolveMp3, wolfDownloadMp3 } from '../../lib/wolfApi.js';
+import { wishResolveMp3, wishDownloadMp3 } from '../../lib/wishApi.js';
 
 function freeDiskMB() { try { const s = statfsSync(tmpdir()); return Math.floor((s.bavail * s.bsize) / (1024 * 1024)); } catch { return -1; } }
 
@@ -84,8 +84,8 @@ export default {
           return sock.sendMessage(jid, { text: `❌ Could not extract a YouTube video ID.` }, { quoted: m });
         }
       } else {
-        const { xwolfSearch } = await import('../../lib/xwolfApi.js');
-        const items = await xwolfSearch(query, 1);
+        const { wishSearch } = await import('../../lib/wishDownloadApi.js');
+        const items = await wishSearch(query, 1);
         if (!items.length) {
           await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });
           return sock.sendMessage(jid, { text: `❌ No results for: ${query}` }, { quoted: m });
@@ -96,13 +96,13 @@ export default {
 
       await sock.sendMessage(jid, { react: { text: '📥', key: m.key } });
 
-      let wolf = await wolfResolveMp3(videoId, 128);
-      let mp3Buffer = await wolfDownloadMp3(wolf);
+      let wish = await wishResolveMp3(videoId, 128);
+      let mp3Buffer = await wishDownloadMp3(wish);
       if (!mp3Buffer) {
         console.log(`🧪 [TESTMP3] Retrying download...`);
         await new Promise(r => setTimeout(r, 1500));
-        wolf = await wolfResolveMp3(videoId, 128);
-        mp3Buffer = await wolfDownloadMp3(wolf);
+        wish = await wishResolveMp3(videoId, 128);
+        mp3Buffer = await wishDownloadMp3(wish);
       }
       if (!mp3Buffer) {
         await sock.sendMessage(jid, { react: { text: '❌', key: m.key } });
@@ -110,8 +110,8 @@ export default {
       }
 
       const mp3MB = (mp3Buffer.length / 1024 / 1024).toFixed(1);
-      const cleanTitle = (wolf.title || title).replace(/[^\w\s.-]/gi, '').substring(0, 50);
-      const trackTitle = wolf.title || title;
+      const cleanTitle = (wish.title || title).replace(/[^\w\s.-]/gi, '').substring(0, 50);
+      const trackTitle = wish.title || title;
 
       // ── 1️⃣ Raw MP3 ──
       console.log(`🧪 [TESTMP3] 1/3 Sending raw MP3 (${mp3MB}MB)...`);
@@ -157,7 +157,7 @@ export default {
         document: mp3Buffer,
         mimetype: 'audio/mpeg',
         fileName: `${cleanTitle}.mp3`,
-        caption: `3️⃣ DOCUMENT — *${trackTitle}*\n📦 ${mp3MB}MB\n\n🦊 ${getBotName()}`
+        caption: `3️⃣ DOCUMENT — *${trackTitle}*\n📦 ${mp3MB}MB\n\n🤖 ${getBotName()}`
       }, { quoted: m });
 
       await sock.sendMessage(jid, { react: { text: '✅', key: m.key } });

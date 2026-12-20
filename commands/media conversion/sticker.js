@@ -62,7 +62,7 @@ export async function videoToAnimatedSticker(buffer, fit = 'cover', deps = {}) {
     const { execFile } = await import('node:child_process');
     const ffmpegPath = deps.ffmpegPath || (await import('ffmpeg-static').catch(() => null))?.default;
     if (!ffmpegPath) return null;
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'foxy-sticker-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'wishbot-sticker-'));
     const inFile = path.join(dir, 'in.mp4'), outFile = path.join(dir, 'out.webp');
     try {
       await fs.writeFile(inFile, buffer);

@@ -11,6 +11,6 @@ export default{name:'instagram',aliases:['ig','igdl','insta'],description:'Downl
   const r=await downloadInstagram(url);
   if(!r.success){await sock.sendMessage(jid,{react:{text:'❌',key:m.key}}).catch(()=>{});return sock.sendMessage(jid,{text:`❌ *Instagram failed:* ${r.error}`},{quoted:m});}
   for(const it of r.items){const mb=(it.buffer.length/1048576).toFixed(1);
-   await sock.sendMessage(jid,it.isVideo?{video:it.buffer,mimetype:'video/mp4',caption:`📷 Instagram • ${mb}MB | 🦊 ${getBotName()}`}:{image:it.buffer,caption:`📷 Instagram • ${mb}MB | 🦊 ${getBotName()}`},{quoted:m});}
+   await sock.sendMessage(jid,it.isVideo?{video:it.buffer,mimetype:'video/mp4',caption:`📷 Instagram • ${mb}MB | 🤖 ${getBotName()}`}:{image:it.buffer,caption:`📷 Instagram • ${mb}MB | 🤖 ${getBotName()}`},{quoted:m});}
   await sock.sendMessage(jid,{react:{text:'✅',key:m.key}}).catch(()=>{});
  }};
