@@ -43,6 +43,18 @@ Environment variables:
 After deploying, point users to the site URL, and update the pairing link in
 the main repo README to your deployed URL.
 
+## Deploy the bot to Heroku
+
+The pairing page includes a **Deploy to Heroku** button (also shown right
+after a successful pairing). It deploys the bot repo itself, so Heroku uses
+the bot's root `app.json`:
+
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/abongothomas89-netizen/Thomas254)
+
+When Heroku asks, paste the whole `OthuomaBOT:-…` value from pairing into
+`SESSION_ID` (no quotes, no spaces). `OWNER_NUMBER` already defaults to
+`254136114450` in `app.json`.
+
 ## How it works
 
 1. User enters their full WhatsApp number (country code, digits only) or

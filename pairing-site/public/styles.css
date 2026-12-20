@@ -235,6 +235,48 @@ textarea {
   word-break: break-all;
 }
 
+/* Deploy to Heroku */
+.deploy {
+  margin-top: 1.4rem;
+  border: 1.5px solid rgba(138, 99, 210, 0.55);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3.5vw, 1.5rem);
+  text-align: center;
+  background: linear-gradient(160deg, rgba(67, 0, 152, 0.28), rgba(0, 0, 0, 0.25));
+}
+.deploy h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.25rem, 1.1rem + 1vw, 1.6rem);
+  line-height: 1.2;
+}
+.deploy p { margin: 0.4rem 0; color: var(--muted); }
+.deploy p strong, .deploy-next strong { color: var(--text); }
+.deploy code, .deploy-next code { color: var(--gold-soft); word-break: break-all; }
+.deploy-next { margin: 1rem 0 0.7rem; color: var(--muted); }
+
+a.heroku-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.95rem 1rem;
+  font-size: clamp(1.05rem, 1rem + 0.5vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #5a2ea6, #430098);
+  border: 1.5px solid rgba(190, 160, 255, 0.65);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(67, 0, 152, 0.45);
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+a.heroku-btn:hover { filter: brightness(1.12); }
+a.heroku-btn:active { transform: scale(0.985); }
+.heroku-mark { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
+
 .security {
   margin-top: 1.4rem;
   border: 1px solid var(--border);

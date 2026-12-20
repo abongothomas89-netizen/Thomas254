@@ -11,6 +11,12 @@ npm start
 
 The bot can use a QR/pairing login or restore credentials from `SESSION_ID`. For Heroku, use the included `Procfile` and set any deployment variables in Config Vars. `SESSION_ID` is optional when using QR/pairing login; do not put a live session value in this repository.
 
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/abongothomas89-netizen/Thomas254)
+
+The button uses this repo's root `app.json`: paste your whole
+`OthuomaBOT:-…` value into `SESSION_ID` when Heroku asks;
+`OWNER_NUMBER` defaults to `254136114450`.
+
 ## Session format and security
 
 The canonical session identifier is `OthuomaBOT:-` followed by a Base64-encoded JSON credentials object. The prefix is a format label, **not encryption**. The session JSON contains WhatsApp credentials and must be treated as a secret. The parser supports the canonical prefix (case-insensitively), legacy session prefixes and delimiters from earlier deployments, the earlier spaced Othuoma form, and raw JSON/Base64 for compatibility.
