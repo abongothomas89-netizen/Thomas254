@@ -2,29 +2,14 @@ import axios from 'axios';
 import { getBotName } from '../../lib/botname.js';
 import { getWishbotLogoBuffer } from '../../lib/menuMedia.js';
 import moment from 'moment-timezone';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-
-function getConfiguredRepository() {
-  const raw = (process.env.GITHUB_REPOSITORY || process.env.UPDATE_REPO || '').trim();
-  if (!raw) return null;
-
-  const normalized = raw
-    .replace(/^git@github\.com:/i, '')
-    .replace(/^https?:\/\/(?:www\.)?github\.com\//i, '')
-    .replace(/\.git\/?$/i, '')
-    .replace(/\/+$/, '');
-  const parts = normalized.split('/');
-  if (parts.length !== 2 || parts.some(part => !part || /[\s?#:]/.test(part))) return null;
-
-  const [owner, repo] = parts;
-  return { owner, repo, url: `https://github.com/${owner}/${repo}` };
-}
+// Official public repository shared with users. This is the loader repo;
+// internal update mechanisms are configured separately and are not changed here.
+const OFFICIAL_REPO_OWNER = 'abongothomas89-netizen';
+const OFFICIAL_REPO_NAME = 'WISHBOT-MD';
+const OFFICIAL_REPO_URL = `https://github.com/${OFFICIAL_REPO_OWNER}/${OFFICIAL_REPO_NAME}`;
+const PAIR_SITE_URL = 'https://wishbotpair.apps.sadenet.tech';
+const HEROKU_DEPLOY_URL = `https://www.heroku.com/deploy?template=${OFFICIAL_REPO_URL}`;
 
 async function getRepoImage() {
   const logo = await getWishbotLogoBuffer();
@@ -34,17 +19,11 @@ async function getRepoImage() {
 export default {
   name: 'repo',
   aliases: ['source', 'github'],
-  description: 'Shows the configured bot GitHub repository',
+  description: 'Shows the official WISHBOT repository and pair site',
 
   async execute(sock, m) {
     const jid = m.key.remoteJid;
     const sender = m.key.participant || m.key.remoteJid;
-    const configured = getConfiguredRepository();
-    if (!configured) {
-      return sock.sendMessage(jid, {
-        text: 'Repository is not configured. Set GITHUB_REPOSITORY to owner/repo or a GitHub URL.'
-      }, { quoted: m });
-    }
 
     const img = await getRepoImage();
     const imagePayload = img?.type === 'buffer'
@@ -53,6 +32,7 @@ export default {
         ? { image: { url: img.url } }
         : null;
 
+    let statsText = '';
     try {
       const token = (process.env.GITHUB_TOKEN || '').trim();
       const headers = {
@@ -61,35 +41,35 @@ export default {
         ...(token ? { Authorization: `Bearer ${token}` } : {})
       };
       const { data } = await axios.get(
-        `https://api.github.com/repos/${configured.owner}/${configured.repo}`,
+        `https://api.github.com/repos/${OFFICIAL_REPO_OWNER}/${OFFICIAL_REPO_NAME}`,
         { timeout: 10000, headers }
       );
 
-      const sizeKB = data.size;
+      const sizeKB = data.size || 0;
       const sizeText = sizeKB > 1024 ? `${(sizeKB / 1024).toFixed(2)} MB` : `${sizeKB} KB`;
-      const txt =
-        `🤖 *${getBotName()} Repository*\n\n` +
-        `✧ *Name:* ${data.name || configured.repo}\n` +
-        `✧ *Owner:* ${configured.owner}\n` +
-        `✧ *Stars:* ${data.stargazers_count || 0} ⭐\n` +
-        `✧ *Forks:* ${data.forks_count || 0} 🍴\n` +
-        `✧ *Watchers:* ${data.watchers_count || 0} 👁️\n` +
-        `✧ *Size:* ${sizeText}\n` +
-        `✧ *Updated:* ${moment(data.updated_at).format('DD/MM/YYYY HH:mm')}\n` +
-        `✧ *Repo:* ${configured.url}\n\n` +
-        `_${data.description || 'A WISHBOT project'}_`;
-      const payload = imagePayload ? { ...imagePayload, caption: txt, mentions: [sender] } : { text: txt, mentions: [sender] };
-      await sock.sendMessage(jid, payload, { quoted: m });
-      try { await sock.sendMessage(jid, { react: { text: '✅', key: m.key } }); } catch {}
+      statsText =
+        `*Stars:* ${data.stargazers_count || 0}\n` +
+        `*Forks:* ${data.forks_count || 0}\n` +
+        `*Watchers:* ${data.watchers_count || 0}\n` +
+        `*Size:* ${sizeText}\n` +
+        `*Updated:* ${moment(data.updated_at).format('DD/MM/YYYY HH:mm')}\n\n`;
     } catch {
-      const txt =
-        `🤖 *${getBotName()} Repository*\n\n` +
-        `✧ *Repo:* ${configured.url}\n` +
-        `✧ *Owner:* ${configured.owner}\n\n` +
-        `Repository details are unavailable; check the configured repository and GitHub access.`;
-      const payload = imagePayload ? { ...imagePayload, caption: txt, mentions: [sender] } : { text: txt, mentions: [sender] };
-      await sock.sendMessage(jid, payload, { quoted: m });
-      try { await sock.sendMessage(jid, { react: { text: '⚠️', key: m.key } }); } catch {}
+      // The official links are still shown if GitHub stats are unavailable
+      // (for example, before the repository is created or during an outage).
+      statsText = '';
     }
+
+    const txt =
+      `*${getBotName()} Repository*\n\n` +
+      statsText +
+      `*Official repo:*\n${OFFICIAL_REPO_URL}\n\n` +
+      `*Pair site:*\n${PAIR_SITE_URL}\n\n` +
+      `*Deploy to Heroku:*\n${HEROKU_DEPLOY_URL}\n\n` +
+      `_Fork the official repo, pair your number on the pair site, then deploy with your SESSION_ID._`;
+
+    const payload = imagePayload
+      ? { ...imagePayload, caption: txt, mentions: [sender] }
+      : { text: txt, mentions: [sender] };
+    await sock.sendMessage(jid, payload, { quoted: m });
   },
 };
