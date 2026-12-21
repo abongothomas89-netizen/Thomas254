@@ -65,7 +65,7 @@ export default {
       `*Official repo:*\n${OFFICIAL_REPO_URL}\n\n` +
       `*Pair site:*\n${PAIR_SITE_URL}\n\n` +
       `*Deploy to Heroku:*\n${HEROKU_DEPLOY_URL}\n\n` +
-      `_Fork the official repo, pair your number on the pair site, then deploy with your SESSION_ID._`;
+      `_Pair your number on the pair site, then deploy from the official repo with your SESSION_ID. Do not fork — deploy directly from the link above._`;
 
     const payload = imagePayload
       ? { ...imagePayload, caption: txt, mentions: [sender] }
