@@ -14,12 +14,12 @@ The bot can use a QR/pairing login or restore credentials from `SESSION_ID`. For
 [![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/abongothomas89-netizen/Thomas254)
 
 The button uses this repo's root `app.json`: paste your whole
-`OthuomaBOT:-…` value into `SESSION_ID` when Heroku asks;
-`OWNER_NUMBER` defaults to `254136114450`.
+Base64 `SESSION_ID` value (no prefix, no quotes, no spaces) when Heroku
+asks; `OWNER_NUMBER` defaults to `254136114450`.
 
 ## Session format and security
 
-The canonical session identifier is `OthuomaBOT:-` followed by a Base64-encoded JSON credentials object. The prefix is a format label, **not encryption**. The session JSON contains WhatsApp credentials and must be treated as a secret. The parser supports the canonical prefix (case-insensitively), legacy session prefixes and delimiters from earlier deployments, the earlier spaced Othuoma form, and raw JSON/Base64 for compatibility.
+The canonical session identifier is plain Base64-encoded JSON credentials with **no custom prefix** — paste the whole value with no quotes and no spaces. Base64 is an encoding, **not encryption**. The session JSON contains WhatsApp credentials and must be treated as a secret. For compatibility the parser still accepts legacy prefixed sessions from earlier deployments (including the old Othuoma/FOXY/WOLF forms, case-insensitively) and raw JSON.
 
 The WhatsApp auth state is persisted by `lib/authState.js` using the existing SQLite/file-store behavior and Baileys `BufferJSON` serialization. Session files, environment files, SQLite databases, and the `.session_id_hash` fingerprint are ignored by Git. The fingerprint is SHA-256; old first-64-character fingerprint files are upgraded in place without invalidating an unchanged session.
 
@@ -29,7 +29,7 @@ Set `SESSION_ID` as a deployment secret, not in source code, README content, she
 
 Common deployment variables include:
 
-- `SESSION_ID` — optional Base64 JSON session value using the canonical prefix above.
+- `SESSION_ID` — optional plain Base64 JSON session value, no prefix, no quotes, no spaces.
 - `OWNER_NUMBER` — owner WhatsApp number in international format without `+`.
 - `BOT_PREFIX` — command prefix; defaults to `.`.
 - `BOT_NAME` — display name; defaults to `WISHBOT`.
@@ -60,4 +60,4 @@ WhatsApp group/channel participation is user-controlled: people open the links a
 
 ## Testing
 
-Run the dependency-free parser tests with `npm test`. The tests cover the canonical prefix, legacy formats, raw JSON/Base64 compatibility, and invalid input. They do not log into WhatsApp or establish a WhatsApp connection.
+Run the dependency-free parser tests with `npm test`. The tests cover plain Base64 canonical sessions, legacy prefixed formats, raw JSON compatibility, and invalid input. They do not log into WhatsApp or establish a WhatsApp connection.

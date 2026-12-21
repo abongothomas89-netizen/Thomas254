@@ -14,7 +14,7 @@
   },
   "env": {
     "SESSION_ID": {
-      "description": "Optional WhatsApp session ID: OthuomaBOT:- followed by Base64-encoded JSON credentials. Legacy session formats remain supported.",
+      "description": "Optional WhatsApp session ID: plain Base64-encoded JSON credentials, no prefix, no quotes, no spaces. Legacy prefixed session formats remain supported.",
       "value": "",
       "required": false
     },

@@ -4347,7 +4347,7 @@ function setupHerokuSession() {
         UltraCleanLogger.success('🚀 Detected Heroku deployment with SESSION_ID');
         const sessionData = parseWishbotSession(herokuSessionId);
         if (!sessionData) {
-            UltraCleanLogger.error('❌ Heroku SESSION_ID could not be parsed; verify the prefix and JSON payload.');
+            UltraCleanLogger.error('❌ Heroku SESSION_ID could not be parsed; verify it is plain Base64 JSON with no prefix, quotes or spaces.');
             return false;
         }
 

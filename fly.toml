@@ -21,7 +21,7 @@ primary_region = "jnb"   # Johannesburg — change to your nearest region
   BOT_TIMEZONE   = "UTC"
 
 # Secrets (set via CLI — never put real values here):
-#   fly secrets set SESSION_ID="OthuomaBOT :~eyyour_session"
+#   fly secrets set SESSION_ID="eyyour_base64_session"
 #   fly secrets set OWNER_NUMBER="254712345678"
 #   fly secrets set DATABASE_URL="postgres://..."
 #   fly secrets set PTERODACTYL_URL="https://panel.example.com"

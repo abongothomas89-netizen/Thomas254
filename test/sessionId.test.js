@@ -1,13 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getSessionIdLabel, parseSessionId, SESSION_ID_PREFIX } from '../lib/sessionId.js';
+import { encodeSessionId, getSessionIdLabel, parseSessionId, SESSION_ID_PREFIX } from '../lib/sessionId.js';
 
 const sample = { noiseKey: { type: 'Buffer', data: [1, 2, 3] }, registrationId: 42 };
 const json = JSON.stringify(sample);
 const encoded = Buffer.from(json, 'utf8').toString('base64');
 
-test('parses the canonical OthuomaBOT prefix using its actual length', () => {
-  assert.deepEqual(parseSessionId(`${SESSION_ID_PREFIX}${encoded}`), sample);
+test('canonical SESSION_ID is plain Base64 with no custom prefix', () => {
+  assert.equal(SESSION_ID_PREFIX, '');
+  assert.equal(encodeSessionId(sample), encoded);
+  assert.deepEqual(parseSessionId(encodeSessionId(sample)), sample);
+  assert.deepEqual(parseSessionId(encoded), sample);
+});
+
+test('still parses legacy OthuomaBOT-prefixed sessions', () => {
+  assert.deepEqual(parseSessionId(`OthuomaBOT:-${encoded}`), sample);
 });
 
 test('accepts lowercase spelling and the earlier spaced Othuoma format', () => {
@@ -30,7 +37,8 @@ test('accepts raw JSON and unprefixed Base64 JSON', () => {
 });
 
 test('returns safe session labels without exposing payload contents', () => {
-  assert.equal(getSessionIdLabel(`${SESSION_ID_PREFIX}${encoded}`), 'OthuomaBOT');
+  assert.equal(getSessionIdLabel(encoded), 'Base64');
+  assert.equal(getSessionIdLabel(`OthuomaBOT:-${encoded}`), 'OthuomaBOT');
   assert.equal(getSessionIdLabel(`WOLF-BOT:~${encoded}`), 'WOLF-BOT');
   assert.equal(getSessionIdLabel(''), 'N/A');
 });
@@ -38,6 +46,6 @@ test('returns safe session labels without exposing payload contents', () => {
 test('rejects empty, non-string, malformed, and non-object session data', () => {
   assert.throws(() => parseSessionId(''), /empty/);
   assert.throws(() => parseSessionId(null), /string/);
-  assert.throws(() => parseSessionId(`${SESSION_ID_PREFIX}not-a-session`), /JSON credentials object/);
+  assert.throws(() => parseSessionId('OthuomaBOT:-not-a-session'), /JSON credentials object/);
   assert.throws(() => parseSessionId(Buffer.from('[]').toString('base64')), /JSON credentials object/);
 });
