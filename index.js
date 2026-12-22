@@ -5088,6 +5088,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
             commandLoadPromise = loadCommandsFromFolder('./commands');
             initialCommandsLoaded = true;
         }
+        globalThis.commandsMap = commands;
         
         if (!store) store = new MessageStore();
         ensureSessionDir();
@@ -6099,6 +6100,7 @@ async function startBot(loginMode = 'auto', loginData = null) {
         });
 
         await commandLoadPromise;
+        globalThis.commandsMap = commands;
         if (!commandsLoaded) {
             globalThis._loadedCommandCount = commands.size;
             globalThis._wishSysStats = globalThis._wishSysStats || {};
