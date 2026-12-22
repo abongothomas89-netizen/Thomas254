@@ -143,6 +143,9 @@ export const getBoxStyleCommands = () => {
 │
 │  • play
 │  • song
+│  • call
+│  • vcall
+│  • endcall
 │  • video
 │  • videodoc
 │  • lyrics
@@ -551,6 +554,9 @@ export const getTextOnlyCommands = (botMode) => {
 > 🎵 *MUSIC & MEDIA* — entertainment
 > • play — play music
 > • song — download song
+> • call — voice-call you and play a song
+> • vcall — video-call you and play a video
+> • endcall — hang up call playback
 > • video — download video
 > • videodoc — video as document
 > • lyrics — get lyrics

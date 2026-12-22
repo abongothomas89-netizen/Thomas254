@@ -890,6 +890,11 @@ function setupAntiCallListener(sock) {
                 
                 const fromJid = call.from;
                 const callId = call.id;
+
+                // Never reject WISHBOT's own outgoing call playback (.call/.vcall),
+                // or a call event that originates from the bot number itself.
+                if (globalThis.__wishbotCallActive) continue;
+                if (cleanJid(fromJid) === botJid) continue;
                 console.log(`Call from: ${fromJid}, Call ID: ${callId}, Status: ${call.status}`);
                 
                 // Only handle "offer" status calls (initial call)

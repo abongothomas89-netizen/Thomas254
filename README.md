@@ -38,6 +38,28 @@ Common deployment variables include:
 - `GITHUB_TOKEN` — optional GitHub token for reading private-repository metadata; keep it in deployment secrets.
 - API credentials for optional integrations should be supplied only as environment variables, including `WOLF_API_KEY`, `WOLVAREX_API_KEY`, `WOLVAREX_MUSIC_KEY`, `WORMGPT_API_KEY`, `PEXELS_API_KEY`, `FREEIMAGE_API_KEY`, `IMGBB_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `YOUTUBE_API_KEY`, and `OMDB_API_KEY`. Never commit credential values.
 
+## Call song playback
+
+- `.call <song>` — places a 1:1 WhatsApp voice call to you and plays the
+  song into the call (NovaPlay search/download, best available audio).
+  `.call @user <song>` or `.call <number> <song>` calls that person instead.
+- `.vcall <song>` — same as a video call, playing the NovaPlay 720p video.
+- `.endcall` (alias `.stopcall`) — hangs up. Playback also hangs up when
+  the song ends, and only one call runs at a time.
+
+Calls are owner/sudo only by default (set `CALL_PUBLIC=true` to allow
+everyone) with a 30-second per-user cooldown (`CALL_COOLDOWN_SECONDS`).
+They need FFmpeg on the host (the Heroku ffmpeg buildpack is already in
+`app.json`) and the `baileys-voip` / `baileys` / `node-datachannel`
+packages in `package.json`, installed on redeploy. The bot socket itself
+stays wolfsocket; `baileys` is present only as baileys-voip's peer.
+
+Dialer: the bot pairs with an Android browser identity by default, which
+needs the UDP call dialer, so that is the automatic default. If calls ring
+but carry no audio, set `CALL_DIALER=node-datachannel` (or `udp` to force
+the other way) and restart. Note the telephone audio effect is now
+`.telephone` / `.phone` — `.call` means call playback.
+
 ## Updating the bot
 
 The owner-only update command is retained, but the former external update gateway and embedded distribution key have been removed. It performs no automatic update at startup. If an owner deliberately uses the update command, configure `UPDATE_REPO` (and the appropriate GitHub token for a private repository) or `UPDATE_ZIP_URL`; otherwise the updater has no remote source and does not download code.

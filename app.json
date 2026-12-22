@@ -62,6 +62,16 @@
       "description": "OPTIONAL: Your WhatsApp number in international format without + (e.g. 254136114450). Used to scope settings to your bot instance and grant owner privileges.",
       "value": "254136114450",
       "required": false
+    },
+    "CALL_DIALER": {
+      "description": "Optional call dialer for .call/.vcall: udp (default for Android-identity pairing) or node-datachannel. Leave blank for automatic.",
+      "required": false,
+      "value": ""
+    },
+    "CALL_PUBLIC": {
+      "description": "Optional: set true to let everyone use .call/.vcall (default owner/sudo only).",
+      "required": false,
+      "value": ""
     }
   },
   "formation": {

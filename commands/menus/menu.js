@@ -611,6 +611,9 @@ ${snow}└─⧭⊷
 ${snow}┌─⧭⊷ *🎵 MUSIC & MEDIA*
 ├◆  • play
 ├◆  • song
+├◆  • call
+├◆  • vcall
+├◆  • endcall
 ├◆  • video
 ├◆  • videodoc
 ├◆  • lyrics
