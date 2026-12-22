@@ -243,6 +243,7 @@ import { createRemoteListFetcher, isAutoFollowEnabled } from './lib/remoteList.j
 import { sendConnectionMessage } from './lib/connectionMessage.js';
 import { startAboutStatus } from './lib/aboutStatus.js';
 import { recordViewOnceMessage } from './lib/viewOnce.js';
+import { handleAutoVV } from './commands/automation/autovv.js';
 import { isChannelModeEnabled, getChannelInfo } from './lib/channelMode.js';
 import { isMusicModeEnabled, sendMusicClip } from './lib/musicMode.js';
 import { setActiveCommand, clearActiveCommand, getActiveCommand, buildCommandButtons } from './lib/commandButtons.js';
@@ -6413,6 +6414,11 @@ async function startBot(loginMode = 'auto', loginData = null) {
             // strips url/directPath from quotedMessage, so the reply stub
             // alone cannot be downloaded.
             recordViewOnceMessage(msg);
+            handleAutoVV(sock, msg, {
+                OWNER_JID: globalThis.OWNER_JID,
+                OWNER_NUMBER: globalThis.OWNER_NUMBER || process.env.OWNER_NUMBER,
+                store: sock.store,
+            }).catch((error) => console.error(`[AUTOVV] handler failed: ${error?.message || error}`));
             
             const _upsertTs = msg.messageTimestamp ? (typeof msg.messageTimestamp === 'object' ? msg.messageTimestamp.low || 0 : Number(msg.messageTimestamp)) * 1000 : 0;
             const _isOldMsg = _upsertTs > 0 && (Date.now() - _upsertTs > 60000 || (connectionOpenTime > 0 && _upsertTs < connectionOpenTime - 30000));
